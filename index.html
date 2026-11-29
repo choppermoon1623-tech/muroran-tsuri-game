@@ -74,6 +74,9 @@ html,body{margin:0;height:100%;background:#061420;color:var(--ink);font-family:"
 #eng .eb:disabled{opacity:.4;cursor:default}
 #eng .el{color:#fff;font-size:13px;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-width:76px;text-align:center;-webkit-user-select:none;user-select:none}
 #eng .el small{font-size:10px;opacity:.75}
+#eng .eb{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+#eng .eb i{font-style:normal;font-size:10px;font-weight:800;margin-top:1px}
+#eng.chase{border-color:#ffd36a;background:rgba(120,60,0,.7)}
 #eng:not(.hide)~#bNab{bottom:146px}
 @keyframes nabp{0%{box-shadow:0 0 0 0 rgba(255,211,106,.7)}100%{box-shadow:0 0 0 14px rgba(255,211,106,0)}}
 #toast{left:50%;top:24%;transform:translateX(-50%);font-size:clamp(20px,4vw,34px);font-weight:800;text-shadow:0 2px 8px #000,0 0 2px #000;pointer-events:none;opacity:0;transition:opacity .25s;white-space:normal;width:max-content;max-width:min(92vw,560px);line-height:1.3;text-align:center}
@@ -233,8 +236,7 @@ body.phone #eng small{display:none}
 body.phone #eng .eb{width:58px;height:40px}
 body.phone #eng:not(.hide)~#bNab{bottom:calc(130px + env(safe-area-inset-bottom))}
 body.phone.land #eng{bottom:calc(62px + env(safe-area-inset-bottom))}
-body.phone.land #eng .eb{height:34px}
-body.phone.land #eng:not(.hide)~#bNab{bottom:calc(108px + env(safe-area-inset-bottom))}
+body.phone.land #eng:not(.hide)~#bNab{bottom:calc(114px + env(safe-area-inset-bottom))}
 /* スマホを横にしたとき：高さが足りないので、帯を短く・ボタンを低く */
 body.phone.land #info{right:auto;max-width:48vw}
 body.phone.land #ff{height:min(52vh,240px)}
@@ -545,7 +547,7 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
           </div>
         </div>
       </header>
-      <div id="verNote" role="status"><b>正式版 v1.1</b>　ときどきページを再読み込み（更新）すると、いつも最新版で遊べます。新しい版が出たら、ここでお知らせします。</div>
+      <div id="verNote" role="status"><b>正式版 v1.2</b>　ときどきページを再読み込み（更新）すると、いつも最新版で遊べます。新しい版が出たら、ここでお知らせします。</div>
       <div id="tripSum"></div>
       <div class="menu-main">
         <section class="menu-block">
@@ -584,10 +586,10 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
         </div>
         <details class="howto">
           <summary><b>あそび方</b></summary>
-          <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりはゲージの上の札の色を見る。緑は<kbd>巻く</kbd>、橙は指を離して耐える（糸が出ている間に巻き続けると切れる）。重い魚はドラグを締める（赤い帯まで締めると切れやすい）。ゆるめすぎるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。　⑦船は「エンジン」の◀▶（キーA／D）を押している間、前後に走る。仕掛けを上げていれば全速、入っていれば微速。</p>
+          <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりはゲージの上の札の色を見る。緑は<kbd>巻く</kbd>、橙は指を離して耐える（糸が出ている間に巻き続けると切れる）。重い魚はドラグを締める（赤い帯まで締めると切れやすい）。ゆるめすぎるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。　⑦船は「エンジン」の◀▶（キーA／D）を押している間、前後に走る。仕掛けを上げていれば全速、入っていれば微速（底を引きずると根掛かりしやすく、エサの仕掛けは食いが落ちる）。大物に糸を出されたら、エンジンで魚の方へ追える。</p>
           <p>ボートは潮で流され、実際の海底地形（GEBCO）に沿って深さが変わります。浅くなりすぎたら<kbd>流し直し</kbd>。潮がよく動く時間と朝夕のまずめ時は魚の食いが立ちます。ゲームの中では5分で1時間が進みます。岩場で底を引きずると<b>根掛かり</b>。浅くなったら巻き上げ、深くなったら落とし直して「底を取り直す」のが船釣りのコツです。</p>
         </details>
-        <div class="src">正式版 v1.1 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
+        <div class="src">正式版 v1.2 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
       </div>
     </div>
     <div id="goBar"><div id="goSpot"></div><button class="go" id="bStart">出船！</button></div>
@@ -1061,7 +1063,7 @@ function drawFlat(c,L,fish,lk,o){
 // ============ 記録（ブラウザ内） ============
 const STORE='muroran-tsuri-game.v1';
 // ============ 版の確認（公開先の version.json と比べる） ============
-const APP_VER='1.1';
+const APP_VER='1.2';
 function verNewer(a,b){ const p=s=>String(s).split('.').map(n=>parseInt(n,10)||0), x=p(a), y=p(b); for(let i=0;i<Math.max(x.length,y.length);i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; }
 function checkVer(force){ if(location.protocol==='file:'&&!window.__verTest) return; const now=Date.now(); if(!force&&now-(checkVer.t||0)<6e5) return; checkVer.t=now;
   fetch('version.json?t='+now,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.v&&verNewer(j.v,APP_VER)) showNewVer(String(j.v)); }).catch(()=>{ }); }
@@ -1359,7 +1361,8 @@ function maintainFish(){ const rx=rigX();
 
 // ============ 魚の動き・食いつき ============
 function hookBand(){ const r=G.rig, hk=rigDef().hooks; return {x:rigX(), y0:r.y-hk[hk.length-1], y1:r.y-hk[0]+.05}; }
-function attraction(){ const r=G.rig; if(!(G.state==='idle'||G.state==='falling')||dolNear()) return 0; if(r.baitGone&&G.rigId!=='bake') return .1;
+function attraction(){ const a=attraction0(); return Math.abs(G.engV||0)>.3&&(G.rigId==='bait'||G.rigId==='sabiki')?a*.4:a; }
+function attraction0(){ const r=G.rig; if(!(G.state==='idle'||G.state==='falling')||dolNear()) return 0; if(r.baitGone&&G.rigId!=='bake') return .1;
   const since=G.t-r.lastAct;
   if(G.rigId==='jig') return G.state==='falling'?1:since<2.5?1:(G.reel||G.auto)?.7:.15;
   if(G.rigId==='sabiki') return since<3?1.2:.75;
@@ -1439,7 +1442,7 @@ function startNabura(){ if(G.nab) return false;
     for(let t=.25;t<=1;t+=.25) if(bottomAt(G.drift+d*t)<10){ ok=false; break; } if(!ok) continue;
     const bait=nabPick('bait')||SPI.katakuchi, pred=[]; for(let i=0;i<2;i++){ const p=nabPick('pred'); if(p&&!pred.includes(p)) pred.push(p); } if(!pred.length) pred.push(SPI.saba);
     G.nab={x,v:rand(.3,.9)*(Math.random()<.5?1:-1),t:0,life:rand(60,90),stocked:false,bait,pred,birds:randi(7,12)};
-    SND.splash(); buzz('hit'); toast('なぶらだ！ 鳥が騒いでいる',1800,'hot',`${Math.round(Math.abs(d))}m ${d>0?'先':'後ろ'}。<kbd>なぶらへ</kbd>で船を走らせよう`); return true; }
+    SND.splash(); buzz('hit'); toast('なぶらだ！ 鳥が騒いでいる',1800,'hot',`${d>0?'▶':'◀'}の方へ${Math.round(Math.abs(d))}m。<kbd>なぶらへ</kbd>で船を走らせよう`); return true; }
   return false; }
 function endNabura(msg){ const N=G.nab; if(!N) return; for(const f of G.fishes) if(f.nab===N&&f.state!=='hooked'){ f.nab=null; f.tt=0; if(f.sp.nabRole==='bait'&&f.state==='wander'){ f.state='flee'; f.tt=rand(1.5,3); f.face=Math.random()<.5?1:-1; f.ty=Math.min(bottomAt(f.x)-1,f.y+rand(4,10)); } }
   G.nab=null; G.run=null; NAB.cool=rand(70,140); if(msg) toast(msg,1400); }
@@ -1458,19 +1461,27 @@ function chaseNabura(){ SND.init(); const N=G.nab; if(!N||G.mode!=='play') retur
   if(!(G.state==='surface'||G.state==='idle'||G.state==='falling')){ toast('いまは走れない',900); return; }
   if(G.bite){ toast('アタリ中！ 先に合わせよう',900); return; }
   if(G.state!=='surface'){ resetRig(); toast('仕掛けを上げて全速！',1000); } else toast('全速！',800);
-  G.run={}; SND.splash(); }
+  G.run={}; G.eng=0; G.engH={}; SND.splash(); }
 function updateRun(dt){ const N=G.nab; if(!G.run||!N){ G.run=null; return; }
-  const tgt=N.x-rigRel(), d=tgt-G.drift; if(Math.abs(d)<.8){ G.run=null; toast('なぶらの真上！ 落とせ！',1400,'hot','タナは浅い。5mくらいで<kbd>止める</kbd>'); return; }
+  const tgt=N.x-rigRel(), d=tgt-G.drift; if(Math.abs(d)<.8){ G.run=null; G.eng=0; G.engH={}; toast('なぶらの真上！ 落とせ！',1400,'hot','タナは浅い。5mくらいで<kbd>止める</kbd>'); return; }
   G.drift+=Math.sign(d)*Math.min(Math.abs(d),NAB.SPEED*dt); }
-const ENG={FAST:4,SLOW:.7};
+const ENG={FAST:4,SLOW:.7,CHASE:2,SNAG_RISE:.035,SNAG_MOVE:.012};
+function engChase(){ const F=G.fight; return !!(F&&F.chase&&G.state==='fight'); }
 function engOK(){ return G.mode==='play'&&!G.bite&&!G.run&&!G.fight&&(G.state==='surface'||G.state==='idle'||G.state==='falling'); }
 function engBlocked(x){ if(G.point.real){ const [la,lo]=offsetLL(G.point.spot.lat,G.point.spot.lon,G.hdg,x), d=depthLL(la,lo); return d==null||d<5||(G.lake&&inKinryo(la,lo)); } return bottomAt(x)<5; }
-function engPress(d){ SND.init(); if(G.mode!=='play') return; if(G.bite){ toast('アタリ中！ 先に合わせよう',900); return; } if(!engOK()) return; G.eng=d; G.engW=0;
-  if(G.state!=='surface'&&!G.engHint){ G.engHint=1; toast('仕掛けが入っているので微速',1400,'','回収してから走ると速い'); } }
-function engStep(dt){ let v=0; if(G.eng&&engOK()){ const sp=G.state==='surface'?ENG.FAST:ENG.SLOW;
-    if(engBlocked(G.drift+G.eng*Math.max(8,sp*2.5))){ if(!G.engW){ G.engW=1; toast(G.lake&&G.point.real&&inKinryo(...offsetLL(G.point.spot.lat,G.point.spot.lon,G.hdg,G.drift+G.eng*12))?'この先は禁漁区':'この先は浅くて進めない',1100); } }
-    else v=G.eng*sp; }
-  G.engV=lerp(G.engV||0,v,1-Math.exp(-dt*(v?2.5:4))); if(Math.abs(G.engV)<.01) G.engV=0; G.drift+=G.engV*dt; }
+function engPress(d){ SND.init(); if(G.mode!=='play') return; if(G.bite){ toast('アタリ中！ 先に合わせよう',900); return; } const ch=engChase(); if(!engOK()&&!ch) return; (G.engH||(G.engH={}))[d]=1; G.eng=d; G.engW=0; G.engUsedT=G.t;
+  if(!ch&&G.state!=='surface'&&!G.engHint){ G.engHint=1; toast('仕掛けが入っているので微速',1400,'','回収してから走ると速い'); } }
+function engRelease(d){ if(G.engH) G.engH[d]=0; if(G.eng===d) G.eng=G.engH&&G.engH[-d]?-d:0; }
+function engStep(dt){ let v=0; const ch=engChase(); if(G.eng&&(engOK()||ch)){ const sp=ch?ENG.CHASE:G.state==='surface'?ENG.FAST:ENG.SLOW;
+    if(engBlocked(G.drift+G.eng*Math.max(8,sp*2.5))){ if(!G.engW){ G.engW=G.lake&&G.point.real&&inKinryo(...offsetLL(G.point.spot.lat,G.point.spot.lon,G.hdg,G.drift+G.eng*12))?'この先は禁漁区':'浅くて進めない'; toast(G.engW==='浅くて進めない'?'この先は浅くて進めない':G.engW,1100); } }
+    else { v=G.eng*sp; G.engW=0; } }
+  G.engV=lerp(G.engV||0,v,1-Math.exp(-dt*(v?2.5:4))); if(Math.abs(G.engV)<.01) G.engV=0; G.drift+=G.engV*dt;
+  // やりとり中：魚の方へ走ると糸を取り戻せる。逆に走ると糸が出る
+  if(ch&&G.engV){ const F=G.fight, fd=Math.sign(Math.sin(F.ang))||F.dir||1, d=G.engV*fd*dt, lim=F.len0+5;
+    F.len=d>0?Math.max(Math.min(F.len,lim),F.len-d):F.len-d; if(d>0&&F.len<=lim+.01){ F.chase=0; G.eng=0; G.engH={}; toast('真上に来た！ あとは巻け',1300,'hot'); } }
+  // とどまっていると新しい魚が来ない。エンジンで居座ったら一度知らせる
+  if(G.state==='idle'&&!G.bite&&!G.fight){ if(G.stayX==null||Math.abs(G.drift-G.stayX)>8){ G.stayX=G.drift; G.stayT=0; G.stayW=0; } else { G.stayT=(G.stayT||0)+dt; if(G.stayT>30&&!G.stayW&&G.t-(G.engUsedT??-99)<60){ G.stayW=1; toast('同じ場所の魚は釣りきったかも',1800,'','少し動くと、新しい魚に出会える'); } } }
+  else if(G.bite||G.fight){ G.stayT=0; } }
 function nabDist(){ return G.nab?G.nab.x-rigX():0; }
 // 水面のしぶき・跳ねる小魚・鳥。画面の外なら矢印で方向と距離
 function drawNabura(V,y0){ const N=G.nab; if(!N) return; const c=ctx, s=V.sc, X=sx(V,N.x), fade=clamp(Math.min(N.t/3,(N.life-N.t)/6),0,1);
@@ -1584,6 +1595,7 @@ function updateFight(dt){
   if(F.strain>=1){ lineBreak('無理に巻いて糸が切れた…','魚が走ったら指を離し、止まったら巻く','force'); return; }
   // 糸の残り：出しきられたら切れる。大物はドラグを締める案内
   { if(!F.cap) F.cap=Math.max(G.point.dendou?400:200,F.len+150); const cap=F.cap; if(F.len>F.cap-(F.cap-F.len0)*.35&&!F.capW){ F.capW=1; toast('糸が残り少ない！',1500,'hot','ドラグを＋で締めて止めよう'); } if(F.len>=cap){ lineBreak('糸を全部出されて切れた…','大物はドラグを締めて止める','cap'); return; } }
+  if(!F.chase&&G.state==='fight'&&F.len-F.len0>(F.cap-F.len0)*.55){ F.chase=1; toast('船で追え！',1800,'hot',document.body.classList.contains('land')?'◀▶で魚の方へ':'エンジン◀▶で魚の方へ走ると糸を取り戻せる'); }
   F.lenT=(F.lenT||0)+dt; if(F.lenT>15){ F.lenT=0; if(F.len>=(F.lenP??F.len0)-1){ F.dragW=(F.dragW||0)+1; if(G.drag<rigDef().brk-2.5) toast('寄ってこない…',1500,'','ドラグを＋で締めよう'+(document.body.classList.contains('phone')?'':'（キーE／→）')); else toast('寄ってこない…',1500,'','ドラグはもう限界。止まったときに少しずつ巻こう'); } F.lenP=F.len; }
   if(reel&&out===0){ const k=G.point.dendou?2.6*Math.sqrt(G.point.deepK||1):1; F.len-=1.5*k*(1-.55*clamp(pe/G.drag,0,1))*dt; F.clk=(F.clk||0)+dt; if(F.clk>.07){F.clk=0;SND.click();} }
   F.len=Math.max(.5,F.len);
@@ -1634,7 +1646,8 @@ function landFish(){ syncReset(); const F=G.fight, all=[F.f,...(F.extra||[])]; G
 function resetRig(){ G.autoResume=false; G.kinWarned=false; G.state='surface'; G.rig.y=.3; G.rig.anchor=.3; G.rig.off=0; G.rig.baitGone=false; G.auto=false; G.bite=null; }
 
 // 根掛かり
-function startSnag(){ G.state='snag'; G.snag={tries:0,hold:0}; G.auto=false; G.rodHold=.7; SND.gon(); buzz('snag'); toast('根掛かり！',1200,'',`<kbd>巻く</kbd>を押して外そう`); }
+function startSnag(mv){ G.state='snag'; G.snag={tries:0,hold:0}; G.auto=false; G.rodHold=.7; G.eng=0; G.engH={}; SND.gon(); buzz('snag');
+  if(mv&&!G.engSnagW){ G.engSnagW=1; toast('根掛かり！',2200,'',`走りながら底を引きずると根掛かりする。少し巻き上げてから走ろう。<kbd>巻く</kbd>で外す`); } else toast('根掛かり！',1200,'',`<kbd>巻く</kbd>を押して外そう`); }
 function updateSnag(dt){ const S=G.snag; if(G.reel){ S.hold+=dt; G.rodHold=.7+S.hold*.3;
   if(S.hold>1.1){ S.hold=0; S.tries++; if(Math.random()<.38){ G.state='idle'; G.snag=null; G.rig.anchor-=.6; G.rodHold=0; toast('外れた！',900); SND.click(); }
     else if(S.tries>=3){ lineBreak('仕掛けロスト…','岩場では底を引きずらない','snag'); } else { SND.tick(); toast(`ダメだ…（${S.tries}/3）`,700); } } }
@@ -1649,12 +1662,12 @@ function updateRig(dt){ const r=G.rig, rd=rigDef(), bot=bottomAt(rigX());
       if(G.point.type==='rock'&&Math.random()<(G.rigId==='jig'?.06:.03)) startSnag(); } return; }
   if(G.state!=='idle') return;
   if(G.reel||G.auto){ r.anchor-=reelSpeed(G.auto&&!G.reel)*dt; if(!G.auto){ r.clk=(r.clk||0)+dt; if(r.clk>.09){r.clk=0;SND.click();} } }
-  let pushed=false; if(r.anchor>bot){ pushed=r.anchor-bot>.02; r.anchor=bot; }
+  let rise=0; if(r.anchor>bot){ rise=(r.anchor-bot)/Math.max(dt,1e-3); r.anchor=bot; }
   r.off*=Math.exp(-dt*(G.rigId==='jig'?2.6:4));
   r.y=Math.min(bot,r.anchor+r.off);
   r.onBottom=r.anchor>=bot-.05;
   if(r.anchor<=.3){ resetRig(); toast(G.rig.baitGone?'回収':'回収',600); return; }
-  if(G.point.type==='rock'&&r.onBottom&&!G.bite){ const rate=(G.rigId==='jig'?.035:.012)+(pushed?.5:0); if(Math.random()<rate*dt) startSnag(); }
+  if(G.point.type==='rock'&&r.onBottom&&!G.bite){ const mv=Math.abs(G.engV||0)>.2, rate=(G.rigId==='jig'?.035:.012)+clamp(rise/.6,0,1)*ENG.SNAG_RISE+(mv?ENG.SNAG_MOVE:0); if(Math.random()<rate*dt) startSnag(mv); }
   if(r.baitGone&&!r.hinted&&G.t-r.lastAct>8){ r.hinted=true; toast('エサが無いかも？','',0,'回収して付け直そう'); }
 }
 
@@ -1991,7 +2004,7 @@ function drawPart(c,sprite,x,y,scale,angle=0,flip=false){
 }
 // ============ 掛かった魚・糸・仕掛け（やりとり中） ============
 // 口の位置：x＝絵の中心から頭の端への距離（全長比）、y＝中心からの高さ（絵の高さ比）。_work/v100/mouth.py で魚の絵から求めた
-const MOUTH={"kurosoi":[0.488,0.147],"shimazoi":[0.488,0.05],"mazoi":[0.488,0.157],"gaya":[0.488,0.15],"ainame":[0.488,-0.076],"hokke":[0.488,0.012],"magarei":[0.486,0.013],"hirame":[0.488,0.179],"buri":[0.488,0.084],"saba":[0.488,0.04],"sakuramasu":[0.488,0.074],"madara":[0.488,-0.015],"souhachi":[0.486,0.086],"sukesou":[0.488,-0.009],"toubetsu":[0.486,0.246],"kurogashira":[0.46,-0.12],"anago":[0.488,-0.032],"yanaginomai":[0.488,0.09],"kasube":[0.487,0.121],"sake":[0.488,-0.041],"maika":[0.486,-0.043],"mizudako":[0.487,0.08],"hoshizame":[0.488,0.01],"asaba":[0.486,0.048],"akagarei":[0.486,-0.011],"namata":[0.488,0.068],"ishigarei":[0.486,0.035],"hitode":[0.486,0.015],"hakkaku":[0.488,0.032],"matsukawa":[0.486,0.059],"sunagarei":[0.486,0.027],"gisukajika":[0.488,0.11],"donko":[0.488,0.119],"maiwashi":[0.488,0.036],"katakuchi":[0.488,0.013],"hatahata":[0.488,-0.158],"shiira":[0.488,0.025],"kegani":[0.483,0.122],"oozuwai":[0.487,-0.216],"watari":[0.487,0.294],"kuromaguro":[0.488,0.132],"fugu":[0.488,0.01],"himemasu":[0.488,0.047],"yamabe":[0.488,0.142],"niji":[0.487,0.152],"brown":[0.486,0.029],"wakasagi":[0.488,0.051],"ugui":[0.488,0.08],"warazuka":[0.488,0.004],"hoteiuo":[0.488,0.078],"samegarei":[0.486,0.018],"aburagarei":[0.486,0.034],"kinki":[0.488,0.063],"menuke":[0.488,0.071],"ohyou":[0.487,0.098],"tachiuo":[0.488,0.225],"masunosuke":[0.488,0.05],"hiramasa":[0.488,0.042]};
+const MOUTH={"kurosoi":[0.488,0.147],"shimazoi":[0.488,0.05],"mazoi":[0.488,0.157],"gaya":[0.488,0.15],"ainame":[0.488,-0.076],"hokke":[0.488,0.012],"magarei":[0.486,0.013],"hirame":[0.488,0.179],"buri":[0.488,0.084],"saba":[0.488,0.04],"sakuramasu":[0.488,0.074],"madara":[0.488,-0.015],"souhachi":[0.486,0.086],"sukesou":[0.488,-0.009],"toubetsu":[0.486,0.246],"kurogashira":[0.46,-0.12],"anago":[0.488,-0.032],"yanaginomai":[0.488,0.09],"kasube":[0.487,0.121],"sake":[0.488,-0.041],"maika":[0.486,-0.043],"mizudako":[0.487,0.08],"hoshizame":[0.44,0.15],"asaba":[0.486,0.048],"akagarei":[0.486,-0.011],"namata":[0.488,0.068],"ishigarei":[0.486,0.035],"hitode":[0.486,0.015],"hakkaku":[0.488,0.032],"matsukawa":[0.486,0.059],"sunagarei":[0.486,0.027],"gisukajika":[0.488,0.11],"donko":[0.488,0.119],"maiwashi":[0.488,0.036],"katakuchi":[0.488,0.013],"hatahata":[0.488,-0.158],"shiira":[0.488,0.2],"kegani":[0.483,0.122],"oozuwai":[0.487,-0.216],"watari":[0.487,0.294],"kuromaguro":[0.488,0.132],"fugu":[0.488,0.01],"himemasu":[0.488,0.047],"yamabe":[0.488,0.142],"niji":[0.487,0.152],"brown":[0.486,0.029],"wakasagi":[0.488,0.051],"ugui":[0.488,0.08],"warazuka":[0.488,0.004],"hoteiuo":[0.488,0.078],"samegarei":[0.486,0.018],"aburagarei":[0.486,0.034],"kinki":[0.488,0.063],"menuke":[0.488,0.071],"ohyou":[0.487,0.098],"tachiuo":[0.488,0.225],"masunosuke":[0.488,0.05],"hiramasa":[0.488,0.042]};
 const HANG=new Set(['kegani','oozuwai','watari','mizudako','hitode','kasube']); // 口でなく体ごとハリにぶら下がる
 function drawHookedFish(V,f,mx,my,px,py,k){ const c=ctx, sp=f.sp, L=f.size*(sp.imgK||1)/100*V.sc*FISHX, ph=photoOf(sp);
   const Hh=ph?L*ph.img.naturalHeight/ph.img.naturalWidth:L*.35, flat=zoneFor(sp).t==='flat', sq=flat?.55:1, seed=f.seed||1;
@@ -2025,7 +2038,12 @@ function drawFightRig(V,tip,y0){ const c=ctx, r=G.rig, id=G.rigId, s=V.sc, k=s*F
     for(const p of pend.reverse()) drawHookedFish(V,...p);
     line(X,ey); return; }
   if(id==='jig'){ const jig=rs('jig'); if(jig){ drawPart(c,jig,M.x,M.y,k*15/jig.length,Math.sin(G.t*2.3)*.14+(f.hface||1)*.12); } }
-  else if(id==='bake'){ const bk=rs('bake_off'); if(bk){ const fc=f.hface||1; c.save(); c.translate(M.x,M.y); c.scale(fc,1); drawPart(c,bk,0,0,k*19/bk.length,1.25+Math.sin(G.t*2)*.08); c.restore(); } }
+  else if(id==='bake'){ const bk=rs('bake_off'); if(bk){ let ux=ent-M.x, uy=y0-M.y; const ul=Math.hypot(ux,uy)||1; ux/=ul; uy/=ul;
+      // 絵はバケ本体の横にハリスとハリが伸びている。1本目のハリ（絵の633,62）を口に、ハリスを糸の向きに置く
+      const sc=k*19/bk.length, fl=(G.bakeFl??((f.hface||1)>0)), hx=(633-bk.ax)*(fl?-1:1), hy=62-bk.ay, hl=Math.hypot(hx,hy)*sc;
+      const T={x:M.x+ux*hl,y:M.y+uy*hl}, a=Math.atan2(-uy,-ux)-Math.atan2(hy,hx)+Math.sin(G.t*2)*.03;
+      drawPart(c,bk,T.x,T.y,sc,a,fl); drawHookedFish(V,f,M.x,M.y,ent,y0,kT);
+      line(T.x,T.y); return; } }
   else drawSinker(c,M.x,M.y+s*.4,k);
   drawHookedFish(V,f,M.x,M.y,ent,y0,kT);
   line(M.x,M.y); }
@@ -2193,7 +2211,7 @@ function bestRigHere(){ const rx=rigX(), sc={}, fr=ffReact(); for(const f of G.f
   let b=null; for(const k in sc) if(b==null||sc[k]>sc[b]) b=k; return b; }
 function hintText(){ const fr=ffReact(), y=G.rig.y, hk=rigDef().hooks, hy=y-(hk[0]+hk[hk.length-1])/2;
   if(G.rig.baitGone&&(G.rigId==='bait'||G.rigId==='bake')) return '<b>エサがない</b>　取られたかもしれない。<b>「回収」</b>して水面まで上げると、新しいエサが付く。';
-  if(fr==null) return '<b>なかなか来ない…</b>　真下に魚の反応がない。<b>「流し直し」</b>で出船地点から別の向きに流すか（航跡の地図をタップすると向きを選べる）、場所そのものを変えるなら<b>「釣行を終える」</b>→地図で選び直す。';
+  if(fr==null) return '<b>なかなか来ない…</b>　真下に魚の反応がない。<b>エンジン◀▶</b>で少し走って、魚探に反応が出る所を探そう。遠くへ移るなら<b>「流し直し」</b>（航跡の地図をタップすると向きを選べる）、場所そのものを変えるなら<b>「釣行を終える」</b>→地図で選び直す。';
   const df=hy-fr; if(df>2.5) return `<b>なかなか来ない…</b>　魚探の反応は${fr}m付近、ハリは${hy.toFixed(0)}m。あと約<b>${Math.round(df)}m「巻く」</b>。`;
   if(df<-2.5) return `<b>なかなか来ない…</b>　魚探の反応は${fr}m付近、ハリは${hy.toFixed(0)}m。<b>「落とす」</b>で約${Math.round(-df)}m下げて「止める」。`;
   const rb=bestRigHere(); return rb&&rb!==G.rigId?`<b>なかなか来ない…</b>　タナは合っている。この反応なら<b>「${rigShort(rb)}」</b>の方が食いそう（上の「${rigShort(G.rigId)} ▾」かキーC）。`:'<b>なかなか来ない…</b>　タナも仕掛けも合っている。<b>「誘う」</b>で動かして、少し待とう。'; }
@@ -2235,9 +2253,12 @@ function updateHUD(){ updateCoach(); rodAuto(); $('#bRig').classList.toggle('dis
   const aw=$('#bAwase'); aw.firstChild.textContent=st==='landing'?'タモ入れ':'合わせ'; aw.classList.toggle('hot',st==='landing'); aw.classList.toggle('win',!!(G.bite&&G.bite.win&&G.bite.t<=G.bite.win.e)); // 合わせどき
   $('#bReel').classList.toggle('on',G.reel);
   const nb=$('#bNab'), nd=nabDist(), showN=!!G.nab&&!G.run&&!fighting&&st!=='snag'&&Math.abs(nd)>6; nb.classList.toggle('hide',!showN);
-  { const eg=$('#eng'), showE=G.mode==='play'&&!fighting&&st!=='snag'; eg.classList.toggle('hide',!showE);
-    if(showE){ const ok=engOK(); $('#eL').disabled=$('#eR').disabled=!ok; $('#eL').classList.toggle('on',ok&&G.eng<0); $('#eR').classList.toggle('on',ok&&G.eng>0);
-      const ev=G.engV||0, lb=Math.abs(ev)>.15?(Math.abs(ev)>1.5?'全速 ':'微速 ')+dir8(ev>0?G.hdg:(G.hdg+180)%360)+'へ':'エンジン', el=$('#eLab'); if(el.textContent!==lb) el.textContent=lb; } }
+  { const eg=$('#eng'), showE=G.mode==='play'&&((!fighting&&st!=='snag')||engChase()); eg.classList.toggle('hide',!showE);
+    if(showE){ const ch=engChase(), ok=engOK()||ch; $('#eL').disabled=$('#eR').disabled=!ok; $('#eL').classList.toggle('on',ok&&G.eng<0); $('#eR').classList.toggle('on',ok&&G.eng>0);
+      { const dl=dir8((G.hdg+180)%360), dr=dir8(G.hdg), k=dl+'|'+dr; if(eg._k!==k){ eg._k=k; $('#eL').innerHTML=`◀<i>${dl}</i>`; $('#eR').innerHTML=`▶<i>${dr}</i>`; } }
+      const ev=G.engV||0, fd=ch?(Math.sign(Math.sin(G.fight.ang))||G.fight.dir||1):0;
+      const lb=G.eng&&G.engW?G.engW:ch?(Math.abs(ev)>.15?(Math.sign(ev)===fd?'魚を追っている':'逆！ 糸が出る'):`魚は ${fd>0?'▶':'◀'} の方`):Math.abs(ev)>.15?(Math.abs(ev)>1.5?'全速 ':'微速 ')+dir8(ev>0?G.hdg:(G.hdg+180)%360)+'へ':'エンジン', el=$('#eLab'); if(el.textContent!==lb) el.textContent=lb;
+      eg.classList.toggle('chase',ch); if(ch){ const gr=$('#gauge').getBoundingClientRect(); eg.style.bottom=Math.round(innerHeight-gr.top+6)+'px'; } else if(eg.style.bottom) eg.style.bottom=''; } }
   if(showN) nb.firstChild.textContent=`なぶらへ ${nd>0?'→':'←'} ${Math.abs(nd).toFixed(0)}m`;
   const gg=$('#gauge'); gg.style.display=fighting||st==='snag'?'block':'none';
   if(G.fight||st==='snag'){ const brk=rigDef().brk, ten=G.fight?G.fight.ten:(G.snag&&G.reel?brk*.6:.3);
@@ -2715,18 +2736,19 @@ function drawTide(){ const cv=$('#tideCv'), lake=!!(G.spot&&G.spot.lake); cv.sty
 // ----- 小地図（ゲーム中）：出発点のまわり約3km、航跡と船 -----
 let mmBase=null;
 function drawMini(){ const cv=$('#mm'); if(!cv||!G.point||!G.point.real){ return; } const r=cv.getBoundingClientRect(); if(!r.width) return; const w=r.width, h=r.height, sp=G.point.spot, mpp=3000/w;
-  const ll=(px,py)=>[sp.lat-(py-h/2)*mpp/M_LAT, sp.lon+(px-w/2)*mpp/mLon(sp.lat)], toP=(la,lo)=>[w/2+(lo-sp.lon)*mLon(sp.lat)/mpp, h/2-(la-sp.lat)*M_LAT/mpp];
-  if(!mmBase||mmBase.key!==sp.lat+','+sp.lon+','+w){ mmBase=bathyImage(w,h,ll,2); mmBase.key=sp.lat+','+sp.lon+','+w; }
+  let C=G.mmC||sp; const ll=(px,py)=>[C.lat-(py-h/2)*mpp/M_LAT, C.lon+(px-w/2)*mpp/mLon(C.lat)], toP=(la,lo)=>[w/2+(lo-C.lon)*mLon(C.lat)/mpp, h/2-(la-C.lat)*M_LAT/mpp];
+  { const [la,lo]=offsetLL(sp.lat,sp.lon,G.hdg,G.drift), [bx,by]=toP(la,lo); if(bx<w*.2||bx>w*.8||by<h*.2||by>h*.8){ C=G.mmC={lat:la,lon:lo}; } }
+  if(!mmBase||mmBase.key!==C.lat+','+C.lon+','+w){ mmBase=bathyImage(w,h,ll,2); mmBase.key=C.lat+','+C.lon+','+w; }
   if(cv.width!==Math.round(w*DPR)){ cv.width=w*DPR; cv.height=h*DPR; }
   const x=cv.getContext('2d'); x.setTransform(DPR,0,0,DPR,0,0); x.drawImage(mmBase,0,0,w,h);
-  const [sx0,sy0]=toP(sp.lat,sp.lon); x.strokeStyle='#fff'; x.lineWidth=1.5; x.beginPath(); x.arc(sx0,sy0,4,0,Math.PI*2); x.stroke();
+  let [sx0,sy0]=toP(sp.lat,sp.lon); const in0=sx0>=0&&sx0<=w&&sy0>=0&&sy0<=h; G.mmS0=in0?[sx0,sy0]:null; const ox0=sx0, oy0=sy0; sx0=clamp(sx0,4,w-4); sy0=clamp(sy0,4,h-4); x.strokeStyle='#fff'; x.lineWidth=1.5; x.beginPath(); x.arc(sx0,sy0,4,0,Math.PI*2); x.stroke();
   const [la,lo]=offsetLL(sp.lat,sp.lon,G.hdg,G.drift), [bx,by]=toP(la,lo);
-  x.strokeStyle='#ffd35a'; x.lineWidth=2; x.beginPath(); x.moveTo(sx0,sy0); x.lineTo(bx,by); x.stroke();
-  if(G.wantHdg!=null){ const a=G.wantHdg*Math.PI/180; x.setLineDash([4,3]); x.strokeStyle='#9fe3ff'; x.lineWidth=1.5; x.beginPath(); x.moveTo(sx0,sy0); x.lineTo(sx0+Math.sin(a)*w*.42,sy0-Math.cos(a)*w*.42); x.stroke(); x.setLineDash([]); }
+  x.strokeStyle='#ffd35a'; x.lineWidth=2; x.beginPath(); x.moveTo(ox0,oy0); x.lineTo(bx,by); x.stroke();
+  if(G.wantHdg!=null){ const a=G.wantHdg*Math.PI/180; x.setLineDash([4,3]); x.strokeStyle='#9fe3ff'; x.lineWidth=1.5; const [qx,qy]=G.mmS0||[w/2,h/2]; x.beginPath(); x.moveTo(qx,qy); x.lineTo(qx+Math.sin(a)*w*.42,qy-Math.cos(a)*w*.42); x.stroke(); x.setLineDash([]); }
   x.save(); x.translate(bx,by); x.rotate(G.hdg*Math.PI/180); x.fillStyle='#ff7b2c'; x.strokeStyle='#fff'; x.lineWidth=1; x.beginPath(); x.moveTo(0,-7); x.lineTo(5,6); x.lineTo(-5,6); x.closePath(); x.fill(); x.stroke(); x.restore(); }
 function calcFFR(){ let mx=10; for(let xx=0;xx<=900;xx+=15) mx=Math.max(mx,bottomAt(xx)); return Math.ceil((mx+8)/10)*10; }
 function redrift(msg){ const sp=G.point&&G.point.spot; if(!sp) return; if(G.nab) endNabura(); if(G.dol){ if(Math.random()<.6){ G.dol=null; DOL.cool=rand(160,320); G.dolCalm=0; msg='イルカの群れから離れた'; } else { G.dol.follow=1; msg='イルカの群れがついてきた…'; } } G.hdg=chooseHeading(sp.lat,sp.lon,G.wantHdg??(G.lake||!G.clock?(G.hdg+rand(-30,30)+360)%360:(G.slack||tideSignAt(G.clock)===0)?G.hdg:tideHdg(sp.lat,sp.lon,G.clock)),G.wantHdg!=null||!(G.lake||!G.clock))??G.hdg; G.wantHdg=null;
-  if(G.trip){ G.trip.dn=(G.trip.dn||0)+1; G.trip.lb={}; } G.drift=0; G.camX=0; G.eng=0; G.engV=0; ffBg=null; G.ffR=calcFFR(); resetRig(); populate(); toast(msg||'流し直し',1400,'',`${dir8(G.hdg)}へ流れています`); }
+  if(G.trip){ G.trip.dn=(G.trip.dn||0)+1; G.trip.lb={}; } G.mmC=null; G.drift=0; G.camX=0; G.eng=0; G.engV=0; G.engH={}; G.stayX=null; ffBg=null; G.ffR=calcFFR(); resetRig(); populate(); toast(msg||'流し直し',1400,'',`${dir8(G.hdg)}へ流れています`); }
 function saveSpot(s){ REC.spots=[{lat:s.lat,lon:s.lon,type:s.type},...(REC.spots||[]).filter(o=>Math.hypot(o.lat-s.lat,o.lon-s.lon)>.0005)].slice(0,8); saveRec(); }
 
 // ============ メニュー ============
@@ -2742,8 +2764,9 @@ function startGame(){ if(G.useReal&&G.spot&&G.spot.lake&&$('#inDate').value){ re
   if(firstPending()){ if($('#catch').classList.contains('hide')&&!restoreCatch()){} else return; } SND.init(); closeRigPop(); setTimeout(rigLabel,0); G.lake=!!(G.useReal&&G.spot&&isLake(G.spot.lat,G.spot.lon)); G.bg=G.useReal?bgPick(G.spot):null; bgLoad(G.bg); $('#tideLab').textContent=G.lake?'食い':'潮';
   if(G.useReal&&G.spot){ readClock(); G.wantHdg=null; G.hdg=isLake(G.spot.lat,G.spot.lon)?chooseHeading(G.spot.lat,G.spot.lon):chooseHeading(G.spot.lat,G.spot.lon,tideHdg(G.spot.lat,G.spot.lon,G.startClock),true); if(G.hdg==null){ G.hdg=0; $('#goSpot').innerHTML='<span style="color:#ffb547">ここは浅くて流せません。もう少し沖を選んでください</span>'; return; } G.point=makeRealPoint(G.spot); G.clock=G.startClock; G.season=monthSeason(new Date(G.clock).getMonth()); saveSpot(G.spot); mmBase=null; $('#mmBox').style.display='block'; }
   else { G.clock=null; G.ffR=null; $('#mmBox').style.display='none'; }
-  G.nab=null; G.run=null; NAB.cool=rand(25,60); G.dol=null; G.dolCalm=0; DOL.cool=rand(60,150); G.tideSign=null; updateSea(); $('#menu').classList.add('hide'); G.mode='play'; G.drift=G.point.start; G.camX=G.drift; G.eng=0; G.engV=0; G.t=0; G.count=0; G.fight=null; G.bite=null; G.snag=null; G.camY=2; resetRig(); populate(); initParts(); ffBg=null; resize();
+  G.nab=null; G.run=null; NAB.cool=rand(25,60); G.dol=null; G.dolCalm=0; DOL.cool=rand(60,150); G.tideSign=null; updateSea(); $('#menu').classList.add('hide'); G.mode='play'; G.drift=G.point.start; G.camX=G.drift; G.eng=0; G.engV=0; G.engH={}; G.stayX=null; G.mmC=null; G.t=0; G.count=0; G.fight=null; G.bite=null; G.snag=null; G.camY=2; resetRig(); populate(); initParts(); ffBg=null; resize();
   G.drag={bait:3,jig:3.5,sabiki:2,bake:4}[G.rigId]; if(G.point.real){ G.ffR=calcFFR(); setTimeout(()=>toast(`${dir8(G.hdg)}へ流れています`,1600),1900); }
+  if(!REC.engTold){ REC.engTold=1; saveRec(); setTimeout(()=>{ if(G.mode==='play') toast('エンジン◀▶で前後に走れる',2000,'','押している間だけ走る。反応を探したり、根の上へ戻ったり'); },3800); }
   G.nbT=0; placeLabel(); G.trip={c:[],pt:G.point.name,rig:G.rigId,bites:{},fr:[],dn:0,lb:{}}; $('#tripSum').classList.remove('on'); if(REC.tutDone) toast('<kbd>落とす</kbd>で仕掛けを投入',1800); }
 
 // ============ 入力 ============
@@ -2763,8 +2786,11 @@ $('#bSasou').addEventListener('pointerdown',e=>{e.preventDefault();sasou();});
 $('#bAwase').addEventListener('pointerdown',e=>{e.preventDefault();awase();});
 $('#bKaishu').addEventListener('pointerdown',e=>{e.preventDefault();kaishu();});
 $('#bNab').addEventListener('pointerdown',e=>{e.preventDefault();chaseNabura();});
-for(const [id,d] of [['#eL',-1],['#eR',1]]){ const b=$(id); b.addEventListener('pointerdown',e=>{ e.preventDefault(); engPress(d); });
-  for(const ev of ['pointerup','pointercancel','pointerleave','touchend','touchcancel']) b.addEventListener(ev,()=>{ if(G.eng===d) G.eng=0; }); b.addEventListener('contextmenu',e=>e.preventDefault()); }
+const ENGP={};
+for(const [id,d] of [['#eL',-1],['#eR',1]]){ const b=$(id); b.addEventListener('pointerdown',e=>{ e.preventDefault(); ENGP[e.pointerId]=d; engPress(d); });
+  for(const ev of ['pointerup','pointercancel','pointerleave']) b.addEventListener(ev,e=>{ if(ENGP[e.pointerId]===d){ delete ENGP[e.pointerId]; engRelease(d); } }); b.addEventListener('contextmenu',e=>e.preventDefault()); }
+for(const ev of ['pointerup','pointercancel']) addEventListener(ev,e=>{ const d=ENGP[e.pointerId]; if(d){ delete ENGP[e.pointerId]; engRelease(d); } });
+addEventListener('touchend',e=>{ if(!e.touches.length){ for(const k in ENGP){ engRelease(ENGP[k]); delete ENGP[k]; } } });
 for(const [id,fn] of [['#bDrop',()=>clutch()],['#bSasou',()=>sasou()],['#bAwase',()=>awase()],['#bKaishu',()=>kaishu()],['#bNab',()=>chaseNabura()]]) $(id).addEventListener('click',e=>{ if(e.detail===0) fn(); }); // キーボード（Enter・Space）で押したとき
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button'); if(b&&e.detail>0&&G.mode==='play') b.blur(); },true); // マウスで押したボタンにフォーカスを残さない（スペース＝合わせ と取り合わない）
 $('#dMinus').onclick=()=>setDrag(G.drag-.5); $('#dPlus').onclick=()=>setDrag(G.drag+.5);
@@ -2823,7 +2849,7 @@ $('#bVib').onclick=()=>{ REC.vib=REC.vib===false; saveRec(); vibLab(); if(REC.vi
 $('#bMore').onclick=()=>$('#info').classList.toggle('open');
 $('#mm').tabIndex=0; $('#mm').setAttribute('aria-label','航跡。左右の矢印で次に流し直す向きを選ぶ');
 $('#mm').addEventListener('keydown',e=>{ if(!G.point||!G.point.real) return; const d={ArrowLeft:-45,ArrowRight:45}[e.key]; if(d){ e.preventDefault(); e.stopPropagation(); G.wantRaw=(((G.wantHdg==null?G.hdg:(G.wantRaw??G.wantHdg))+d)%360+360)%360; G.wantHdg=snapHdg(G.wantRaw); drawMini(); toast(`次の流し直しは${dir8(G.wantHdg)}へ`,1200,'',G.wantHdg!==G.wantRaw?`${dir8(G.wantRaw)}は浅くて流せないので、近い向きにした`:''); } });
-$('#mm').addEventListener('click',e=>{ if(!G.point||!G.point.real) return; const r=$('#mm').getBoundingClientRect(), dx=e.clientX-r.left-r.width/2, dy=e.clientY-r.top-r.height/2; if(Math.hypot(dx,dy)<6) return;
+$('#mm').addEventListener('click',e=>{ if(!G.point||!G.point.real) return; const r=$('#mm').getBoundingClientRect(), o=G.mmS0||[r.width/2,r.height/2], dx=e.clientX-r.left-o[0], dy=e.clientY-r.top-o[1]; if(Math.hypot(dx,dy)<6) return;
   G.wantRaw=(Math.atan2(dx,-dy)*180/Math.PI+360)%360; G.wantHdg=snapHdg(G.wantRaw); drawMini(); toast(`次の流し直しは${dir8(G.wantHdg)}へ`,1400,'',Math.abs(((G.wantHdg-G.wantRaw)%360+540)%360-180)>8?`${dir8(G.wantRaw)}は浅くて流せないので、近い向きにした`:''); });
 $('#bMm').onclick=()=>{ const m=$('#mmBox'); m.classList.toggle('pshow'); $('#bMm').classList.toggle('on',m.classList.contains('pshow')); if(m.classList.contains('pshow')){ mmBase=null; setTimeout(drawMini,0); toast('航跡の地図をタップすると、次に流し直す向きを選べる',1800); } };
 const rodLab=()=>{ $('#bRodAuto').textContent='竿先：'+((REC.ui||{}).rodMode==='on'?'常に表示':'自動'); }; setTimeout(rodLab,0);
@@ -2851,8 +2877,8 @@ addEventListener('keydown',e=>{ if(!$('#endDlg').classList.contains('hide')){ if
   switch(e.code){ case 'Space': e.preventDefault(); awase(); break; case 'ArrowUp': case 'KeyW': e.preventDefault(); SND.init(); G.reel=true; G.auto=false; G.autoResume=false; G.reelKey=e.code; break;
     case 'ArrowDown': case 'KeyS': e.preventDefault(); clutch(); G.dropHold=G.state==='falling'; G.fallT=0; G.dropKey=e.code; break; case 'KeyZ': sasou(); break; case 'KeyA': engPress(-1); break; case 'KeyD': engPress(1); break; case 'KeyN': if(G.nab) chaseNabura(); break; case 'KeyR': kaishu(); break; case 'KeyC': { const ks=Object.keys(RIGS); setRig(ks[(ks.indexOf(G.rigId)+1)%ks.length]); break; }
     case 'KeyQ': case 'ArrowLeft': setDrag(G.drag-.5); break; case 'KeyE': case 'ArrowRight': setDrag(G.drag+.5); break; } });
-addEventListener('keyup',e=>{ if(e.code===G.reelKey||e.code==='ArrowUp'||e.code==='KeyW'){ G.reel=false; G.reelKey=null; } if(e.code===G.dropKey){ G.dropHold=false; G.dropKey=null; } if((e.code==='KeyA'&&G.eng<0)||(e.code==='KeyD'&&G.eng>0)) G.eng=0; });
-addEventListener('blur',()=>{ G.reel=false; G.dropHold=false; G.eng=0; });
+addEventListener('keyup',e=>{ if(e.code===G.reelKey||e.code==='ArrowUp'||e.code==='KeyW'){ G.reel=false; G.reelKey=null; } if(e.code===G.dropKey){ G.dropHold=false; G.dropKey=null; } if(e.code==='KeyA') engRelease(-1); if(e.code==='KeyD') engRelease(1); });
+addEventListener('blur',()=>{ G.reel=false; G.dropHold=false; G.eng=0; G.engH={}; });
 
 // ============ メインループ ============
 function step(dt){ G.t+=dt; G.drift+=G.driftV*dt; if(G.clock) G.clock+=dt*1000*TIME_SCALE;
@@ -2885,7 +2911,7 @@ function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; if(innerW
 resize(); buildMenu(); initMapUI(); renderMap(); drawTide(); populate(); initParts(); requestAnimationFrame(frame);
 addEventListener('resize',()=>{ if(G.mode==='menu'){ renderMap(); drawTide(); } });
 // テスト用
-window.G=G; window.SPI=SPI; window.__pts=POINTS; window.__dbg={fightLabel,engPress,engStep,engOK,bayK,areaW,teethTick,checkVer,showNewVer,verNewer,startDolphins,endDolphins,dolTick,dolNear,judge,decide:k=>decideCore(k,JUDGE,true),sakuraZone,tunaPeriod,startNabura,chaseNabura,endNabura,nabStock,setSpot,redrift,updateSea,step,populate,resetRig,sasou,bottomAt,startBite,hookFish,landFish,awase,clutch,startGame,drawFish,showCatch,makeFish};
+window.G=G; window.SPI=SPI; window.__pts=POINTS; window.__dbg={fightLabel,engPress,engRelease,engStep,engOK,engChase,attraction,bayK,areaW,teethTick,checkVer,showNewVer,verNewer,startDolphins,endDolphins,dolTick,dolNear,judge,decide:k=>decideCore(k,JUDGE,true),sakuraZone,tunaPeriod,startNabura,chaseNabura,endNabura,nabStock,setSpot,redrift,updateSea,step,populate,resetRig,sasou,bottomAt,startBite,hookFish,landFish,awase,clutch,startGame,drawFish,showCatch,makeFish};
 </script>
 </body>
 </html>
