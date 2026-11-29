@@ -67,6 +67,14 @@ html,body{margin:0;height:100%;background:#061420;color:var(--ink);font-family:"
 #bNab{left:50%;transform:translateX(-50%);bottom:96px;font:inherit;font-size:17px;font-weight:800;color:#2a1a00;background:#ffd36a;border:0;border-radius:14px;padding:8px 22px;cursor:pointer;box-shadow:0 0 0 0 rgba(255,211,106,.7);animation:nabp 1.2s infinite;display:flex;flex-direction:column;align-items:center;line-height:1.1}
 #bNab small{font-size:10px;font-weight:400;opacity:.7}
 #bNab.hide{display:none}
+#eng{left:50%;transform:translateX(-50%);bottom:92px;display:flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:rgba(10,40,80,.6);border:2px solid rgba(255,255,255,.75)}
+#eng.hide{display:none}
+#eng .eb{font:inherit;width:54px;height:40px;border:0;border-radius:999px;background:#fff;color:#1d4f91;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.3);touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#eng .eb.on{background:#ffd36a;color:#4a3500;transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+#eng .eb:disabled{opacity:.4;cursor:default}
+#eng .el{color:#fff;font-size:13px;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-width:76px;text-align:center;-webkit-user-select:none;user-select:none}
+#eng .el small{font-size:10px;opacity:.75}
+#eng:not(.hide)~#bNab{bottom:146px}
 @keyframes nabp{0%{box-shadow:0 0 0 0 rgba(255,211,106,.7)}100%{box-shadow:0 0 0 14px rgba(255,211,106,0)}}
 #toast{left:50%;top:24%;transform:translateX(-50%);font-size:clamp(20px,4vw,34px);font-weight:800;text-shadow:0 2px 8px #000,0 0 2px #000;pointer-events:none;opacity:0;transition:opacity .25s;white-space:normal;width:max-content;max-width:min(92vw,560px);line-height:1.3;text-align:center}
 #toast small{display:block;font-size:.5em;font-weight:600;opacity:.9}
@@ -196,6 +204,7 @@ body.phone #mmBox{display:none!important}
 body.phone #mmBox.pshow{display:block!important;right:6px;left:auto;bottom:calc(150px + env(safe-area-inset-bottom));width:160px;z-index:3}
 body.phone #info{top:calc(6px + env(safe-area-inset-top));left:6px;right:84px;min-width:0;padding:5px 46px 5px 9px;font-size:12px;line-height:1.45;display:flex;flex-wrap:wrap;column-gap:12px;row-gap:0;align-items:baseline}
 body.phone #info .row{gap:5px}
+#info .row>.muted{white-space:nowrap;flex:none}
 body.phone #info .big{font-size:17px}
 body.phone #info .opt{display:none}
 body.phone #info.open .opt{display:flex;flex-basis:100%}
@@ -219,6 +228,13 @@ body.phone #ctrls{bottom:calc(8px + env(safe-area-inset-bottom));gap:6px}
 body.phone #toast{top:30%;left:calc(50% - 44px);max-width:calc(100vw - 104px)}
 body.phone #bNab{bottom:calc(84px + env(safe-area-inset-bottom))}
 body.phone #bNab small{display:none}
+body.phone #eng{bottom:calc(78px + env(safe-area-inset-bottom))}
+body.phone #eng small{display:none}
+body.phone #eng .eb{width:58px;height:40px}
+body.phone #eng:not(.hide)~#bNab{bottom:calc(130px + env(safe-area-inset-bottom))}
+body.phone.land #eng{bottom:calc(62px + env(safe-area-inset-bottom))}
+body.phone.land #eng .eb{height:34px}
+body.phone.land #eng:not(.hide)~#bNab{bottom:calc(108px + env(safe-area-inset-bottom))}
 /* スマホを横にしたとき：高さが足りないので、帯を短く・ボタンを低く */
 body.phone.land #info{right:auto;max-width:48vw}
 body.phone.land #ff{height:min(52vh,240px)}
@@ -510,6 +526,7 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
   <button class="cb" id="bAwase">合わせ<small>スペース</small></button>
   <button class="cb" id="bKaishu">回収<small>R</small></button>
 </div>
+<div id="eng" class="hud hide"><button class="eb" id="eL" aria-label="左へ走る">◀</button><span class="el"><b id="eLab">エンジン</b><small>A / D</small></span><button class="eb" id="eR" aria-label="右へ走る">▶</button></div>
 <button class="hud hide" id="bNab">なぶらへ<small>N</small></button>
 <div id="toast" class="hud"></div>
 <div id="coach" class="hud hide"></div>
@@ -528,7 +545,7 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
           </div>
         </div>
       </header>
-      <div id="verNote" role="status"><b>正式版 v1.0</b>　ときどきページを再読み込み（更新）すると、いつも最新版で遊べます。新しい版が出たら、ここでお知らせします。</div>
+      <div id="verNote" role="status"><b>正式版 v1.1</b>　ときどきページを再読み込み（更新）すると、いつも最新版で遊べます。新しい版が出たら、ここでお知らせします。</div>
       <div id="tripSum"></div>
       <div class="menu-main">
         <section class="menu-block">
@@ -567,10 +584,10 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
         </div>
         <details class="howto">
           <summary><b>あそび方</b></summary>
-          <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりはゲージの上の札の色を見る。緑は<kbd>巻く</kbd>、橙は指を離して耐える（糸が出ている間に巻き続けると切れる）。重い魚はドラグを締める（赤い帯まで締めると切れやすい）。ゆるめすぎるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。</p>
+          <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりはゲージの上の札の色を見る。緑は<kbd>巻く</kbd>、橙は指を離して耐える（糸が出ている間に巻き続けると切れる）。重い魚はドラグを締める（赤い帯まで締めると切れやすい）。ゆるめすぎるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。　⑦船は「エンジン」の◀▶（キーA／D）を押している間、前後に走る。仕掛けを上げていれば全速、入っていれば微速。</p>
           <p>ボートは潮で流され、実際の海底地形（GEBCO）に沿って深さが変わります。浅くなりすぎたら<kbd>流し直し</kbd>。潮がよく動く時間と朝夕のまずめ時は魚の食いが立ちます。ゲームの中では5分で1時間が進みます。岩場で底を引きずると<b>根掛かり</b>。浅くなったら巻き上げ、深くなったら落とし直して「底を取り直す」のが船釣りのコツです。</p>
         </details>
-        <div class="src">正式版 v1.0 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
+        <div class="src">正式版 v1.1 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
       </div>
     </div>
     <div id="goBar"><div id="goSpot"></div><button class="go" id="bStart">出船！</button></div>
@@ -1044,7 +1061,7 @@ function drawFlat(c,L,fish,lk,o){
 // ============ 記録（ブラウザ内） ============
 const STORE='muroran-tsuri-game.v1';
 // ============ 版の確認（公開先の version.json と比べる） ============
-const APP_VER='1.0';
+const APP_VER='1.1';
 function verNewer(a,b){ const p=s=>String(s).split('.').map(n=>parseInt(n,10)||0), x=p(a), y=p(b); for(let i=0;i<Math.max(x.length,y.length);i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; }
 function checkVer(force){ if(location.protocol==='file:'&&!window.__verTest) return; const now=Date.now(); if(!force&&now-(checkVer.t||0)<6e5) return; checkVer.t=now;
   fetch('version.json?t='+now,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.v&&verNewer(j.v,APP_VER)) showNewVer(String(j.v)); }).catch(()=>{ }); }
@@ -1338,7 +1355,7 @@ function spawnAt(x){ if(dolNear()||G.dolCalm>0) return; const sp=wpick(SP,s=>spW
 function populate(){ G.fishes=[]; let guard=0; while(G.fishes.length<18&&guard++<60) spawnAt(rigX()+rand(-20,20)); }
 function maintainFish(){ const rx=rigX();
   for(let i=G.fishes.length-1;i>=0;i--){ const f=G.fishes[i]; if(f.state==='hooked') continue; const dx=f.x-rx; if((!f.nab&&(dx<-24||dx>26))||(f.nab&&Math.abs(dx)>40)||f.gone){ G.fishes.splice(i,1); for(const o of G.fishes) if(o.leader===f) o.leader=null; } }
-  let guard=0; while(G.fishes.length<18&&guard++<6) spawnAt(rx+(Math.random()<.75?rand(16,22):rand(-22,-16))); }
+  let guard=0; while(G.fishes.length<18&&guard++<6) { const dir=(G.engV||0)<-.3?-1:1; spawnAt(rx+dir*(Math.random()<.75?rand(16,22):rand(-22,-16))); } }
 
 // ============ 魚の動き・食いつき ============
 function hookBand(){ const r=G.rig, hk=rigDef().hooks; return {x:rigX(), y0:r.y-hk[hk.length-1], y1:r.y-hk[0]+.05}; }
@@ -1445,6 +1462,15 @@ function chaseNabura(){ SND.init(); const N=G.nab; if(!N||G.mode!=='play') retur
 function updateRun(dt){ const N=G.nab; if(!G.run||!N){ G.run=null; return; }
   const tgt=N.x-rigRel(), d=tgt-G.drift; if(Math.abs(d)<.8){ G.run=null; toast('なぶらの真上！ 落とせ！',1400,'hot','タナは浅い。5mくらいで<kbd>止める</kbd>'); return; }
   G.drift+=Math.sign(d)*Math.min(Math.abs(d),NAB.SPEED*dt); }
+const ENG={FAST:4,SLOW:.7};
+function engOK(){ return G.mode==='play'&&!G.bite&&!G.run&&!G.fight&&(G.state==='surface'||G.state==='idle'||G.state==='falling'); }
+function engBlocked(x){ if(G.point.real){ const [la,lo]=offsetLL(G.point.spot.lat,G.point.spot.lon,G.hdg,x), d=depthLL(la,lo); return d==null||d<5||(G.lake&&inKinryo(la,lo)); } return bottomAt(x)<5; }
+function engPress(d){ SND.init(); if(G.mode!=='play') return; if(G.bite){ toast('アタリ中！ 先に合わせよう',900); return; } if(!engOK()) return; G.eng=d; G.engW=0;
+  if(G.state!=='surface'&&!G.engHint){ G.engHint=1; toast('仕掛けが入っているので微速',1400,'','回収してから走ると速い'); } }
+function engStep(dt){ let v=0; if(G.eng&&engOK()){ const sp=G.state==='surface'?ENG.FAST:ENG.SLOW;
+    if(engBlocked(G.drift+G.eng*Math.max(8,sp*2.5))){ if(!G.engW){ G.engW=1; toast(G.lake&&G.point.real&&inKinryo(...offsetLL(G.point.spot.lat,G.point.spot.lon,G.hdg,G.drift+G.eng*12))?'この先は禁漁区':'この先は浅くて進めない',1100); } }
+    else v=G.eng*sp; }
+  G.engV=lerp(G.engV||0,v,1-Math.exp(-dt*(v?2.5:4))); if(Math.abs(G.engV)<.01) G.engV=0; G.drift+=G.engV*dt; }
 function nabDist(){ return G.nab?G.nab.x-rigX():0; }
 // 水面のしぶき・跳ねる小魚・鳥。画面の外なら矢印で方向と距離
 function drawNabura(V,y0){ const N=G.nab; if(!N) return; const c=ctx, s=V.sc, X=sx(V,N.x), fade=clamp(Math.min(N.t/3,(N.life-N.t)/6),0,1);
@@ -1640,7 +1666,7 @@ addEventListener('resize',resize);
 let ffBg=null; const FISHX=3.4; // 魚は見やすいよう実寸の3.4倍で描く
 function view(){ const sc=Math.min(H/(H<560?11:13),W/12)*(G.zoom||1), vh=H/sc;
   if(G.fight){ const fr=clamp(((G.freeB||H)/H)-.27,.2,.4); let top=G.camY-vh*fr; top=Math.max(top,-vh*.33); return {vh,sc,top,cx:W*.5}; }
-  let top=G.camY-vh*.45; top=Math.max(top,-vh*.33); const maxB=bottomAt(rigX())+3; top=Math.min(top,Math.max(-vh*.33,maxB-vh)); return {vh,sc,top,cx:W*.42}; }
+  let top=G.camY-vh*.45; top=Math.max(top,-vh*.33); const maxB=bottomAt(rigX())+1.5+(H-(G.freeB||H))/sc; top=Math.min(top,Math.max(-vh*.33,maxB-vh)); return {vh,sc,top,cx:W*.42}; }
 const sx=(V,x)=>V.cx+(x-G.camX)*V.sc, sy=(V,y)=>(y-V.top)*V.sc;
 function waterCol(d,a=1){ const k=1-Math.exp(-Math.max(0,d)/22); return `rgba(${lerp(40,3,k)|0},${lerp(122,16,k)|0},${lerp(150,30,k)|0},${a})`; }
 // 浮遊物（マリンスノー）：奥・中・手前の3層。手前ほど大きく速く動く
@@ -1920,7 +1946,7 @@ function drawSurface(V,y0){ const c=ctx, s=V.sc;
   // きらめき
   if(G.band!=='夜'){ c.fillStyle='rgba(255,255,255,.7)'; for(let i=0;i<14;i++){ const x=((hash(i)*W+G.t*14*(hash(i+1)-.5))%W+W)%W; if(Math.sin(G.t*3+i*2)>.6) c.fillRect(x,wv(x)-1,s*.25,1.5); } }
   // 船まわりの白波
-  const X=boatXf(V,y0); for(const [bxm,n] of G.run?[[1.55,7],[-5,9],[-6.2,7]]:[[1.55,4],[-5,3]]){ const [px,py]=X.P(bxm,0); for(let i=0;i<n;i++){ c.fillStyle=`rgba(255,255,255,${.35+.25*Math.sin(G.t*3+i)})`; c.beginPath(); c.ellipse(px+(i-n/2)*s*.2+Math.sin(G.t*2+i)*3,py+2,s*.16,s*.04,0,0,Math.PI*2); c.fill(); } } }
+  const X=boatXf(V,y0); for(const [bxm,n] of G.run||Math.abs(G.engV||0)>1.5?[[1.55,7],[-5,9],[-6.2,7]]:[[1.55,4],[-5,3]]){ const [px,py]=X.P(bxm,0); for(let i=0;i<n;i++){ c.fillStyle=`rgba(255,255,255,${.35+.25*Math.sin(G.t*3+i)})`; c.beginPath(); c.ellipse(px+(i-n/2)*s*.2+Math.sin(G.t*2+i)*3,py+2,s*.16,s*.04,0,0,Math.PI*2); c.fill(); } } }
 
 // ----- 仕掛け -----
 function drawHook(c,x,y,k,dir){ c.strokeStyle='#dfe4e8'; c.lineWidth=Math.max(1,k*.32); c.lineCap='round'; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+k*2.4);
@@ -2160,7 +2186,7 @@ function updateCoach(){ const hintOn=G.mode==='play'&&G.state==='idle'&&!G.bite&
   coach(s); placeCoach(); }
 // 操作ボタン・やりとりのゲージ・「なぶらへ」のどれよりも上に出す
 function placeCoach(){ const el=$('#coach'); if(el.classList.contains('hide')) return; let t=innerHeight;
-  for(const id of ['#ctrls','#gauge','#bNab']){ const e=$(id); if(!e||e.classList.contains('hide')||getComputedStyle(e).display==='none') continue; const r=e.getBoundingClientRect(); if(r.height) t=Math.min(t,r.top); }
+  for(const id of ['#ctrls','#gauge','#bNab','#eng']){ const e=$(id); if(!e||e.classList.contains('hide')||getComputedStyle(e).display==='none') continue; const r=e.getBoundingClientRect(); if(r.height) t=Math.min(t,r.top); }
   const b=Math.round(innerHeight-t+8); if(el._b!==b){ el._b=b; el.style.bottom=b+'px'; } }
 // この辺りにいる魚に、どの仕掛けがいちばん合うか（魚の名前は出さない）
 function bestRigHere(){ const rx=rigX(), sc={}, fr=ffReact(); for(const f of G.fishes){ if(f.gone||Math.abs(f.x-rx)>12||(Math.abs(f.x-rx)>1+f.y*.1||(fr!=null&&Math.abs(f.y-fr)>4))) continue; for(const k in RIGS) sc[k]=(sc[k]||0)+(f.sp.rig[k]||0); }
@@ -2209,6 +2235,9 @@ function updateHUD(){ updateCoach(); rodAuto(); $('#bRig').classList.toggle('dis
   const aw=$('#bAwase'); aw.firstChild.textContent=st==='landing'?'タモ入れ':'合わせ'; aw.classList.toggle('hot',st==='landing'); aw.classList.toggle('win',!!(G.bite&&G.bite.win&&G.bite.t<=G.bite.win.e)); // 合わせどき
   $('#bReel').classList.toggle('on',G.reel);
   const nb=$('#bNab'), nd=nabDist(), showN=!!G.nab&&!G.run&&!fighting&&st!=='snag'&&Math.abs(nd)>6; nb.classList.toggle('hide',!showN);
+  { const eg=$('#eng'), showE=G.mode==='play'&&!fighting&&st!=='snag'; eg.classList.toggle('hide',!showE);
+    if(showE){ const ok=engOK(); $('#eL').disabled=$('#eR').disabled=!ok; $('#eL').classList.toggle('on',ok&&G.eng<0); $('#eR').classList.toggle('on',ok&&G.eng>0);
+      const ev=G.engV||0, lb=Math.abs(ev)>.15?(Math.abs(ev)>1.5?'全速 ':'微速 ')+dir8(ev>0?G.hdg:(G.hdg+180)%360)+'へ':'エンジン', el=$('#eLab'); if(el.textContent!==lb) el.textContent=lb; } }
   if(showN) nb.firstChild.textContent=`なぶらへ ${nd>0?'→':'←'} ${Math.abs(nd).toFixed(0)}m`;
   const gg=$('#gauge'); gg.style.display=fighting||st==='snag'?'block':'none';
   if(G.fight||st==='snag'){ const brk=rigDef().brk, ten=G.fight?G.fight.ten:(G.snag&&G.reel?brk*.6:.3);
@@ -2697,7 +2726,7 @@ function drawMini(){ const cv=$('#mm'); if(!cv||!G.point||!G.point.real){ return
   x.save(); x.translate(bx,by); x.rotate(G.hdg*Math.PI/180); x.fillStyle='#ff7b2c'; x.strokeStyle='#fff'; x.lineWidth=1; x.beginPath(); x.moveTo(0,-7); x.lineTo(5,6); x.lineTo(-5,6); x.closePath(); x.fill(); x.stroke(); x.restore(); }
 function calcFFR(){ let mx=10; for(let xx=0;xx<=900;xx+=15) mx=Math.max(mx,bottomAt(xx)); return Math.ceil((mx+8)/10)*10; }
 function redrift(msg){ const sp=G.point&&G.point.spot; if(!sp) return; if(G.nab) endNabura(); if(G.dol){ if(Math.random()<.6){ G.dol=null; DOL.cool=rand(160,320); G.dolCalm=0; msg='イルカの群れから離れた'; } else { G.dol.follow=1; msg='イルカの群れがついてきた…'; } } G.hdg=chooseHeading(sp.lat,sp.lon,G.wantHdg??(G.lake||!G.clock?(G.hdg+rand(-30,30)+360)%360:(G.slack||tideSignAt(G.clock)===0)?G.hdg:tideHdg(sp.lat,sp.lon,G.clock)),G.wantHdg!=null||!(G.lake||!G.clock))??G.hdg; G.wantHdg=null;
-  if(G.trip){ G.trip.dn=(G.trip.dn||0)+1; G.trip.lb={}; } G.drift=0; G.camX=0; ffBg=null; G.ffR=calcFFR(); resetRig(); populate(); toast(msg||'流し直し',1400,'',`${dir8(G.hdg)}へ流れています`); }
+  if(G.trip){ G.trip.dn=(G.trip.dn||0)+1; G.trip.lb={}; } G.drift=0; G.camX=0; G.eng=0; G.engV=0; ffBg=null; G.ffR=calcFFR(); resetRig(); populate(); toast(msg||'流し直し',1400,'',`${dir8(G.hdg)}へ流れています`); }
 function saveSpot(s){ REC.spots=[{lat:s.lat,lon:s.lon,type:s.type},...(REC.spots||[]).filter(o=>Math.hypot(o.lat-s.lat,o.lon-s.lon)>.0005)].slice(0,8); saveRec(); }
 
 // ============ メニュー ============
@@ -2713,7 +2742,7 @@ function startGame(){ if(G.useReal&&G.spot&&G.spot.lake&&$('#inDate').value){ re
   if(firstPending()){ if($('#catch').classList.contains('hide')&&!restoreCatch()){} else return; } SND.init(); closeRigPop(); setTimeout(rigLabel,0); G.lake=!!(G.useReal&&G.spot&&isLake(G.spot.lat,G.spot.lon)); G.bg=G.useReal?bgPick(G.spot):null; bgLoad(G.bg); $('#tideLab').textContent=G.lake?'食い':'潮';
   if(G.useReal&&G.spot){ readClock(); G.wantHdg=null; G.hdg=isLake(G.spot.lat,G.spot.lon)?chooseHeading(G.spot.lat,G.spot.lon):chooseHeading(G.spot.lat,G.spot.lon,tideHdg(G.spot.lat,G.spot.lon,G.startClock),true); if(G.hdg==null){ G.hdg=0; $('#goSpot').innerHTML='<span style="color:#ffb547">ここは浅くて流せません。もう少し沖を選んでください</span>'; return; } G.point=makeRealPoint(G.spot); G.clock=G.startClock; G.season=monthSeason(new Date(G.clock).getMonth()); saveSpot(G.spot); mmBase=null; $('#mmBox').style.display='block'; }
   else { G.clock=null; G.ffR=null; $('#mmBox').style.display='none'; }
-  G.nab=null; G.run=null; NAB.cool=rand(25,60); G.dol=null; G.dolCalm=0; DOL.cool=rand(60,150); G.tideSign=null; updateSea(); $('#menu').classList.add('hide'); G.mode='play'; G.drift=G.point.start; G.camX=G.drift; G.t=0; G.count=0; G.fight=null; G.bite=null; G.snag=null; G.camY=2; resetRig(); populate(); initParts(); ffBg=null; resize();
+  G.nab=null; G.run=null; NAB.cool=rand(25,60); G.dol=null; G.dolCalm=0; DOL.cool=rand(60,150); G.tideSign=null; updateSea(); $('#menu').classList.add('hide'); G.mode='play'; G.drift=G.point.start; G.camX=G.drift; G.eng=0; G.engV=0; G.t=0; G.count=0; G.fight=null; G.bite=null; G.snag=null; G.camY=2; resetRig(); populate(); initParts(); ffBg=null; resize();
   G.drag={bait:3,jig:3.5,sabiki:2,bake:4}[G.rigId]; if(G.point.real){ G.ffR=calcFFR(); setTimeout(()=>toast(`${dir8(G.hdg)}へ流れています`,1600),1900); }
   G.nbT=0; placeLabel(); G.trip={c:[],pt:G.point.name,rig:G.rigId,bites:{},fr:[],dn:0,lb:{}}; $('#tripSum').classList.remove('on'); if(REC.tutDone) toast('<kbd>落とす</kbd>で仕掛けを投入',1800); }
 
@@ -2734,6 +2763,8 @@ $('#bSasou').addEventListener('pointerdown',e=>{e.preventDefault();sasou();});
 $('#bAwase').addEventListener('pointerdown',e=>{e.preventDefault();awase();});
 $('#bKaishu').addEventListener('pointerdown',e=>{e.preventDefault();kaishu();});
 $('#bNab').addEventListener('pointerdown',e=>{e.preventDefault();chaseNabura();});
+for(const [id,d] of [['#eL',-1],['#eR',1]]){ const b=$(id); b.addEventListener('pointerdown',e=>{ e.preventDefault(); engPress(d); });
+  for(const ev of ['pointerup','pointercancel','pointerleave','touchend','touchcancel']) b.addEventListener(ev,()=>{ if(G.eng===d) G.eng=0; }); b.addEventListener('contextmenu',e=>e.preventDefault()); }
 for(const [id,fn] of [['#bDrop',()=>clutch()],['#bSasou',()=>sasou()],['#bAwase',()=>awase()],['#bKaishu',()=>kaishu()],['#bNab',()=>chaseNabura()]]) $(id).addEventListener('click',e=>{ if(e.detail===0) fn(); }); // キーボード（Enter・Space）で押したとき
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button'); if(b&&e.detail>0&&G.mode==='play') b.blur(); },true); // マウスで押したボタンにフォーカスを残さない（スペース＝合わせ と取り合わない）
 $('#dMinus').onclick=()=>setDrag(G.drag-.5); $('#dPlus').onclick=()=>setDrag(G.drag+.5);
@@ -2818,14 +2849,14 @@ addEventListener('keydown',e=>{ if(!$('#endDlg').classList.contains('hide')){ if
   if(!$('#catch').classList.contains('hide')){ if(e.code==='Digit1'||e.code==='Numpad1') decide(true); else if(e.code==='Digit2'||e.code==='Numpad2') decide(false); else if((e.code==='Digit3'||e.code==='Numpad3')&&v_part(JUDGE)) decide('part'); else if((e.code==='Space'||e.code==='Enter')&&(!JUDGE||JUDGE.done)){ e.preventDefault(); $('#bNext').click(); } return; }
   if(e.repeat&&e.code!=='ArrowUp'&&e.code!=='KeyW') return;
   switch(e.code){ case 'Space': e.preventDefault(); awase(); break; case 'ArrowUp': case 'KeyW': e.preventDefault(); SND.init(); G.reel=true; G.auto=false; G.autoResume=false; G.reelKey=e.code; break;
-    case 'ArrowDown': case 'KeyS': e.preventDefault(); clutch(); G.dropHold=G.state==='falling'; G.fallT=0; G.dropKey=e.code; break; case 'KeyZ': sasou(); break; case 'KeyN': if(G.nab) chaseNabura(); break; case 'KeyR': kaishu(); break; case 'KeyC': { const ks=Object.keys(RIGS); setRig(ks[(ks.indexOf(G.rigId)+1)%ks.length]); break; }
+    case 'ArrowDown': case 'KeyS': e.preventDefault(); clutch(); G.dropHold=G.state==='falling'; G.fallT=0; G.dropKey=e.code; break; case 'KeyZ': sasou(); break; case 'KeyA': engPress(-1); break; case 'KeyD': engPress(1); break; case 'KeyN': if(G.nab) chaseNabura(); break; case 'KeyR': kaishu(); break; case 'KeyC': { const ks=Object.keys(RIGS); setRig(ks[(ks.indexOf(G.rigId)+1)%ks.length]); break; }
     case 'KeyQ': case 'ArrowLeft': setDrag(G.drag-.5); break; case 'KeyE': case 'ArrowRight': setDrag(G.drag+.5); break; } });
-addEventListener('keyup',e=>{ if(e.code===G.reelKey||e.code==='ArrowUp'||e.code==='KeyW'){ G.reel=false; G.reelKey=null; } if(e.code===G.dropKey){ G.dropHold=false; G.dropKey=null; } });
-addEventListener('blur',()=>{ G.reel=false; G.dropHold=false; });
+addEventListener('keyup',e=>{ if(e.code===G.reelKey||e.code==='ArrowUp'||e.code==='KeyW'){ G.reel=false; G.reelKey=null; } if(e.code===G.dropKey){ G.dropHold=false; G.dropKey=null; } if((e.code==='KeyA'&&G.eng<0)||(e.code==='KeyD'&&G.eng>0)) G.eng=0; });
+addEventListener('blur',()=>{ G.reel=false; G.dropHold=false; G.eng=0; });
 
 // ============ メインループ ============
 function step(dt){ G.t+=dt; G.drift+=G.driftV*dt; if(G.clock) G.clock+=dt*1000*TIME_SCALE;
-  if(G.nab){ G.nab.t+=dt; G.nab.x+=G.nab.v*dt; if(bottomAt(G.nab.x)<8) G.nab.v*=-1; } if(G.run) updateRun(dt); if(G.dol) dolStep(dt);
+  if(G.nab){ G.nab.t+=dt; G.nab.x+=G.nab.v*dt; if(bottomAt(G.nab.x)<8) G.nab.v*=-1; } if(G.run) updateRun(dt); else engStep(dt); if(G.dol) dolStep(dt);
   G.seaAcc=(G.seaAcc||0)+dt; if(G.seaAcc>1){ G.seaAcc=0; updateSea(); drawMini(); nabTick(); dolTick(); teethTick(); { const bd=bottomAt(rigX()); if(G.ffR&&bd>G.ffR-6){ G.ffR=Math.ceil((bd+12)/10)*10; ffBg=null; toast(`魚探の深さの目盛りを${G.ffR}mに広げた`,1200); } }
     if(G.trip){ const fr=ffReact(); if(fr!=null){ G.trip.fr.push([G.trip.dn||0,fr]); if(G.trip.fr.length>1200) G.trip.fr.shift(); } }
     if(G.point.real&&!G.bite&&(G.state==='surface'||G.state==='idle'||G.state==='falling')){ const [la,lo]=offsetLL(G.point.spot.lat,G.point.spot.lon,G.hdg,G.drift), d=depthLL(la,lo);
@@ -2849,12 +2880,12 @@ function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; if(innerW
   if(G.edge>.02){ G.edge*=Math.exp(-dt*3.2); $('#edge').style.opacity=G.edge.toFixed(3); } else if(G.edge){ G.edge=0; $('#edge').style.opacity=0; }
   if(REC.calm){ G.shake=0; if(cv.style.transform) cv.style.transform=''; } if(G.shake>.25){ G.shake*=Math.exp(-dt*9); cv.style.transform=`translate(${((Math.random()*2-1)*G.shake).toFixed(1)}px,${((Math.random()*2-1)*G.shake).toFixed(1)}px)`; } else if(G.shake){ G.shake=0; cv.style.transform=''; }
   drawScene(); drawRod(); drawFF();
-  G.hudAcc+=dt; if(G.hudAcc>.08){ G.hudAcc=0; updateHUD(); let t=H; for(const id of ['#ctrls','#gauge']){ const e=$(id); if(e&&e.style.display!=='none'){ const r=e.getBoundingClientRect(); if(r.height) t=Math.min(t,r.top); } } G.freeB=t; }
+  G.hudAcc+=dt; if(G.hudAcc>.08){ G.hudAcc=0; updateHUD(); let t=H; for(const id of ['#ctrls','#gauge','#eng']){ const e=$(id); if(e&&e.style.display!=='none'){ const r=e.getBoundingClientRect(); if(r.height) t=Math.min(t,r.top); } } G.freeB=t; }
   requestAnimationFrame(frame); }
 resize(); buildMenu(); initMapUI(); renderMap(); drawTide(); populate(); initParts(); requestAnimationFrame(frame);
 addEventListener('resize',()=>{ if(G.mode==='menu'){ renderMap(); drawTide(); } });
 // テスト用
-window.G=G; window.SPI=SPI; window.__pts=POINTS; window.__dbg={fightLabel,bayK,areaW,teethTick,checkVer,showNewVer,verNewer,startDolphins,endDolphins,dolTick,dolNear,judge,decide:k=>decideCore(k,JUDGE,true),sakuraZone,tunaPeriod,startNabura,chaseNabura,endNabura,nabStock,setSpot,redrift,updateSea,step,populate,resetRig,sasou,bottomAt,startBite,hookFish,landFish,awase,clutch,startGame,drawFish,showCatch,makeFish};
+window.G=G; window.SPI=SPI; window.__pts=POINTS; window.__dbg={fightLabel,engPress,engStep,engOK,bayK,areaW,teethTick,checkVer,showNewVer,verNewer,startDolphins,endDolphins,dolTick,dolNear,judge,decide:k=>decideCore(k,JUDGE,true),sakuraZone,tunaPeriod,startNabura,chaseNabura,endNabura,nabStock,setSpot,redrift,updateSea,step,populate,resetRig,sasou,bottomAt,startBite,hookFish,landFish,awase,clutch,startGame,drawFish,showCatch,makeFish};
 </script>
 </body>
 </html>
