@@ -116,7 +116,7 @@ body.phone.land #catchDesc{font-size:12px}
 #tripSum.on{display:block}
 #tripSum b{color:#ffd36a}
 #odai{margin:10px var(--menu-pad) 0;padding:7px 12px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);border-radius:14px;font-size:13px;line-height:1.75;color:#fff}
-#odai b{color:#ffd36a} #odai .ok{color:#b8ffdf;font-weight:700} #odai .stp{float:right;color:#ffd36a;font-weight:700}
+#odai b{color:#ffd36a} #odai .ok{color:#b8ffdf;font-weight:700} #odai .stp{float:right;color:#ffd36a;font-weight:700} #odai .snx{color:rgba(255,255,255,.75)} #portOdai small{color:var(--sub)}
 #port .card{max-width:640px;text-align:center;padding:12px 16px 0}
 #port h1{font-size:22px}
 #portRank{font-size:30px;font-weight:900;color:#ffd36a;margin:2px 0;letter-spacing:.05em}
@@ -133,7 +133,7 @@ body.phone.land #portTbl td.pn{display:none} body.phone.land #portTbl{font-size:
 #portOdai .ok{color:#7affc8} #portOdai span{display:inline-block;white-space:nowrap}
 #portMsg{font-size:12px;color:#ffb547;min-height:1em}
 .portBtns{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;padding:8px 0 12px;background:inherit}
-#bPortSave{font-size:14px;padding:8px 14px;border-radius:12px}
+#bPortSave,#bPortBg{font-size:14px;padding:8px 14px;border-radius:12px} #bPortBg:disabled{opacity:.55}
 body.phone.land #port .card{max-width:96vw;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
 body.phone.land #port h1{font-size:18px} body.phone.land #portRank{font-size:22px}
 body.phone.land #portCv{grid-column:2;grid-row:1/span 6;margin-top:8px}
@@ -626,7 +626,7 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
         <details class="howto">
           <summary><b>あそび方</b></summary>
           <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりはゲージの上の札の色を見る。緑は<kbd>巻く</kbd>、橙は指を離して耐える（糸が出ている間に巻き続けると切れる）。重い魚はドラグを締める（赤い帯まで締めると切れやすい）。ゆるめすぎるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。　⑦船は「エンジン」の◀▶（キーA／D）を押している間、前後に走る。仕掛けを上げていれば全速、入っていれば微速（底を引きずると根掛かりしやすく、エサの仕掛けは食いが落ちる）。大物に糸を出されたら、エンジンで魚の方へ追える。　⑧根魚は掛けた直後に根へ突っ込む（すぐ<kbd>巻く</kbd>で止める）。サクラマスやシイラは水面で跳ねる「エラ洗い」（跳ねたら指を離す）。</p>
-          <p><b>釣行の時間</b>：「2時間便」「半日便」（出船！の横のボタンでも切りかえ）は沖上がりに港で計量して点数（大きさ・レア・種類・持ち帰り判定。同じ魚ばかりより、いろいろな魚や大物が高い）とランク。持ち帰った魚は「今日の食卓」に並び、画像で保存できます。<b>今日のお題</b>は日付で毎日かわる3つ。全部できるとスタンプ。<b>上級</b>はやりとりの札をかくします。沖では船団（釣れている場所のしるし）、無線、風も。</p>
+          <p><b>釣行の時間</b>：「2時間便」「半日便」（出船！の横のボタンでも切りかえ）は沖上がりに港で計量して点数（大きさ・レア・種類・持ち帰り判定。同じ魚ばかりより、いろいろな魚や大物が高い）とランク。持ち帰った魚は「今日の食卓」に並び、画像で保存できます。<b>今日のお題</b>は日付で毎日かわる3つ。全部できるとスタンプ（1日1個）。3・5・10・20個たまると称号が付き、食卓の柄が増えます（港の「食卓の柄」で切りかえ）。<b>上級</b>はやりとりの札をかくします。沖では船団（釣れている場所のしるし）、無線、風も。</p>
           <p>ボートは潮で流され、実際の海底地形（GEBCO）に沿って深さが変わります。浅くなりすぎたら<kbd>流し直し</kbd>。潮がよく動く時間と朝夕のまずめ時は魚の食いが立ちます。ゲームの中では5分で1時間が進みます。岩場で底を引きずると<b>根掛かり</b>。浅くなったら巻き上げ、深くなったら落とし直して「底を取り直す」のが船釣りのコツです。</p>
         </details>
         <div class="src">正式版 v1.3 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
@@ -646,7 +646,7 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
   <canvas id="portCv" width="1200" height="750"></canvas>
   <div id="portOdai"></div>
   <div id="portMsg"></div>
-  <div class="portBtns"><button class="sbtn" id="bPortSave">食卓を画像で保存</button><button class="go" id="bPortClose">港にもどる</button></div>
+  <div class="portBtns"><button class="sbtn" id="bPortBg"></button><button class="sbtn" id="bPortSave">食卓を画像で保存</button><button class="go" id="bPortClose">港にもどる</button></div>
 </div></div>
 <!-- 釣果カード -->
 <div id="catch" class="ov hide">
@@ -1114,7 +1114,7 @@ function drawFlat(c,L,fish,lk,o){
 // ============ 記録（ブラウザ内） ============
 const STORE='muroran-tsuri-game.v1';
 // ============ 版の確認（公開先の version.json と比べる） ============
-const APP_VER='1.3';
+const APP_VER='1.3.1';
 function verNewer(a,b){ const p=s=>String(s).split('.').map(n=>parseInt(n,10)||0), x=p(a), y=p(b); for(let i=0;i<Math.max(x.length,y.length);i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; }
 function checkVer(force){ if(location.protocol==='file:'&&!window.__verTest) return; const now=Date.now(); if(!force&&now-(checkVer.t||0)<6e5) return; checkVer.t=now;
   fetch('version.json?t='+now,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.v&&verNewer(j.v,APP_VER)) showNewVer(String(j.v)); }).catch(()=>{ }); }
@@ -1126,7 +1126,7 @@ addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible
 addEventListener('pageshow',e=>{ if(e.persisted) checkVer(true); });
 let REC={zukan:{},log:[],sound:true};
 try{ const s=JSON.parse(localStorage.getItem(STORE)||'null'); if(s) REC=Object.assign(REC,s); }catch(e){}
-const SETK=['sound','calm','vib','lic','ui','target','tgtSeq','spots','tutDone','titleK'], SUBK=['lic','ui'];
+const SETK=['sound','calm','vib','lic','ui','target','tgtSeq','spots','tutDone','titleK','tableBg'], SUBK=['lic','ui'];
 function setSnap(o){ const r={}; for(const k of SETK) r[k]=JSON.stringify(o[k]); for(const k of SUBK){ const v=o[k]; if(v&&typeof v==='object'&&!Array.isArray(v)) for(const s in v) r[k+'.'+s]=JSON.stringify(v[s]); } return r; }
 // このタブで変えた設定（lic・ui は項目ごと）。[キー, 項目 or null, 値]
 function setDiff(o,base){ const ch=[]; if(!base) return ch; for(const k of SETK){ const whole=JSON.stringify(o[k]);
@@ -1159,7 +1159,7 @@ addEventListener('storage',e=>{ if(e.key!==STORE||!e.newValue||NOSTORE) return; 
 function staleCard(){ let J; try{ J=JUDGE; }catch(_){ return; } if(J&&!JUDGE.done&&(JUDGE.gen||0)!==(REC.resetAt||0)&&!$('#catch').classList.contains('hide')){ JUDGE.done=true; $('#catch').classList.add('hide'); if(G.state==='card') resetRig(); toast('別のタブで記録をリセットした',1800); } }
 function syncReset(){ try{ const cur=JSON.parse(localStorage.getItem(STORE)||'null'); if(cur&&(cur.resetAt||0)>(REC.resetAt||0)) mergeRec(cur); }catch(_){ } }
 function mergeRec(cur){ const o=x=>x&&typeof x==='object'&&!Array.isArray(x); if(!o(cur)) return;
-  if((cur.resetAt||0)>(REC.resetAt||0)){ for(const k of ['zukan','log','judge','tunaBag','sakuraDay','pending','pendings','lastTrip','doneIds','tutDone','titleK','best','odai','stamps']){ if(k in cur) REC[k]=cur[k]; else delete REC[k]; } REC.resetAt=cur.resetAt; G.dz={}; G.dj={ok:0,ng:0}; G.dsd={}; staleCard(); return; }
+  if((cur.resetAt||0)>(REC.resetAt||0)){ for(const k of ['zukan','log','judge','tunaBag','sakuraDay','pending','pendings','lastTrip','doneIds','tutDone','titleK','best','odai','stamps','tableBg']){ if(k in cur) REC[k]=cur[k]; else delete REC[k]; } REC.resetAt=cur.resetAt; G.dz={}; G.dj={ok:0,ng:0}; G.dsd={}; staleCard(); return; }
   if((REC.resetAt||0)>(cur.resetAt||0)) return;
   if(o(cur.zukan)){ const zk=JSON.parse(JSON.stringify(cur.zukan)); for(const k in (G.dz||{})){ const a=zk[k]||(zk[k]={n:0,best:0}); a.n+=G.dz[k].n; a.best=Math.max(a.best,G.dz[k].best); } for(const k in REC.zukan) if(!zk[k]) zk[k]=REC.zukan[k]; REC.zukan=zk; }
   if(Array.isArray(cur.log)){ const key=e=>e.j!=null?'j'+e.j+'|'+(e.k||0):e.at+'|'+e.id+'|'+e.size+'|'+(e.k||0), m=new Map(); for(const e of cur.log) if(o(e)) m.set(key(e),e); const cdone=new Set(Array.isArray(cur.doneIds)?cur.doneIds:[]); for(const e of REC.log){ const p=m.get(key(e)); m.set(key(e),p&&p.keep!==undefined&&(e.keep===undefined||e.j!=null&&cdone.has(e.j))?p:e); } REC.log=[...m.values()].sort((a,b)=>b.at-a.at).slice(0,100); }
@@ -1212,6 +1212,7 @@ function saveNow(){ G.saveQ=0; if(NOSTORE){ SAVE_ERR=0; if(!G.noStoreMsg){ G.noS
 // 読んだ記録を項目ごとに確かめる（こわれた項目だけ捨てて、読める記録は残す）
 function validateRec(){ const o=x=>x&&typeof x==='object'&&!Array.isArray(x);
   if(REC.best!==undefined){ if(!o(REC.best)) delete REC.best; else for(const k in REC.best){ const b=REC.best[k]; if(!o(b)||typeof b.sc!=='number'||!isFinite(b.sc)) delete REC.best[k]; } }
+  if(REC.tableBg!==undefined&&typeof REC.tableBg!=='string') delete REC.tableBg;
   if(REC.stamps!==undefined&&!(typeof REC.stamps==='number'&&isFinite(REC.stamps)&&REC.stamps>=0)) delete REC.stamps;
   if(REC.odai!==undefined&&!(o(REC.odai)&&typeof REC.odai.d==='string'&&Array.isArray(REC.odai.list)&&REC.odai.list.length===3&&REC.odai.list.every(o)&&Array.isArray(REC.odai.done)&&REC.odai.done.length===3)) delete REC.odai;
   if(REC.course!==undefined&&!['free','short','half'].includes(REC.course)) delete REC.course;
@@ -2865,18 +2866,17 @@ function showPort(T){ const el=$('#port'), S=tripScore(T), timed=!!T.lim, full=!
     else bt=pb?`<span style="color:var(--sub);font-weight:600">${crs}の自己ベスト ${pb.sc}点</span>`:''; }
   if(!timed) bt='<span style="color:var(--sub);font-weight:600">「出船！」の横で「2時間便」を選ぶと、点数とランクが付く</span>';
   $('#portBest').innerHTML=bt; $('#portMsg').textContent='';
-  const O=odaiCur(); $('#portOdai').innerHTML=O?`<b>今日のお題</b>　`+O.list.map((m,i)=>`<span class="${O.done[i]?'ok':''}">${O.done[i]?'✓':'□'} ${odaiText(m)}</span>`).join('　')+(O.done.every(Boolean)?'　<b style="color:#ffd36a">スタンプ獲得！</b>':''):'';
-  el.classList.remove('hide'); drawTable($('#portCv'),T,S,rk); setTimeout(()=>$('#bPortClose').focus({preventScroll:true}),0); }
+  const O=odaiCur(); $('#portOdai').innerHTML=O?`<b>今日のお題</b>　`+O.list.map((m,i)=>`<span class="${O.done[i]?'ok':''}">${O.done[i]?'✓':'□'} ${odaiText(m)}</span>`).join('　')+(O.done.every(Boolean)?'　<b style="color:#ffd36a">スタンプ獲得！</b>':'')+`<br><small>スタンプ ${REC.stamps||0}個・${stampNext()}</small>`:'';
+  el.classList.remove('hide'); G.portArgs=[T,S,rk]; portBgLab(); drawTable($('#portCv'),T,S,rk); setTimeout(()=>$('#bPortClose').focus({preventScroll:true}),0); }
 // 今日の食卓：持ち帰った魚の料理写真を木のテーブルに並べる
 async function drawTable(cv,T,S,rk){ const x=cv.getContext('2d'), Wd=cv.width, Hd=cv.height, kept=keptOf(T), seen=new Set(), dishes=[];
   for(const m of kept.slice().sort((a,b)=>b.size-a.size)){ if(seen.has(m.id)||NODISH.includes(m.id)||!DISH[m.id]) continue; seen.add(m.id); dishes.push(m); if(dishes.length>=6) break; }
   const n=dishes.length, imgs=await Promise.all(dishes.map(m=>{ const d=dishImg(m.id); return d.p.then(ok=>ok?d.img:null); }));
   // テーブル
-  const g=x.createLinearGradient(0,0,0,Hd); g.addColorStop(0,'#7a4e2c'); g.addColorStop(1,'#4f301a'); x.fillStyle=g; x.fillRect(0,0,Wd,Hd);
-  for(let i=0;i<9;i++){ const y=i*Hd/8; x.fillStyle=`rgba(0,0,0,${.12+.05*(i%2)})`; x.fillRect(0,y-2,Wd,3); x.strokeStyle='rgba(255,220,170,.06)'; x.lineWidth=2; for(let k=0;k<5;k++){ x.beginPath(); x.moveTo(0,y+12+k*14+hash(i*7+k)*6); x.bezierCurveTo(Wd*.3,y+6+k*14,Wd*.6,y+20+k*14,Wd,y+10+k*14); x.stroke(); } }
+  drawTableBg(x,Wd,Hd,tableBgKey());
   x.fillStyle='rgba(255,255,255,.93)'; x.font='bold 54px sans-serif'; x.textAlign='left'; x.textBaseline='alphabetic'; x.fillText('今日の食卓',44,84);
   x.font='26px sans-serif'; x.fillStyle='rgba(255,240,220,.9)'; x.fillText(`${tripPlace(T)}　${S.n}匹・${S.kinds}種・${S.w.toFixed(1)}kg`+(rk?`　${rk[1]} ${S.sc}点`:''),46,126);
-  x.textAlign='right'; x.font='22px sans-serif'; x.fillStyle='rgba(255,240,220,.7)'; x.fillText('室蘭沖ボート釣り',Wd-40,64); if(T.c0) x.fillText(ymd(new Date(T.c0)).replace(/-/g,'/'),Wd-40,94);
+  x.textAlign='right'; x.font='22px sans-serif'; x.fillStyle='rgba(255,240,220,.7)'; x.fillText('室蘭沖ボート釣り',Wd-40,64); if(T.c0) x.fillText(ymd(new Date(T.c0)).replace(/-/g,'/'),Wd-40,94); { const L=STAMP_LV[stampLv()]; if(L.name){ x.font='bold 22px sans-serif'; x.fillStyle='#ffd36a'; x.fillText(`「${L.name}」`,Wd-40,126); } }
   if(!n){ x.textAlign='center'; x.fillStyle='rgba(255,255,255,.9)'; x.font='bold 40px sans-serif'; x.fillText(S.n?'今日はキャッチ＆リリース':'今日は魚なし…',Wd/2,Hd/2);
     x.font='26px sans-serif'; x.fillStyle='rgba(255,240,220,.85)'; x.fillText(S.n?'持ち帰った魚がいないので、食卓はまた今度':'次の釣行でおかずを釣ろう',Wd/2,Hd/2+50); return; }
   const cols=n<=3?n:3, rows=n<=3?1:2, cw=(Wd-80)/cols, ch=(Hd-190)/rows, R=Math.min(cw,ch)*.38;
@@ -2893,6 +2893,29 @@ function portSave(){ const cv=$('#portCv'), msg=$('#portMsg'); const fn=`muroran
       const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=fn; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); msg.textContent='保存しました（ダウンロードを見てください）'; },'image/png'); }
   catch(e){ msg.textContent='画像にできませんでした。スクリーンショットで保存してください'; } }
 
+// スタンプの段階：たまると称号が付き、食卓の柄が増える
+const STAMP_LV=[{n:0,name:'',bg:'wood',bgName:'木のテーブル'},{n:3,name:'港の顔なじみ',bg:'ai',bgName:'藍の敷物'},{n:5,name:'大漁旗の釣り人',bg:'flag',bgName:'大漁旗'},{n:10,name:'室蘭の食通',bg:'shu',bgName:'朱塗りのお膳'},{n:20,name:'献立名人',bg:'kin',bgName:'金の屏風'}];
+function stampLv(n){ n=n==null?(REC.stamps||0):n; let k=0; STAMP_LV.forEach((L,i)=>{ if(n>=L.n) k=i; }); return k; }
+function stampNext(){ const N=STAMP_LV[stampLv()+1]; return N?`あと${N.n-(REC.stamps||0)}個で称号「${N.name}」・食卓に「${N.bgName}」`:'称号と食卓の柄はぜんぶそろった'; }
+function tableBgKey(){ const k=stampLv(), i=STAMP_LV.findIndex(L=>L.bg===REC.tableBg); return i>=0&&i<=k?REC.tableBg:STAMP_LV[k].bg; }
+function portBgLab(){ const b=$('#bPortBg'); if(!b) return; const k=stampLv(); b.disabled=!k; b.textContent=k?`食卓の柄：${STAMP_LV.find(L=>L.bg===tableBgKey()).bgName} ▸`:'食卓の柄：スタンプ3個で増える'; }
+function portBgNext(){ const k=stampLv(); if(!k||!G.portArgs) return; const i=STAMP_LV.findIndex(L=>L.bg===tableBgKey()); REC.tableBg=STAMP_LV[(i+1)%(k+1)].bg; saveRec(); portBgLab(); drawTable($('#portCv'),...G.portArgs); }
+function drawTableBg(x,W,H,bg){
+  if(bg==='ai'){ const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#24467a'); g.addColorStop(1,'#132a4e'); x.fillStyle=g; x.fillRect(0,0,W,H);
+    const r=40; x.lineWidth=2.5; x.strokeStyle='rgba(220,235,255,.2)'; for(let row=0,y=-r;y<H+r;row++,y+=r*.5) for(let cx=(row%2)*r-r;cx<W+r;cx+=2*r){ x.fillStyle=g; x.beginPath(); x.arc(cx,y,r,0,Math.PI*2); x.fill(); for(const q of [r-3,r*.68,r*.36]){ x.beginPath(); x.arc(cx,y,q,0,Math.PI*2); x.stroke(); } } }
+  else if(bg==='flag'){ x.fillStyle='#f4efe4'; x.fillRect(0,0,W,H); x.save(); x.translate(W/2,H/2); x.rotate(-.45); const C=['#c8202b','#f4efe4','#1d4fa0','#f4efe4','#f2b705','#f4efe4'];
+    for(let i=-12;i<12;i++){ x.fillStyle=C[(i+120)%6]; x.fillRect(i*110,-W,110,2*W); } x.restore();
+    x.save(); x.globalAlpha=.16; x.fillStyle='#fff'; x.font='bold 330px serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('大漁',W*.5,H*.6); x.restore(); x.fillStyle='rgba(0,0,0,.12)'; x.fillRect(0,0,W,H); }
+  else if(bg==='shu'){ const g=x.createRadialGradient(W*.45,H*.45,40,W*.5,H*.5,W*.7); g.addColorStop(0,'#a3271b'); g.addColorStop(1,'#3f0906'); x.fillStyle=g; x.fillRect(0,0,W,H);
+    x.fillStyle='rgba(255,255,255,.07)'; x.beginPath(); x.ellipse(W*.3,H*.28,W*.35,H*.16,-.2,0,Math.PI*2); x.fill();
+    x.strokeStyle='#d6ae52'; x.lineWidth=7; x.strokeRect(16,16,W-32,H-32); x.lineWidth=1.5; x.strokeRect(30,30,W-60,H-60); }
+  else if(bg==='kin'){ const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#e6c46e'); g.addColorStop(1,'#b5873a'); x.fillStyle=g; x.fillRect(0,0,W,H);
+    const s=96; for(let i=0;i*s<W;i++) for(let j=0;j*s<H;j++){ x.fillStyle=`rgba(255,244,200,${(hash(i*31+j*7)*.16).toFixed(3)})`; x.fillRect(i*s,j*s,s,s); } x.strokeStyle='rgba(120,80,20,.2)'; x.lineWidth=1;
+    for(let i=0;i*s<W;i++){ x.beginPath(); x.moveTo(i*s,0); x.lineTo(i*s,H); x.stroke(); } for(let j=0;j*s<H;j++){ x.beginPath(); x.moveTo(0,j*s); x.lineTo(W,j*s); x.stroke(); }
+    x.lineWidth=12; x.strokeStyle='#2b1a0c'; for(const px of [W/3,W*2/3]){ x.beginPath(); x.moveTo(px,0); x.lineTo(px,H); x.globalAlpha=.25; x.stroke(); x.globalAlpha=1; } }
+  else { const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#7a4e2c'); g.addColorStop(1,'#4f301a'); x.fillStyle=g; x.fillRect(0,0,W,H);
+    for(let i=0;i<9;i++){ const y=i*H/8; x.fillStyle=`rgba(0,0,0,${.12+.05*(i%2)})`; x.fillRect(0,y-2,W,3); x.strokeStyle='rgba(255,220,170,.06)'; x.lineWidth=2; for(let k=0;k<5;k++){ x.beginPath(); x.moveTo(0,y+12+k*14+hash(i*7+k)*6); x.bezierCurveTo(W*.3,y+6+k*14,W*.6,y+20+k*14,W,y+10+k*14); x.stroke(); } } return; }
+  x.fillStyle='rgba(0,0,0,.4)'; x.fillRect(0,0,W,146); }
 // 今日のお題：日付（日本時間）で決まる3つ。1日のあいだの釣行ぜんぶで数える
 function odaiGen(key){ let h=0; for(const ch of key) h=(h*31+ch.charCodeAt(0))>>>0; const rnd=mulberry(h), pick=a=>a[Math.floor(rnd()*a.length)];
   const ns=monthSeason(new Date(key+'T12:00:00').getMonth());
@@ -2916,13 +2939,13 @@ function odaiCheck(ev){ const O=odaiCur(), got=[]; let ch=false;
     else if(ev.k==='course'&&m.t==='course') ok=true;
     else if(ev.k==='rush'&&m.t==='rush') ok=(O.p.r||0)>=m.n;
     if(ok){ O.done[i]=1; ch=true; got.push(odaiText(m)); } });
-  if(ch){ if(O.done.every(Boolean)&&!O.stamp){ O.stamp=1; REC.stamps=(REC.stamps||0)+1; got.push('3つ全部達成！ スタンプ1個'); } saveRec(); }
+  if(ch){ if(O.done.every(Boolean)&&!O.stamp){ O.stamp=1; REC.stamps=(REC.stamps||0)+1; got.push('3つ全部達成！ スタンプ1個'); const k1=stampLv(); if(k1>stampLv(REC.stamps-1)){ const L=STAMP_LV[k1]; REC.tableBg=L.bg; got.push(`スタンプ${L.n}個！ 称号「${L.name}」・食卓に「${L.bgName}」`); } } saveRec(); }
   else if(ev.k==='judge'||ev.k==='rush') saveRec();
   return got; }
 function odaiHud(){ const el=$('#iOdai'); if(!el) return; const O=odaiCur(), rest=O.list.filter((m,i)=>!O.done[i]).map(odaiText), tx=`${O.done.filter(Boolean).length}/3`+(rest.length?`　のこり：${rest.join('／')}`:'　全部達成！'); if(el.textContent!==tx) el.textContent=tx; }
 function odaiHTML(got){ return got.map(t=>`<span class="rec">お題達成！ ${t}</span>`).join(''); }
 function renderOdai(){ const el=$('#odai'); if(!el) return; const O=odaiCur();
-  el.innerHTML=`<b>今日のお題</b>（${O.d.slice(5).replace('-','/')}・毎日かわる。どの釣行でも数える）<span class="stp">スタンプ ${REC.stamps||0}個</span><br>`+O.list.map((m,i)=>`<span class="${O.done[i]?'ok':''}">${O.done[i]?'✓':'□'} ${odaiText(m)}</span>`).join('<br>'); }
+  el.innerHTML=`<b>今日のお題</b>（${O.d.slice(5).replace('-','/')}・毎日かわる。どの釣行でも数える）<span class="stp">スタンプ ${REC.stamps||0}個${stampLv()?`「${STAMP_LV[stampLv()].name}」`:''}</span><br>`+O.list.map((m,i)=>`<span class="${O.done[i]?'ok':''}">${O.done[i]?'✓':'□'} ${odaiText(m)}</span>`).join('<br>')+`<br><small class="snx">${stampNext()}</small>`; }
 // 持ち帰り判定のあと（正解・違反を釣行に数え、お題を進める）
 function onJudged(v,keep,part,aimBan){ if(!(v.need==='release'&&v.lv!=='check'&&!v.chk&&!aimBan)) return; const ok=!(keep&&!part), T=G.trip;
   if(T){ if(ok) T.jok=(T.jok||0)+1; else T.jng=(T.jng||0)+1; }
@@ -3030,7 +3053,7 @@ function tripSummary(){ const T=G.trip; G.trip=null; const el=$('#tripSum'); if(
 $('#bMenu').onclick=()=>{ const busy=G.bite||G.state==='fight'||G.state==='rooted'||G.state==='landing'||G.state==='snag';
   if(busy){ $('#endMsg').innerHTML=G.state==='snag'?'根掛かりしています。<br>釣行を終えると仕掛けは切って帰ります。':G.bite?'アタリが来ています。<br>釣行を終えると、この魚はあきらめます。':'魚が掛かっています。<br>釣行を終えると魚は逃げます。'; G.mode='pause'; G.reel=false; $('#endDlg').classList.remove('hide'); setTimeout(()=>$('#bEndBack').focus(),0); return; } endTrip(); };
 $('#bPortClose').onclick=()=>{ $('#port').classList.add('hide'); renderOdai(); buildMenu(); setTimeout(()=>$('#bStart').focus({preventScroll:true}),0); };
-$('#bPortSave').onclick=portSave;
+$('#bPortSave').onclick=portSave; $('#bPortBg').onclick=portBgNext;
 $('#bEndBack').onclick=()=>{ CAND=null; $('#endDlg').classList.add('hide'); if(G.mode==='pause') G.mode='play'; };
 $('#bEndGo').onclick=()=>{ $('#endDlg').classList.add('hide'); endTrip(); applyCand(); };
 function endTrip(){ const T0=G.trip; G.fleet=null; G.wind=null; if(T0&&T0.lim&&(T0.done||T0.over)){ T0.done=1; odaiCheck({k:'course'}); } $('#zukan').classList.add('hide'); closeRigPop();
@@ -3047,7 +3070,7 @@ let RESET_T=0;
 $('#bReset').onclick=()=>{ const now=Date.now(), m=$('#resetMsg');
   if(now-RESET_T>4000){ RESET_T=now; $('#bReset').textContent='本当に消す？（もう一度押す）'; $('#bReset').style.color='#ff9a9a'; m.textContent='図鑑・釣果・判定の成績が消えます';
     setTimeout(()=>{ if(Date.now()-RESET_T>=4000){ $('#bReset').textContent='記録をリセット'; $('#bReset').style.color=''; m.textContent=''; } },4100); return; }
-  RESET_T=0; const doReset=()=>{ const R2=JSON.parse(JSON.stringify(REC)); R2.resetAt=Date.now(); delete R2.doneIds; R2.zukan={}; R2.log=[]; for(const k of ['judge','tunaBag','sakuraDay','pending','pendings','tutDone','lastTrip','best','odai','stamps']) delete R2[k]; R2.titleK=0;
+  RESET_T=0; const doReset=()=>{ const R2=JSON.parse(JSON.stringify(REC)); R2.resetAt=Date.now(); delete R2.doneIds; R2.zukan={}; R2.log=[]; for(const k of ['judge','tunaBag','sakuraDay','pending','pendings','tutDone','lastTrip','best','odai','stamps','tableBg']) delete R2[k]; R2.titleK=0;
     let ok=true; if(!NOSTORE) try{ localStorage.setItem(STORE,JSON.stringify(R2)); }catch(_){ ok=false; }
     if(ok){ for(const k of Object.keys(REC)) delete REC[k]; Object.assign(REC,R2); G.count=0; G.dz={}; G.dj={ok:0,ng:0}; G.dsd={}; G.pend=new Set(); G.saveQ=0; SAVE_ERR=0; setTimeout(buildMenu,0); }
     $('#bReset').textContent='記録をリセット'; $('#bReset').style.color=''; m.textContent=!ok?'リセットを保存できませんでした。もう一度「記録をリセット」を2回押してください（ブラウザの保存領域がいっぱいか、保存できない設定です）':'まっさらにしました（音・振動・許可の設定は残しています。初回の案内はまた出ます）'; };
