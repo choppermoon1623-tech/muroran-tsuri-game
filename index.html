@@ -132,6 +132,22 @@ body.phone.land #portTbl td.pn{display:none} body.phone.land #portTbl{font-size:
 #portOdai{font-size:13px;line-height:1.7;margin:6px 0}
 #portOdai .ok{color:#7affc8} #portOdai span{display:inline-block;white-space:nowrap}
 #portMsg{font-size:12px;color:#ffb547;min-height:1em}
+#portNet{margin:6px auto 4px;max-width:480px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,30,60,.25);font-size:13px;text-align:center}
+#portNet .nt{font-weight:800;color:#ffd36a;margin-bottom:4px} #portNet .row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+#portNet input[type=text],#rkMe input[type=text]{font:inherit;font-size:16px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);width:11em;max-width:60vw;color:#123;background:#fff}
+#portNet .go{padding:8px 16px;font-size:15px} #portNet .nh{font-size:11.5px;color:var(--sub);margin-top:4px;display:block} #portNet label.nh{cursor:pointer}
+#portNet .nr{margin:2px 0} #portNet .nr b{color:#ffd36a;font-size:16px} #portNet .err{color:#ffb547;margin-top:4px} #portNet .sbtn{margin-top:6px;font-size:13px;padding:6px 12px}
+#rankOv .card{max-width:720px;width:100%}
+.rkTabs{display:flex;gap:6px;margin:8px 0 6px;flex-wrap:wrap} .rkTabs .sbtn{min-height:36px;padding:6px 14px} .rkTabs .sbtn.on,#rkSub .sbtn.on{background:var(--acc);color:#123;font-weight:800}
+#rkSub{font-size:13px;color:var(--sub);margin:4px 0 8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap} #rkSub .sbtn{min-height:32px;padding:4px 12px;font-size:13px}
+.rkT{width:100%;border-collapse:collapse;font-size:14px} .rkT td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left} .rkT td.n{text-align:right;font-weight:800;white-space:nowrap} .rkT td.r{width:3em;text-align:center;font-weight:800}
+.rkT tr.me td{background:rgba(255,211,106,.22)} .rkT td small{color:var(--sub);font-size:11.5px}
+.rkBig{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px} .rkBig>div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px;background:rgba(0,30,60,.2)}
+.rkBig .sp{font-weight:800} .rkBig .k{color:#ffd36a;font-weight:800} .rkBig .o{font-size:11.5px;color:var(--sub)} .rkBig .me{color:#fff3c4;font-weight:800;border-bottom:2px solid #ffd36a} .rkBig .none{opacity:.55}
+#rkMe{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap} #rkMe small{color:var(--sub);flex-basis:100%}
+.rkMsg{padding:18px 4px;color:var(--sub);text-align:center}
+body.phone.land #portNet{font-size:12px;padding:4px 8px;margin:4px 0;max-width:none} body.phone.land #portNet .nr b{font-size:14px} body.phone.land #portNet .nr{margin:0}
+body.phone #rankOv .card{padding:12px} body.phone .rkBig{grid-template-columns:1fr 1fr} body.phone .rkBig>div{font-size:12px}
 .portBtns{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;padding:8px 0 12px;background:inherit}
 #bPortSave,#bPortBg{font-size:14px;padding:8px 14px;border-radius:12px} #bPortBg:disabled{opacity:.55}
 body.phone.land #port .card{max-width:96vw;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
@@ -582,7 +598,7 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
           </div>
         </div>
       </header>
-      <div id="verNote" role="status"><b>正式版 v1.3</b>　ときどきページを再読み込み（更新）すると、いつも最新版で遊べます。新しい版が出たら、ここでお知らせします。</div>
+      <div id="verNote" role="status"><b>正式版 v1.4</b>　ときどきページを再読み込み（更新）すると、いつも最新版で遊べます。新しい版が出たら、ここでお知らせします。</div>
       <div id="tripSum"></div>
       <div id="odai"></div>
       <div class="menu-main">
@@ -621,15 +637,17 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
       <div class="menu-notes">
         <div class="menu-tools">
           <button class="sbtn" id="bZukan2">魚図鑑を見る</button>
+          <button class="sbtn" id="bRank">みんなの番付</button>
           <button class="sbtn" id="bReset">記録をリセット</button><span id="resetMsg" class="lead"></span>
         </div>
         <details class="howto">
           <summary><b>あそび方</b></summary>
           <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりはゲージの上の札の色を見る。緑は<kbd>巻く</kbd>、橙は指を離して耐える（糸が出ている間に巻き続けると切れる）。重い魚はドラグを締める（赤い帯まで締めると切れやすい）。ゆるめすぎるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。　⑦船は「エンジン」の◀▶（キーA／D）を押している間、前後に走る。仕掛けを上げていれば全速、入っていれば微速（底を引きずると根掛かりしやすく、エサの仕掛けは食いが落ちる）。大物に糸を出されたら、エンジンで魚の方へ追える。　⑧根魚は掛けた直後に根へ突っ込む（すぐ<kbd>巻く</kbd>で止める）。サクラマスやシイラは水面で跳ねる「エラ洗い」（跳ねたら指を離す）。</p>
           <p><b>釣行の時間</b>：「2時間便」「半日便」（出船！の横のボタンでも切りかえ）は沖上がりに港で計量して点数（大きさ・レア・種類・持ち帰り判定。同じ魚ばかりより、いろいろな魚や大物が高い）とランク。持ち帰った魚は「今日の食卓」に並び、画像で保存できます。<b>今日のお題</b>は日付で毎日かわる3つ。全部できるとスタンプ（1日1個）。3・5・10・20個たまると称号が付き、食卓の柄が増えます（港の「食卓の柄」で切りかえ）。<b>上級</b>はやりとりの札をかくします。沖では船団（釣れている場所のしるし）、無線、風も。</p>
+          <p><b>みんなの番付</b>：港の計量で「記録を送る」と、遊んだ人みんなと競えます。<b>点数</b>は2時間便・半日便ごとに今週（月曜に新しい週）と歴代。<b>大物番付</b>は魚ごとのいちばん大きい記録で、1位はその魚の「ぬし」（のんびりの釣行も入ります）。送るのはニックネームと釣果だけ。本名や学校名は書かないでね。</p>
           <p>ボートは潮で流され、実際の海底地形（GEBCO）に沿って深さが変わります。浅くなりすぎたら<kbd>流し直し</kbd>。潮がよく動く時間と朝夕のまずめ時は魚の食いが立ちます。ゲームの中では5分で1時間が進みます。岩場で底を引きずると<b>根掛かり</b>。浅くなったら巻き上げ、深くなったら落とし直して「底を取り直す」のが船釣りのコツです。</p>
         </details>
-        <div class="src">正式版 v1.3 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
+        <div class="src">正式版 v1.4 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
       </div>
     </div>
     <div id="goBar"><div id="goSpot"></div><button class="sbtn" id="bCourse" title="釣行の時間を切りかえる"></button><button class="go" id="bStart">出船！</button></div>
@@ -643,6 +661,7 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
   <div id="portRank"></div>
   <table id="portTbl"></table>
   <div id="portBest"></div>
+  <div id="portNet" class="hide"></div>
   <canvas id="portCv" width="1200" height="750"></canvas>
   <div id="portOdai"></div>
   <div id="portMsg"></div>
@@ -665,6 +684,15 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
 </div>
 
 <!-- 図鑑 -->
+<div id="rankOv" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="rkTitle">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h1 id="rkTitle" style="font-size:24px">みんなの番付</h1><button class="sbtn" id="bRkClose">とじる</button></div>
+    <div class="rkTabs" role="tablist"><button class="sbtn" data-t="week" role="tab">今週</button><button class="sbtn" data-t="all" role="tab">歴代</button><button class="sbtn" data-t="big" role="tab">大物番付</button></div>
+    <div id="rkSub"></div>
+    <div id="rkBody" aria-live="polite"></div>
+    <div id="rkMe"></div>
+  </div>
+</div>
 <div id="zukan" class="ov hide">
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center"><h1 style="font-size:26px">魚図鑑</h1><button class="sbtn" id="bZClose">とじる</button></div>
@@ -1114,7 +1142,7 @@ function drawFlat(c,L,fish,lk,o){
 // ============ 記録（ブラウザ内） ============
 const STORE='muroran-tsuri-game.v1';
 // ============ 版の確認（公開先の version.json と比べる） ============
-const APP_VER='1.3.1';
+const APP_VER='1.4';
 function verNewer(a,b){ const p=s=>String(s).split('.').map(n=>parseInt(n,10)||0), x=p(a), y=p(b); for(let i=0;i<Math.max(x.length,y.length);i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; }
 function checkVer(force){ if(location.protocol==='file:'&&!window.__verTest) return; const now=Date.now(); if(!force&&now-(checkVer.t||0)<6e5) return; checkVer.t=now;
   fetch('version.json?t='+now,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.v&&verNewer(j.v,APP_VER)) showNewVer(String(j.v)); }).catch(()=>{ }); }
@@ -2865,9 +2893,84 @@ function showPort(T){ const el=$('#port'), S=tripScore(T), timed=!!T.lim, full=!
     else if(S.sc>0&&(!pb||S.sc>pb.sc)){ bt=`自己ベスト更新！${pb?`（これまで ${pb.sc}点）`:''}`; REC.best[T.course]={sc:S.sc,d:Date.now(),pt:T.pt}; saveRec(); }
     else bt=pb?`<span style="color:var(--sub);font-weight:600">${crs}の自己ベスト ${pb.sc}点</span>`:''; }
   if(!timed) bt='<span style="color:var(--sub);font-weight:600">「出船！」の横で「2時間便」を選ぶと、点数とランクが付く</span>';
-  $('#portBest').innerHTML=bt; $('#portMsg').textContent='';
+  $('#portBest').innerHTML=bt; $('#portMsg').textContent=''; netPort(T,timed&&full);
   const O=odaiCur(); $('#portOdai').innerHTML=O?`<b>今日のお題</b>　`+O.list.map((m,i)=>`<span class="${O.done[i]?'ok':''}">${O.done[i]?'✓':'□'} ${odaiText(m)}</span>`).join('　')+(O.done.every(Boolean)?'　<b style="color:#ffd36a">スタンプ獲得！</b>':'')+`<br><small>スタンプ ${REC.stamps||0}個・${stampNext()}</small>`:'';
   el.classList.remove('hide'); G.portArgs=[T,S,rk]; portBgLab(); drawTable($('#portCv'),T,S,rk); setTimeout(()=>$('#bPortClose').focus({preventScroll:true}),0); }
+// ============ みんなの番付（v1.4）：記録サーバー hm-scores（Cloudflare Workers＋D1）に送る ============
+// 送るのはニックネーム・端末ごとのでたらめな番号・釣果（魚の種類と大きさ）・判定の数・便。点数はサーバーが計算し直す。
+const NET_URL=(()=>{ try{ const q=new URLSearchParams(location.search).get('net'); if(q&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(q)) return q; }catch(e){} return 'https://hm-scores.choppermoon1623.workers.dev'; })();
+const NETK='muroranTsuriNet'; let NETO=null;
+const escH=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function netSet(o){ NETO=o; try{ localStorage.setItem(NETK,JSON.stringify(o)); }catch(e){} }
+function netGet(){ if(NETO) return NETO; let o={}; try{ o=JSON.parse(localStorage.getItem(NETK)||'{}')||{}; }catch(e){ o={}; } if(typeof o!=='object') o={};
+  if(!/^[a-z0-9]{16,40}$/.test(o.pid||'')){ const a=new Uint8Array(12); crypto.getRandomValues(a); o.pid=Array.from(a,b=>b.toString(36).padStart(2,'0')).join(''); netSet(o); } NETO=o; return o; }
+async function netFetch(path,opt){ const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),8000);
+  try{ const r=await fetch(NET_URL+path,Object.assign({signal:ac.signal,cache:'no-store'},opt||{})); let j=null; try{ j=await r.json(); }catch(e){}
+    if(!r.ok||!j) throw Object.assign(new Error(j&&j.err||'記録サーバーにつながりませんでした'),{j}); return j; }
+  catch(e){ if(e.name==='AbortError'||e instanceof TypeError) throw new Error('記録サーバーにつながりませんでした（ネットの状態を確かめて、もう一度）'); throw e; }
+  finally{ clearTimeout(tm); } }
+function wkRange(p){ const m=/^w(\d{4})-(\d\d)-(\d\d)$/.exec(p||''); if(!m) return ''; const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])), e=new Date(d.getTime()+6*864e5); const f=x=>`${x.getUTCMonth()+1}/${x.getUTCDate()}`; return `${f(d)}（月）〜${f(e)}（日）`; }
+function netPort(T,full){ const el=$('#portNet'); if(!el) return; el.innerHTML='';
+  if(!T||!T.c||!T.c.length){ el.classList.add('hide'); return; } el.classList.remove('hide');
+  if(T.sent){ netShowRes(T.sent); return; }
+  const N=netGet(), what=T.lim?(full?`${COURSE[T.course].name}の点数と、魚の大きさ`:'魚の大きさ（途中で帰港したので点数は送らない）'):'魚の大きさ（のんびりは点数なし）';
+  el.innerHTML=`<div class="nt">みんなの番付</div><div class="row"><input type="text" id="netName" maxlength="10" placeholder="ニックネーム" aria-label="ニックネーム（10文字まで）" value="${escH(N.name||'')}"><button class="go" id="bNetSend">記録を送る</button></div>`
+    +`<span class="nh">送るのは ${what}。本名や学校名は書かないでね</span><label class="nh"><input type="checkbox" id="netAuto"${N.auto?' checked':''}> 次からは自動で送る</label><div class="err" id="netMsg" role="status"></div>`;
+  $('#bNetSend').onclick=()=>netSend(T,full);
+  $('#netName').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter') netSend(T,full); });
+  if(N.auto&&N.name) netSend(T,full); }
+async function netSend(T,full){ const N=netGet(), inp=$('#netName'), msg=$('#netMsg'), b=$('#bNetSend'); if(!b||b.disabled) return;
+  const name=(inp?inp.value:N.name||'').trim(); if(!name){ msg.textContent='ニックネームを入れてね'; inp&&inp.focus(); return; }
+  N.name=name; N.auto=$('#netAuto')?$('#netAuto').checked:!!N.auto; netSet(N);
+  if(!T.tid) T.tid='t-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+  b.disabled=true; msg.textContent='送信中…';
+  try{ const j=await netFetch('/v1/tsuri/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pid:N.pid,tid:T.tid,name,course:T.lim?T.course:'free',full:!!full,hard:!!T.hard,jok:T.jok||0,jng:T.jng||0,place:tripPlace(T),c:T.c.map(m=>({id:m.id,size:m.size}))})});
+    T.sent=j; if($('#port').classList.contains('hide')||!$('#portNet').contains(b)) return; netShowRes(j); }
+  catch(e){ if(e.j&&e.j.dup){ T.sent={dup:1}; netShowRes(T.sent); return; } if(!$('#portNet').contains(b)) return; b.disabled=false; msg.innerHTML=escH(e.message)+(e.j&&e.j.field==='name'?'':'<br><small>この画面のまま、もう一度「記録を送る」で送り直せます</small>'); if(e.j&&e.j.field==='name') inp&&inp.focus(); } }
+function netShowRes(j){ const el=$('#portNet'); let h='';
+  if(j.dup) h='<div class="nt">みんなの番付</div><div class="nr">この釣行は送信ずみ</div>';
+  else { h='<div class="nt">みんなの番付に送りました</div>';
+    if(j.board&&j.weekRank){ const w=j.weekRank; h+=`<div class="nr">今週の${COURSE[j.board].name}　<b>${w.rank}位</b>／${w.of}人${w.best>j.score?`<small>（今週のベスト ${w.best}点）</small>`:''}</div>`;
+      const a=j.allRank; if(a&&a.rank&&a.rank<=20) h+=`<div class="nr">歴代　<b>${a.rank}位</b>／${a.of}人</div>`; }
+    const rec=j.rec||[]; for(const r of rec.slice(0,3)) h+=`<div class="nr">${r.rank===1?'👑 ':''}${escH(SPI[r.id]?SPI[r.id].name:r.id)} ${(+r.cm).toFixed(1)}cm　大物番付 <b>${r.rank}位</b>${r.rank===1?'<small>（ぬし！）</small>':''}</div>`;
+    if(rec.length>3) h+=`<div class="nr"><small>ほか${rec.length-3}種も大物番付入り</small></div>`;
+    if(!j.board&&!rec.length) h+='<div class="nr"><small>今回は番付入りならず。次は大物を！</small></div>'; }
+  h+='<button class="sbtn" id="bNetView">番付を見る</button>'; el.innerHTML=h;
+  $('#bNetView').onclick=()=>openRank(j.board?'week':'big',j.board||null,$('#bNetView'));
+  if(!j.shown&&(j.rec||[]).some(r=>r.rank===1)){ j.shown=1; setTimeout(()=>SND.fanfare(),200); } }
+// 番付の画面
+const RK={t:'week',b:'short',opener:null,seq:0};
+function openRank(t,b,opener){ RK.t=t||RK.t; if(b) RK.b=b; RK.opener=opener||document.activeElement; if(G.mode==='play') G.mode='pause'; $('#rankOv').classList.remove('hide'); renderRank(); setTimeout(()=>$('#bRkClose').focus({preventScroll:true}),0); }
+function closeRank(){ $('#rankOv').classList.add('hide'); const o=RK.opener; RK.opener=null; if(o&&document.contains(o)) setTimeout(()=>o.focus({preventScroll:true}),0); }
+async function renderRank(){ const seq=++RK.seq, N=netGet(), body=$('#rkBody'), sub=$('#rkSub');
+  [...document.querySelectorAll('.rkTabs .sbtn')].forEach(x=>{ x.classList.toggle('on',x.dataset.t===RK.t); x.setAttribute('aria-selected',x.dataset.t===RK.t); });
+  if(RK.t==='big') sub.innerHTML='<span>魚ごとに、いちばん大きい記録の上位3人。1位はその魚の<b style="color:#ffd36a">「ぬし」</b>（フグ・ヒトデは番付なし）</span>';
+  else sub.innerHTML=Object.keys(COURSE).map(k=>`<button class="sbtn${RK.b===k?' on':''}" data-b="${k}">${COURSE[k].name}</button>`).join('')+`<span id="rkPer"></span>`;
+  sub.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{ RK.b=x.dataset.b; renderRank(); });
+  $('#rkMe').innerHTML=`<label>ニックネーム <input type="text" id="rkName" maxlength="10" value="${escH(N.name||'')}" aria-label="ニックネーム（10文字まで）"></label><button class="sbtn" id="bRkName">保存</button><label><input type="checkbox" id="rkAuto"${N.auto?' checked':''}> 港で自動で送る</label><small>名前を変えると、次に記録を送ったときに番付の名前も変わります。本名や学校名は書かないでね。</small>`;
+  $('#rkName').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter') $('#bRkName').click(); });
+  $('#bRkName').onclick=()=>{ const v=$('#rkName').value.trim(); const o=netGet(); o.name=v; netSet(o); $('#bRkName').textContent='保存しました'; setTimeout(()=>{ const x=$('#bRkName'); if(x) x.textContent='保存'; },1500); };
+  $('#rkAuto').onchange=e=>{ const o=netGet(); o.auto=e.target.checked; netSet(o); };
+  body.innerHTML='<div class="rkMsg">読みこみ中…</div>';
+  try{
+    if(RK.t==='big'){ const j=await netFetch('/v1/tsuri/big?pid='+N.pid); if(seq!==RK.seq) return; const it=j.items||{}; let nushi=0, have=0;
+      const cells=SP.filter(sp=>!GEDO_SC.includes(sp.id)).map(sp=>{ const L=it[sp.id]; const known=REC.zukan&&REC.zukan[sp.id];
+        if(!L||!L.length) return `<div class="none"><div class="sp">${known?escH(sp.name):'？？？'}</div><div class="o">まだ記録なし</div></div>`;
+        have++; if(L[0].me) nushi++;
+        return `<div><div class="sp">${escH(sp.name)}${sp.rare?' <span class="o">'+'★'.repeat(sp.rare)+'</span>':''}</div><div>👑 <span class="k">${(+L[0].cm).toFixed(1)}cm</span> <span class="${L[0].me?'me':''}">${escH(L[0].name)}</span></div>`
+          +(L.length>1?`<div class="o">${L.slice(1).map((x,i)=>`${i+2}位 ${(+x.cm).toFixed(1)}cm <span class="${x.me?'me':''}">${escH(x.name)}</span>`).join('　')}</div>`:'')+`</div>`; });
+      body.innerHTML=`<p class="lead" style="margin:0 0 8px">記録のある魚 ${have}／${cells.length}種${nushi?`・<b style="color:#ffd36a">あなたは ${nushi}種のぬし</b>`:''}</p><div class="rkBig">${cells.join('')}</div>`; }
+    else { const j=await netFetch(`/v1/tsuri/board?board=${RK.b}&period=${RK.t==='all'?'all':'week'}&pid=${N.pid}`); if(seq!==RK.seq) return;
+      const per=$('#rkPer'); if(per) per.textContent=RK.t==='all'?'　これまでの全期間':'　'+wkRange(j.period)+'・月曜に新しい週';
+      if(!j.rows.length){ body.innerHTML=`<div class="rkMsg">${RK.t==='all'?'まだ記録がありません':'今週はまだ記録がありません'}。<br>${COURSE[RK.b].name}で沖上がりまで釣って、港で「記録を送る」と一番乗り！</div>`; return; }
+      const rows=j.rows.map((r,i)=>{ const d=r.d||{}, top=d.top&&SPI[d.top[0]]?`${SPI[d.top[0]].name} ${(+d.top[1]).toFixed(1)}cm`:'';
+        return `<tr class="${r.me?'me':''}"><td class="r">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${escH(r.name)}${d.hard?' <small>上級</small>':''}<br><small>${[d.n!=null?`${d.n}匹・${d.k}種`:'',escH(d.pl||''),top].filter(Boolean).join('・')}</small></td><td class="n">${r.score}点</td></tr>`; }).join('');
+      const m=j.mine||{}; const meTx=m.rank?`あなた：${m.rank}位／${m.of}人（${m.best}点）`:`${m.of||0}人が参加中${N.name?'':'・港の計量で「記録を送る」と参加できます'}`;
+      body.innerHTML=`<table class="rkT">${rows}</table><p class="lead" style="margin:8px 0 0">${escH(meTx)}</p>`; } }
+  catch(e){ if(seq!==RK.seq) return; body.innerHTML=`<div class="rkMsg">${escH(e.message)}<br><button class="sbtn" id="bRkRetry" style="margin-top:8px">もう一度</button></div>`; $('#bRkRetry').onclick=renderRank; } }
+$('#bRkClose').onclick=closeRank;
+$('#rankOv').addEventListener('click',e=>{ if(e.target.id==='rankOv') closeRank(); });
+document.querySelectorAll('.rkTabs .sbtn').forEach(x=>x.onclick=()=>{ RK.t=x.dataset.t; renderRank(); });
 // 今日の食卓：持ち帰った魚の料理写真を木のテーブルに並べる
 async function drawTable(cv,T,S,rk){ const x=cv.getContext('2d'), Wd=cv.width, Hd=cv.height, kept=keptOf(T), seen=new Set(), dishes=[];
   for(const m of kept.slice().sort((a,b)=>b.size-a.size)){ if(seen.has(m.id)||NODISH.includes(m.id)||!DISH[m.id]) continue; seen.add(m.id); dishes.push(m); if(dishes.length>=6) break; }
@@ -3054,6 +3157,7 @@ $('#bMenu').onclick=()=>{ const busy=G.bite||G.state==='fight'||G.state==='roote
   if(busy){ $('#endMsg').innerHTML=G.state==='snag'?'根掛かりしています。<br>釣行を終えると仕掛けは切って帰ります。':G.bite?'アタリが来ています。<br>釣行を終えると、この魚はあきらめます。':'魚が掛かっています。<br>釣行を終えると魚は逃げます。'; G.mode='pause'; G.reel=false; $('#endDlg').classList.remove('hide'); setTimeout(()=>$('#bEndBack').focus(),0); return; } endTrip(); };
 $('#bPortClose').onclick=()=>{ $('#port').classList.add('hide'); renderOdai(); buildMenu(); setTimeout(()=>$('#bStart').focus({preventScroll:true}),0); };
 $('#bPortSave').onclick=portSave; $('#bPortBg').onclick=portBgNext;
+$('#bRank').onclick=e=>openRank(null,null,e.currentTarget);
 $('#bEndBack').onclick=()=>{ CAND=null; $('#endDlg').classList.add('hide'); if(G.mode==='pause') G.mode='play'; };
 $('#bEndGo').onclick=()=>{ $('#endDlg').classList.add('hide'); endTrip(); applyCand(); };
 function endTrip(){ const T0=G.trip; G.fleet=null; G.wind=null; if(T0&&T0.lim&&(T0.done||T0.over)){ T0.done=1; odaiCheck({k:'course'}); } $('#zukan').classList.add('hide'); closeRigPop();
@@ -3062,8 +3166,8 @@ let ZOPENER=null;
 $('#bZukan').onclick=$('#bZukan2').onclick=e=>{ ZOPENER=e.currentTarget; if(G.mode==='play') G.mode='pause'; openZukan(); setTimeout(()=>$('#bZClose').focus({preventScroll:true}),0); };
 $('#bZClose').onclick=()=>{ zukanBack(); $('#zukan').classList.add('hide'); if(G.mode==='pause') G.mode='play'; if(ZOPENER) setTimeout(()=>ZOPENER.focus({preventScroll:true}),0); };
 const BACK=[...document.body.children].filter(el=>el.tagName!=='SCRIPT');
-function updInert(){ const top=!$('#endDlg').classList.contains('hide')?$('#endDlg'):!$('#catch').classList.contains('hide')?$('#catch'):!$('#port').classList.contains('hide')?$('#port'):!$('#zukan').classList.contains('hide')?$('#zukan'):!$('#menu').classList.contains('hide')?$('#menu'):null; for(const el of BACK) el.inert=!!top&&el!==top; }
-for(const id of ['#catch','#zukan','#menu','#endDlg','#port']) new MutationObserver(updInert).observe($(id),{attributes:true,attributeFilter:['class']}); updInert();
+function updInert(){ const top=!$('#rankOv').classList.contains('hide')?$('#rankOv'):!$('#endDlg').classList.contains('hide')?$('#endDlg'):!$('#catch').classList.contains('hide')?$('#catch'):!$('#port').classList.contains('hide')?$('#port'):!$('#zukan').classList.contains('hide')?$('#zukan'):!$('#menu').classList.contains('hide')?$('#menu'):null; for(const el of BACK) el.inert=!!top&&el!==top; }
+for(const id of ['#catch','#zukan','#menu','#endDlg','#port','#rankOv']) new MutationObserver(updInert).observe($(id),{attributes:true,attributeFilter:['class']}); updInert();
 $('#bNext').onclick=()=>{ document.querySelectorAll('.confetti').forEach(c=>c.remove()); if(JUDGE&&!JUDGE.done) return; $('#catch').classList.add('hide'); resetRig(); if(G.mode==='menu'&&firstPending()) setTimeout(restoreCatch,0); }; // 判定待ちが残っていれば次も開く
 $('#bKeep').onclick=()=>decide(true); $('#bRel').onclick=()=>decide(false); $('#bPart').onclick=()=>decide('part');
 let RESET_T=0;
@@ -3114,7 +3218,7 @@ for(const id of ['ffBox','rodBox','mmBox']){ const el=$('#'+id); if(REC.ui[id]) 
   const tt=el.querySelector('.t'); tt.tabIndex=0; tt.setAttribute('role','button'); tt.setAttribute('aria-expanded',String(!el.classList.contains('min')));
   tt.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); tt.click(); } });
   tt.addEventListener('click',()=>{ const on=!el.classList.contains('min'); el.classList.toggle('min',on); el.classList.remove('flash'); tt.setAttribute('aria-expanded',String(!on)); REC.ui[id]=on; saveRec(); resize(); }); }
-addEventListener('keydown',e=>{ if(!$('#port').classList.contains('hide')){ if(e.code==='Escape') $('#bPortClose').click(); return; } if(!$('#endDlg').classList.contains('hide')){ if(e.code==='Escape') $('#bEndBack').click(); return; }
+addEventListener('keydown',e=>{ if(!$('#rankOv').classList.contains('hide')){ if(e.code==='Escape') closeRank(); return; } if(!$('#port').classList.contains('hide')){ if(e.code==='Escape') $('#bPortClose').click(); return; } if(!$('#endDlg').classList.contains('hide')){ if(e.code==='Escape') $('#bEndBack').click(); return; }
   if(G.rigPop&&e.code==='Escape'){ closeRigPop(); $('#bRig').focus(); return; }
   if(!$('#zukan').classList.contains('hide')&&$('#catch').classList.contains('hide')){ if(e.code==='Escape') $('#bZClose').click(); return; }
   if(G.mode!=='play'&&$('#catch').classList.contains('hide')) return; // 出船は「出船！」ボタンで（地図や項目の上のEnterで勝手に出船しない）
@@ -3159,7 +3263,7 @@ function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; if(innerW
 resize(); buildMenu(); initMapUI(); renderMap(); drawTide(); populate(); initParts(); requestAnimationFrame(frame);
 addEventListener('resize',()=>{ if(G.mode==='menu'){ renderMap(); drawTide(); } });
 // テスト用
-window.G=G; window.SPI=SPI; window.__pts=POINTS; window.__dbg={tripPlace,curCourse,odaiHud,tripTick,finishTrip,tripScore,showPort,odaiCur,odaiCheck,odaiGen,startFleet,startWind,radioMsg,evTick,rankOf,keptOf,fightLabel,engPress,engRelease,engStep,engOK,engChase,attraction,bayK,areaW,teethTick,checkVer,showNewVer,verNewer,startDolphins,endDolphins,dolTick,dolNear,judge,decide:k=>decideCore(k,JUDGE,true),sakuraZone,tunaPeriod,startNabura,chaseNabura,endNabura,nabStock,setSpot,redrift,updateSea,step,populate,resetRig,sasou,bottomAt,startBite,hookFish,landFish,awase,clutch,startGame,drawFish,showCatch,makeFish};
+window.G=G; window.SPI=SPI; window.__pts=POINTS; window.__dbg={netPort,netSend,openRank,netGet,NET_URL,tripPlace,curCourse,odaiHud,tripTick,finishTrip,tripScore,showPort,odaiCur,odaiCheck,odaiGen,startFleet,startWind,radioMsg,evTick,rankOf,keptOf,fightLabel,engPress,engRelease,engStep,engOK,engChase,attraction,bayK,areaW,teethTick,checkVer,showNewVer,verNewer,startDolphins,endDolphins,dolTick,dolNear,judge,decide:k=>decideCore(k,JUDGE,true),sakuraZone,tunaPeriod,startNabura,chaseNabura,endNabura,nabStock,setSpot,redrift,updateSea,step,populate,resetRig,sasou,bottomAt,startBite,hookFish,landFish,awase,clutch,startGame,drawFish,showCatch,makeFish};
 </script>
 </body>
 </html>
