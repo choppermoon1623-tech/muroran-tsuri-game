@@ -115,6 +115,34 @@ body.phone.land #catchDesc{font-size:12px}
 #tripSum{display:none;background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.4);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:13px;line-height:1.6}
 #tripSum.on{display:block}
 #tripSum b{color:#ffd36a}
+#odai{margin:10px var(--menu-pad) 0;padding:7px 12px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);border-radius:14px;font-size:13px;line-height:1.75;color:#fff}
+#odai b{color:#ffd36a} #odai .ok{color:#b8ffdf;font-weight:700} #odai .stp{float:right;color:#ffd36a;font-weight:700}
+#port .card{max-width:640px;text-align:center;padding:12px 16px 0}
+#port h1{font-size:22px}
+#portRank{font-size:30px;font-weight:900;color:#ffd36a;margin:2px 0;letter-spacing:.05em}
+#portRank small{display:block;font-size:13px;color:var(--sub);font-weight:600;letter-spacing:0}
+#portTbl{margin:4px auto;border-collapse:collapse;font-size:13px}
+#portTbl td{padding:2px 10px;text-align:left}
+#portTbl td.v{text-align:right;font-weight:700}
+#portTbl td.pn{font-size:10.5px;color:var(--sub);text-align:center;padding-top:4px;line-height:1.4}
+body.phone.land #portTbl td.pn{display:none} body.phone.land #portTbl{font-size:12px;margin:2px auto} body.phone.land #portTbl td{padding:0 8px} body.phone.land #portRank small{display:inline;margin-left:6px} body.phone.land .portBtns{padding:4px 0 8px}
+#portTbl tr.sum td{border-top:1px solid var(--line);font-size:16px;color:#ffd36a}
+#portBest{font-weight:700;color:#7affc8;margin:2px 0 6px}
+#portCv{width:100%;max-width:480px;aspect-ratio:16/10;border-radius:12px;display:block;margin:6px auto;background:#5a3a22}
+#portOdai{font-size:13px;line-height:1.7;margin:6px 0}
+#portOdai .ok{color:#7affc8} #portOdai span{display:inline-block;white-space:nowrap}
+#portMsg{font-size:12px;color:#ffb547;min-height:1em}
+.portBtns{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;padding:8px 0 12px;background:inherit}
+#bPortSave{font-size:14px;padding:8px 14px;border-radius:12px}
+body.phone.land #port .card{max-width:96vw;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+body.phone.land #port h1{font-size:18px} body.phone.land #portRank{font-size:22px}
+body.phone.land #portCv{grid-column:2;grid-row:1/span 6;margin-top:8px}
+body.phone.land #portOdai,body.phone.land #portMsg,body.phone.land .portBtns{grid-column:1/span 2}
+#iLimit{margin-left:6px;font-weight:700;color:#9fd8ff;white-space:nowrap}
+#iLimit.low{color:#ff8a6a}
+#catchSize .nx{display:block;font-size:12px;color:#9fd8ff;margin-top:3px;font-weight:600}
+#catchDesc .gedo{display:block;color:#ffd36a;margin-bottom:4px}
+#gState.hid{visibility:hidden}
 #bRig.dis{opacity:.45}
 .zrecent{font-size:12.5px;color:#cfe2ea;margin:8px 4px;line-height:1.7}
 .zrecent .sbtn{font-size:11px;padding:2px 8px;margin-left:4px}
@@ -307,6 +335,12 @@ body.phone.land #gauge{bottom:calc(60px + env(safe-area-inset-bottom));width:min
 #goSpot{min-width:0;font-size:12.5px;color:var(--sub);line-height:1.5}
 #goSpot b{color:var(--ink)}
 #goSpot .nostore{color:#ffb547;font-weight:700}
+#bCourse{flex:none;margin-left:auto;white-space:nowrap;font-size:13px;padding:6px 12px;line-height:1.2}
+#bCourse small{display:block;font-size:10px;opacity:.75;font-weight:600}
+body.phone:not(.land) #goBar{flex-wrap:wrap;gap:6px 10px}
+body.phone:not(.land) #goSpot{flex:1 1 100%}
+body.phone:not(.land) #bCourse{margin-left:0}
+body.phone:not(.land) #goBar .go{flex:1}
 #goBar .go{
   flex:none;margin:0;min-height:44px;padding:9px 25px;border-radius:10px;
   background:linear-gradient(#ffda88,#ffb04f);box-shadow:0 3px 12px #07192280;
@@ -504,9 +538,10 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
   <button class="sbtn" id="bMore" aria-label="くわしく">≡</button>
   <div class="muted opt" id="iPlace">—</div>
   <div class="row"><span class="muted">水深</span><span class="big" id="iDepth">0.0</span>m</div>
-  <div class="row"><span class="muted" id="tideLab">潮</span><span id="tide">—</span><span class="muted">釣果</span><span id="iCount">0</span>匹</div>
+  <div class="row"><span class="muted" id="tideLab">潮</span><span id="tide">—</span><span class="muted">釣果</span><span id="iCount">0</span>匹<span id="iLimit"></span></div>
   <div class="row"><span class="muted">仕掛け</span><span id="iTana">水面</span><button class="sbtn" id="bRig" title="仕掛けを替える（C）"></button></div>
   <div class="row opt"><span class="muted">時刻</span><span id="iTime">—</span></div>
+  <div class="row opt"><span class="muted">お題</span><span id="iOdai">—</span></div>
   <div id="topbtns" class="opt"><button class="sbtn" id="bMenu">釣行を終える</button><button class="sbtn" id="bRedrift">流し直し</button><button class="sbtn" id="bZukan">図鑑</button><button class="sbtn" id="bSound">音：ON</button><button class="sbtn" id="bVib">振動：ON</button><button class="sbtn" id="bCalm">ゆれ：ON</button><button class="sbtn phonly" id="bRodAuto">竿先：自動</button><button class="sbtn phonly" id="bMm">航跡</button></div>
 </div>
 
@@ -547,8 +582,9 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
           </div>
         </div>
       </header>
-      <div id="verNote" role="status"><b>正式版 v1.2</b>　ときどきページを再読み込み（更新）すると、いつも最新版で遊べます。新しい版が出たら、ここでお知らせします。</div>
+      <div id="verNote" role="status"><b>正式版 v1.3</b>　ときどきページを再読み込み（更新）すると、いつも最新版で遊べます。新しい版が出たら、ここでお知らせします。</div>
       <div id="tripSum"></div>
+      <div id="odai"></div>
       <div class="menu-main">
         <section class="menu-block">
           <h2>釣り場を選ぶ</h2>
@@ -572,6 +608,9 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
           <canvas id="tideCv"></canvas><div id="tideInfo"></div>
           <h2 class="menu-rig-title">仕掛け</h2>
           <div class="choices" id="chRig"></div>
+          <h2 class="menu-rig-title">釣行の時間</h2>
+          <div class="choices" id="chCourse"></div>
+          <div class="choices" id="chHard" style="margin-top:8px"></div>
         </section>
       </div>
       <section class="menu-block menu-options">
@@ -586,17 +625,29 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
         </div>
         <details class="howto">
           <summary><b>あそび方</b></summary>
-          <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりはゲージの上の札の色を見る。緑は<kbd>巻く</kbd>、橙は指を離して耐える（糸が出ている間に巻き続けると切れる）。重い魚はドラグを締める（赤い帯まで締めると切れやすい）。ゆるめすぎるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。　⑦船は「エンジン」の◀▶（キーA／D）を押している間、前後に走る。仕掛けを上げていれば全速、入っていれば微速（底を引きずると根掛かりしやすく、エサの仕掛けは食いが落ちる）。大物に糸を出されたら、エンジンで魚の方へ追える。</p>
+          <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりはゲージの上の札の色を見る。緑は<kbd>巻く</kbd>、橙は指を離して耐える（糸が出ている間に巻き続けると切れる）。重い魚はドラグを締める（赤い帯まで締めると切れやすい）。ゆるめすぎるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。　⑦船は「エンジン」の◀▶（キーA／D）を押している間、前後に走る。仕掛けを上げていれば全速、入っていれば微速（底を引きずると根掛かりしやすく、エサの仕掛けは食いが落ちる）。大物に糸を出されたら、エンジンで魚の方へ追える。　⑧根魚は掛けた直後に根へ突っ込む（すぐ<kbd>巻く</kbd>で止める）。サクラマスやシイラは水面で跳ねる「エラ洗い」（跳ねたら指を離す）。</p>
+          <p><b>釣行の時間</b>：「2時間便」「半日便」（出船！の横のボタンでも切りかえ）は沖上がりに港で計量して点数（大きさ・レア・種類・持ち帰り判定。同じ魚ばかりより、いろいろな魚や大物が高い）とランク。持ち帰った魚は「今日の食卓」に並び、画像で保存できます。<b>今日のお題</b>は日付で毎日かわる3つ。全部できるとスタンプ。<b>上級</b>はやりとりの札をかくします。沖では船団（釣れている場所のしるし）、無線、風も。</p>
           <p>ボートは潮で流され、実際の海底地形（GEBCO）に沿って深さが変わります。浅くなりすぎたら<kbd>流し直し</kbd>。潮がよく動く時間と朝夕のまずめ時は魚の食いが立ちます。ゲームの中では5分で1時間が進みます。岩場で底を引きずると<b>根掛かり</b>。浅くなったら巻き上げ、深くなったら落とし直して「底を取り直す」のが船釣りのコツです。</p>
         </details>
-        <div class="src">正式版 v1.2 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
+        <div class="src">正式版 v1.3 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
       </div>
     </div>
-    <div id="goBar"><div id="goSpot"></div><button class="go" id="bStart">出船！</button></div>
+    <div id="goBar"><div id="goSpot"></div><button class="sbtn" id="bCourse" title="釣行の時間を切りかえる"></button><button class="go" id="bStart">出船！</button></div>
   </div>
 </div>
 
 <div id="endDlg" class="ov hide"><div class="card" style="max-width:380px;text-align:center"><p id="endMsg" style="font-size:16px;margin:4px 0 12px">魚が掛かっています。<br>釣行を終えると魚は逃げます。</p><button class="go" id="bEndBack">釣りに戻る</button> <button class="go rel" id="bEndGo">釣行を終える</button></div></div>
+<div id="port" class="ov hide"><div class="card">
+  <h1>港で計量</h1>
+  <div id="portHead" class="lead"></div>
+  <div id="portRank"></div>
+  <table id="portTbl"></table>
+  <div id="portBest"></div>
+  <canvas id="portCv" width="1200" height="750"></canvas>
+  <div id="portOdai"></div>
+  <div id="portMsg"></div>
+  <div class="portBtns"><button class="sbtn" id="bPortSave">食卓を画像で保存</button><button class="go" id="bPortClose">港にもどる</button></div>
+</div></div>
 <!-- 釣果カード -->
 <div id="catch" class="ov hide">
   <div class="card">
@@ -1063,7 +1114,7 @@ function drawFlat(c,L,fish,lk,o){
 // ============ 記録（ブラウザ内） ============
 const STORE='muroran-tsuri-game.v1';
 // ============ 版の確認（公開先の version.json と比べる） ============
-const APP_VER='1.2';
+const APP_VER='1.3';
 function verNewer(a,b){ const p=s=>String(s).split('.').map(n=>parseInt(n,10)||0), x=p(a), y=p(b); for(let i=0;i<Math.max(x.length,y.length);i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; }
 function checkVer(force){ if(location.protocol==='file:'&&!window.__verTest) return; const now=Date.now(); if(!force&&now-(checkVer.t||0)<6e5) return; checkVer.t=now;
   fetch('version.json?t='+now,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.v&&verNewer(j.v,APP_VER)) showNewVer(String(j.v)); }).catch(()=>{ }); }
@@ -1108,12 +1159,16 @@ addEventListener('storage',e=>{ if(e.key!==STORE||!e.newValue||NOSTORE) return; 
 function staleCard(){ let J; try{ J=JUDGE; }catch(_){ return; } if(J&&!JUDGE.done&&(JUDGE.gen||0)!==(REC.resetAt||0)&&!$('#catch').classList.contains('hide')){ JUDGE.done=true; $('#catch').classList.add('hide'); if(G.state==='card') resetRig(); toast('別のタブで記録をリセットした',1800); } }
 function syncReset(){ try{ const cur=JSON.parse(localStorage.getItem(STORE)||'null'); if(cur&&(cur.resetAt||0)>(REC.resetAt||0)) mergeRec(cur); }catch(_){ } }
 function mergeRec(cur){ const o=x=>x&&typeof x==='object'&&!Array.isArray(x); if(!o(cur)) return;
-  if((cur.resetAt||0)>(REC.resetAt||0)){ for(const k of ['zukan','log','judge','tunaBag','sakuraDay','pending','pendings','lastTrip','doneIds','tutDone','titleK']){ if(k in cur) REC[k]=cur[k]; else delete REC[k]; } REC.resetAt=cur.resetAt; G.dz={}; G.dj={ok:0,ng:0}; G.dsd={}; staleCard(); return; }
+  if((cur.resetAt||0)>(REC.resetAt||0)){ for(const k of ['zukan','log','judge','tunaBag','sakuraDay','pending','pendings','lastTrip','doneIds','tutDone','titleK','best','odai','stamps']){ if(k in cur) REC[k]=cur[k]; else delete REC[k]; } REC.resetAt=cur.resetAt; G.dz={}; G.dj={ok:0,ng:0}; G.dsd={}; staleCard(); return; }
   if((REC.resetAt||0)>(cur.resetAt||0)) return;
   if(o(cur.zukan)){ const zk=JSON.parse(JSON.stringify(cur.zukan)); for(const k in (G.dz||{})){ const a=zk[k]||(zk[k]={n:0,best:0}); a.n+=G.dz[k].n; a.best=Math.max(a.best,G.dz[k].best); } for(const k in REC.zukan) if(!zk[k]) zk[k]=REC.zukan[k]; REC.zukan=zk; }
   if(Array.isArray(cur.log)){ const key=e=>e.j!=null?'j'+e.j+'|'+(e.k||0):e.at+'|'+e.id+'|'+e.size+'|'+(e.k||0), m=new Map(); for(const e of cur.log) if(o(e)) m.set(key(e),e); const cdone=new Set(Array.isArray(cur.doneIds)?cur.doneIds:[]); for(const e of REC.log){ const p=m.get(key(e)); m.set(key(e),p&&p.keep!==undefined&&(e.keep===undefined||e.j!=null&&cdone.has(e.j))?p:e); } REC.log=[...m.values()].sort((a,b)=>b.at-a.at).slice(0,100); }
   if(o(cur.judge)){ const dj=G.dj||{ok:0,ng:0}; REC.judge={ok:(cur.judge.ok||0)+dj.ok,ng:(cur.judge.ng||0)+dj.ng}; }
   if(o(cur.tunaBag)){ REC.tunaBag=Object.assign({},cur.tunaBag,REC.tunaBag||{}); }
+  if(o(cur.best)){ const b=Object.assign({},cur.best); for(const k in (o(REC.best)?REC.best:{})) if(!o(b[k])||(REC.best[k].sc||0)>(b[k].sc||0)) b[k]=REC.best[k]; REC.best=b; }
+  if(typeof cur.stamps==='number') REC.stamps=Math.max(REC.stamps||0,cur.stamps);
+  if(o(cur.odai)&&typeof cur.odai.d==='string'&&(!o(REC.odai)||typeof REC.odai.d!=='string'||cur.odai.d>REC.odai.d)) REC.odai=cur.odai;
+  else if(o(cur.odai)&&o(REC.odai)&&cur.odai.d===REC.odai.d&&Array.isArray(cur.odai.done)&&Array.isArray(REC.odai.done)){ REC.odai.done=REC.odai.done.map((v,i)=>v||cur.odai.done[i]?1:0); if(cur.odai.stamp) REC.odai.stamp=1; }
   if(o(cur.sakuraDay)){ const t=Object.assign({},cur.sakuraDay); for(const d in (G.dsd||{})) t[d]=(t[d]||0)+G.dsd[d]; for(const d in (REC.sakuraDay||{})) if(!(d in t)) t[d]=REC.sakuraDay[d]; REC.sakuraDay=t; }
   const done=new Set([...(REC.doneIds||[]),...(Array.isArray(cur.doneIds)?cur.doneIds:[])]); REC.doneIds=[...done].slice(-30);
   const cp=o(cur.pendings)?cur.pendings:{}; if(o(cur.pending)) cp[cur.pending.id]=cur.pending; REC.pendings=o(REC.pendings)?REC.pendings:{}; for(const id in cp) if(!(id in REC.pendings)&&!done.has(+id)) REC.pendings[id]=cp[id];
@@ -1156,6 +1211,11 @@ function applyExits(){ if(NOSTORE) return; const ks=[]; try{ for(let i=0;i<local
 function saveNow(){ G.saveQ=0; if(NOSTORE){ SAVE_ERR=0; if(!G.noStoreMsg){ G.noStoreMsg=1; setTimeout(()=>toast('このブラウザでは記録を保存できません',3400,'','遊べますが、ページを閉じると図鑑や釣果は消えます'),0); } return; } try{ let cur=null; try{ cur=JSON.parse(localStorage.getItem(STORE)||'null'); }catch(_){ } mergeRec(cur); validateRec(); localStorage.setItem(STORE,JSON.stringify(REC)); if(G.exitKeys&&G.exitKeys.length){ for(const k of G.exitKeys){ try{ localStorage.removeItem(k); }catch(_){ } } G.exitKeys=[]; } G.dz={}; G.dj={ok:0,ng:0}; G.dsd={}; G.pend=new Set(); for(const id in (REC.pendings||{})) SEENP.add(+id); BASE=setSnap(REC); for(const e of REC.log) SEENL.add(logKey(e)); SAVE_ERR=0; }catch(e){ if(!SAVE_ERR){ SAVE_ERR=1; setTimeout(()=>toast('記録を保存できません',2800,'','ブラウザの保存領域がいっぱいか、保存できない設定です'),0); } } }
 // 読んだ記録を項目ごとに確かめる（こわれた項目だけ捨てて、読める記録は残す）
 function validateRec(){ const o=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  if(REC.best!==undefined){ if(!o(REC.best)) delete REC.best; else for(const k in REC.best){ const b=REC.best[k]; if(!o(b)||typeof b.sc!=='number'||!isFinite(b.sc)) delete REC.best[k]; } }
+  if(REC.stamps!==undefined&&!(typeof REC.stamps==='number'&&isFinite(REC.stamps)&&REC.stamps>=0)) delete REC.stamps;
+  if(REC.odai!==undefined&&!(o(REC.odai)&&typeof REC.odai.d==='string'&&Array.isArray(REC.odai.list)&&REC.odai.list.length===3&&REC.odai.list.every(o)&&Array.isArray(REC.odai.done)&&REC.odai.done.length===3)) delete REC.odai;
+  if(REC.course!==undefined&&!['free','short','half'].includes(REC.course)) delete REC.course;
+  if(REC.hard!==undefined&&typeof REC.hard!=='boolean') delete REC.hard;
   if(!o(REC.zukan)) REC.zukan={}; for(const k in REC.zukan){ const z=REC.zukan[k]; if(!o(z)||typeof z.n!=='number'||typeof z.best!=='number') delete REC.zukan[k]; }
   if(!Array.isArray(REC.log)) REC.log=[]; REC.log=REC.log.filter(e=>o(e)&&typeof e.id==='string'&&typeof e.size==='number'); for(const e of REC.log) if(e.res==='chk'&&e.keep===1) e.keep=-1;
   const okP=P=>o(P)&&typeof P.sp==='string'&&SPI[P.sp]&&Array.isArray(P.fish)&&P.fish.length&&P.fish.every(m=>m&&typeof m.size==='number'&&m.size>0&&typeof m.w==='number')&&o(P.C)&&RIGS[P.C.rig]&&typeof P.C.d==='number'&&typeof P.id==='number';
@@ -1357,11 +1417,11 @@ function spawnAt(x){ if(dolNear()||G.dolCalm>0) return; const sp=wpick(SP,s=>spW
 function populate(){ G.fishes=[]; let guard=0; while(G.fishes.length<18&&guard++<60) spawnAt(rigX()+rand(-20,20)); }
 function maintainFish(){ const rx=rigX();
   for(let i=G.fishes.length-1;i>=0;i--){ const f=G.fishes[i]; if(f.state==='hooked') continue; const dx=f.x-rx; if((!f.nab&&(dx<-24||dx>26))||(f.nab&&Math.abs(dx)>40)||f.gone){ G.fishes.splice(i,1); for(const o of G.fishes) if(o.leader===f) o.leader=null; } }
-  let guard=0; while(G.fishes.length<18&&guard++<6) { const dir=(G.engV||0)<-.3?-1:1; spawnAt(rx+dir*(Math.random()<.75?rand(16,22):rand(-22,-16))); } }
+  let guard=0; while(G.fishes.length<(fleetNear()?26:18)&&guard++<6) { const dir=(G.engV||0)<-.3?-1:1; spawnAt(rx+dir*(Math.random()<.75?rand(16,22):rand(-22,-16))); } }
 
 // ============ 魚の動き・食いつき ============
 function hookBand(){ const r=G.rig, hk=rigDef().hooks; return {x:rigX(), y0:r.y-hk[hk.length-1], y1:r.y-hk[0]+.05}; }
-function attraction(){ const a=attraction0(); return Math.abs(G.engV||0)>.3&&(G.rigId==='bait'||G.rigId==='sabiki')?a*.4:a; }
+function attraction(){ if(G.trip&&G.trip.over) return 0; const a=attraction0()*(fleetNear()?1.5:1); return Math.abs(G.engV||0)>.3&&(G.rigId==='bait'||G.rigId==='sabiki')?a*.4:a; }
 function attraction0(){ const r=G.rig; if(!(G.state==='idle'||G.state==='falling')||dolNear()) return 0; if(r.baitGone&&G.rigId!=='bake') return .1;
   const since=G.t-r.lastAct;
   if(G.rigId==='jig') return G.state==='falling'?1:since<2.5?1:(G.reel||G.auto)?.7:.15;
@@ -1562,12 +1622,13 @@ function setDrag(d){ const was=G.drag, safe=rigDef().brk-2.5; G.drag=clamp(Math.
 // ============ やりとり ============
 function hookFish(q){ const f=G.bite.fish; G.bite=null; f.state='hooked'; { const ll=boatLL(), st=G.clock&&!G.lake?tideStage(new Date(G.clock)):null; f.hit={t:G.clock||null,ll,st:st?st.label:''}; f.tgt=REC.target===f.sp.id; f.tgtSeq=REC.tgtSeq||0; f.licT=!!(REC.lic&&REC.lic.tuna&&REC.lic.tunaBoat); f.lic=Object.assign({},REC.lic||{}); } G.state='fight'; G.auto=false;
   const L=Math.max(1.5,G.rig.y);
-  const F=G.fight={f,q,len:L,len0:L,stam:1,phase:'run',pt:rand(1.2,2.4),mul:f.sp.fight==='dive'?1.7:1.4,dir:Math.random()<.5?1:-1,pull:0,ten:0,slack:0,t:0,ang:0,ft:0,extra:[]};
+  const F=G.fight={hardT:!!(G.trip&&G.trip.hard),f,q,len:L,len0:L,stam:1,phase:'run',pt:rand(1.2,2.4),mul:f.sp.fight==='dive'?1.7:1.4,dir:Math.random()<.5?1:-1,pull:0,ten:0,slack:0,t:0,ang:0,ft:0,extra:[]};
   const hk=rigDef().hooks.length, sp=f.sp;
   if(sp.multi&&hk>1){ const pr=(sp.id==='souhachi'&&G.season===0)?.7:.45;
     for(const m of G.fishes){ if(F.extra.length>=hk-1) break; if(m===f||m.sp!==sp||m.gone||m.state==='hooked') continue;
       if(Math.hypot(m.x-f.x,m.y-f.y)>4.5) continue; if(Math.random()<pr){ m.state='hooked'; F.extra.push(m); } } }
   for(const m of [f,...F.extra]) m.hookY=m.y;
+  F.jumps=0; F.rush=G.point.type==='rock'&&sp.fight==='dive'&&f.size>=30&&Math.random()<.7?{t:-.4,dur:2.2,hold:0,need:clamp(.6+(f.size-30)*.04,.6,1.4),st:null}:null;
   G.rodHold=0; SND.gon(); buzz('hook'); toast(F.extra.length?`追い食い！ ×${F.extra.length+1}`:'ヒット！',1000,'hot'); }
 function releaseExtras(F){ if(!F) return; for(const m of F.extra||[]){ m.state='flee'; m.tt=3; m.ty=m.y+1; } }
 function nextPhase(F){ const sp=F.f.sp, r=Math.random();
@@ -1577,6 +1638,15 @@ function nextPhase(F){ const sp=F.f.sp, r=Math.random();
 function updateFight(dt){
   const F=G.fight, f=F.f, sp=f.sp, w=f.w+F.extra.reduce((a,m)=>a+m.w,0)*.85, brk=rigDef().brk;
   F.t+=dt; F.pt-=dt; if(F.pt<=0) nextPhase(F);
+  // 根魚は掛けた直後に根へ突っ込む：巻いて止めれば引きはがせる。止められないと根に潜られる（出てきにくい）
+  if(F.rush){ const R=F.rush; R.t+=dt; if(R.t>=0){ if(!R.told){ R.told=1; buzz('pull'); toast('根に突っ込む！',REC.rushTold?900:1800,'hot',F.hardT?'':REC.rushTold?'巻いて止めろ':'根に入られる前に、すぐ巻いて止める（「走ったら離す」の例外）'); REC.rushTold=1; }
+      F.phase='run'; F.pt=Math.max(F.pt,.3); F.mul=1.5; F.dir=F.dir||1; if(G.reel&&(R.st!=null||R.t<=.6)){ if(R.st==null) R.st=R.t; R.hold+=dt; F.len=Math.max(1.5,F.len-1.2*dt); }
+      if(R.hold>=R.need){ F.rush=null; F.noRoot=F.t+3; F.phase='rest'; F.pt=1.2; if(G.trip) G.trip.rushOK=(G.trip.rushOK||0)+1; F.odaiR=odaiCheck({k:'rush'}); toast('止めた！ 根から引きはがした',F.odaiR.length?2200:1000,'hot',F.odaiR.length?'お題達成！ '+F.odaiR.join('・'):''); if(F.odaiR.length) SND.fanfare(); F.odaiR=[]; }
+      else if(R.t>=R.dur){ F.rush=null; startRooted(true); return; } } }
+  // エラ洗い：水面近くで跳ねる。跳ねている間に巻くとハリが外れやすい
+  { const jk=JUMP[sp.id]; if(jk&&!F.jump&&!F.rush&&F.jumps<2&&f.y<4&&F.len>1.6&&F.t-(F.jumpT??-9)>3&&Math.random()<jk*1.1*dt){ F.jump={t:0,pre:.35,dur:1.55,bad:0}; F.jumps++; F.jumpT=F.t; G.rodKick-=.5; buzz('tick'); if(!F.hardT){ toast('エラ洗い！',REC.jumpTold?800:1800,'hot',REC.jumpTold?'':'跳ねている間に巻くとハリが外れる。指を離して竿を下げる'); REC.jumpTold=1; } }
+    if(F.jump){ const J=F.jump; J.t+=dt; if(J.t>=J.pre&&!J.out){ J.out=1; SND.splash(); buzz('hit'); } if(J.t>J.pre+.3&&G.reel) J.bad+=dt; if(J.t>=J.dur){ F.jump=null; SND.splash(); const p=clamp(J.bad/.5,0,1)*.55+(1-F.q)*.06;
+        if(Math.random()<p){ if(G.trip) G.trip.jumpL=(G.trip.jumpL||0)+1; lose(`エラ洗いでハリが外れた…`,'跳ねたら巻くのを止めて、竿を下げてかわす'); return; } else if(J.bad===0) toast('エラ洗いをかわした！',900); } } }
   const big=w>10, we=big?10+(w-10)*.35:w; // 引く力に効く重さ（10kgから上はゆるやかに増える）
   const target=F.phase==='charge'?0:(we*sp.power*F.mul*((big?.05:.14)+(big?.95:.86)*F.stam)+.12*we*(.35+.65*F.stam)+.1);
   F.pull=lerp(F.pull,target,1-Math.exp(-dt*6));
@@ -1588,9 +1658,10 @@ function updateFight(dt){
   if(t>G.drag){ out=Math.min(4,(t-G.drag)*1.1+.3); ex=t-G.drag; t=G.drag+ex*(reel?.5:.2)/(1+ex/5); F.dragSnd=(F.dragSnd||0)+dt*out*6; if(F.dragSnd>1){F.dragSnd=0;SND.drag();buzz('drag');} }
   F.ten=lerp(F.ten,t,1-Math.exp(-dt*10));
   F.vt=(F.vt||0)+dt; if(F.vt>.34&&out===0&&(F.phase==='run'||Math.abs(hs)>.08*w)&&F.ten>G.drag*.5){ F.vt=0; buzz('guigui'); } // 魚が走る・首を振るとグイグイ
+  if(F.rush&&F.rush.t>=0){ out=Math.max(out,G.reel?.5:1.8); F.dragSnd=(F.dragSnd||0)+dt*out*4; if(F.dragSnd>1){ F.dragSnd=0; SND.drag(); } }
   F.len+=out*dt;
   // 無理巻き：糸が出ているのに巻き続けると、たまって切れる（走ったら止める・止まったら巻く）
-  if(reel&&out>0&&F.phase!=='charge'){ F.strain=(F.strain||0)+dt*(.12+.05*Math.min(ex,6)); if(F.strain>.25&&!F.strW){ F.strW=1; buzz('pull'); toast('無理巻き！ 指を離して',1300,'hot','糸が出ている間に巻くと切れる'); } }
+  if(reel&&out>0&&F.phase!=='charge'&&!F.rush&&!F.jump){ F.strain=(F.strain||0)+dt*(.12+.05*Math.min(ex,6)); if(F.strain>.25&&!F.strW){ F.strW=1; buzz('pull'); toast('無理巻き！ 指を離して',1300,'hot','糸が出ている間に巻くと切れる'); } }
   else { F.strain=Math.max(0,(F.strain||0)-dt*.6); if(F.strain<.05) F.strW=0; }
   if(F.strain>=1){ lineBreak('無理に巻いて糸が切れた…','魚が走ったら指を離し、止まったら巻く','force'); return; }
   // 糸の残り：出しきられたら切れる。大物はドラグを締める案内
@@ -1608,23 +1679,24 @@ function updateFight(dt){
   const fx=rigX()+Math.sin(F.ang)*F.len*.8, bot=bottomAt(fx);
   let fy=F.len*Math.cos(F.ang);
   if(fy>bot-.25){ fy=bot-.25;
-    if(G.point.type==='rock'&&sp.fight==='dive'&&F.phase==='run'&&!G.rooted&&F.t>.3){ startRooted(); } }
+    if(G.point.type==='rock'&&sp.fight==='dive'&&F.phase==='run'&&!G.rooted&&F.t>.3&&!F.rush&&!(F.noRoot>F.t)){ startRooted(); } }
+  if(F.jump){ const J=F.jump; if(J.t<J.pre) fy=lerp(fy,.3,J.t/J.pre); else { const ph=clamp((J.t-J.pre)/(J.dur-J.pre),0,1); fy=lerp(.3,-(f.size/100)*1.1-.3,Math.sin(ph*Math.PI)); } }
   const nx=fx-f.x; f.x=fx; f.y=fy; if(Math.abs(nx)>.002) f.face=nx>0?1:-1; f.swim+=dt*(6+F.ten*2);
   F.extra.forEach((m,i)=>{ m.x=f.x+(i%2?.35:-.35); m.y=f.y-.42*(i+1); m.face=f.face; m.swim+=dt*(7+i); });
   G.rig.y=fy; G.rig.anchor=fy;
   // 切れる・バレる
-  if(F.ten>brk){ lineBreak('ラインブレイク！','ドラグを緩めよう'); return; }
+  if(F.ten>brk&&!F.rush){ lineBreak('ラインブレイク！','ドラグを緩めよう'); return; }
   if(F.ten<.12) F.slack+=dt; else F.slack=Math.max(0,F.slack-dt*2);
   if(F.slack>1){ F.slack=0; if(Math.random()<.25+(1-F.q)*.6){ lose('糸がたるんでバレた…','魚が向かってきたら巻き続けよう'); return; } }
   if(Math.random()<(1-F.q)*.012*dt*(hs?1.5:1)*(F.ten<G.drag*.35?1:.25)){ lose('フックアウト…','糸をゆるめると外れやすい'); return; }
-  if(F.len<=1.1){ if(w>=1.5){ G.state='landing'; G.landing={t:0,lim:2.8}; SND.splash(); toast('タモ入れ！ いまだ！',1200,'hot'); }
+  if(F.len<=1.1&&!F.jump){ if(w>=1.5){ G.state='landing'; G.landing={t:0,lim:2.8}; SND.splash(); toast('タモ入れ！ いまだ！',1200,'hot'); }
     else { if(Math.random()<(1-F.q)*.3){ lose('抜き上げでポロリ…',''); return; } landFish(); } }
 }
-function startRooted(){ G.state='rooted'; G.rooted={t:0,lim:rand(2.5,5),pull:0}; G.reel=G.reel; toast('根に潜られた！',1200); setTimeout(()=>{ if(G.state==='rooted') toast('巻かずに少し待って…',1400); },1000); }
+function startRooted(hard){ G.state='rooted'; G.rooted={t:0,lim:rand(2.5,5),pull:0,hard:!!hard}; G.reel=G.reel; toast('根に潜られた！',1200); setTimeout(()=>{ if(G.state==='rooted') toast('巻かずに少し待って…',1400); },1000); }
 function updateRooted(dt){ const R=G.rooted; R.t+=dt; const F=G.fight;
   if(G.reel){ R.pull+=dt; F.ten=lerp(F.ten,rigDef().brk*.9,1-Math.exp(-dt*4)); if(R.pull>1){ R.pull=0; if(Math.random()<.35){ lineBreak('根ズレで切れた…','根に入ったら少し待つ','root'); return; } } }
   else { F.ten=lerp(F.ten,.2,1-Math.exp(-dt*4)); R.wait=(R.wait||0)+dt; }
-  if(R.t>R.lim){ if(Math.random()<.3+.65*clamp((R.wait||0)/R.lim,0,1)){ G.state='fight'; G.rooted=null; F.phase='rest'; F.pt=1.5; F.len-=.8; toast('出てきた！ 一気に巻け！',1000,'hot'); } else lineBreak('根ズレで切れた…','根に入ったら少し待つ','root'); } }
+  if(R.t>R.lim){ const wr=clamp((R.wait||0)/R.lim,0,1); if(Math.random()<(R.hard?.15+.45*wr:.3+.65*wr)){ G.state='fight'; G.rooted=null; F.phase='rest'; F.pt=1.5; F.len-=.8; toast('出てきた！ 一気に巻け！',1000,'hot'); } else lineBreak('根ズレで切れた…','根に入ったら少し待つ','root'); } }
 function updateLanding(dt){ const L=G.landing; L.t+=dt; const F=G.fight; F.f.swim+=dt*14; F.ten=lerp(F.ten,F.f.w*.6,.1);
   if(L.t>L.lim){ G.state='fight'; G.landing=null; F.len=4; F.phase='run'; F.pt=1.5; F.mul=1.3; SND.splash(); toast('タモ入れ失敗！ 潜られた',1100); } }
 function tamo(){ SND.splash(); landFish(); }
@@ -1638,10 +1710,11 @@ function landFish(){ syncReset(); const F=G.fight, all=[F.f,...(F.extra||[])]; G
   const dz=G.dz||(G.dz={}), dq=dz[sp.id]||(dz[sp.id]={n:0,best:0}); let ki=0; for(const m of all) if(m!==F.f){ m.hit=F.f.hit; m.lic=F.f.lic; }
   for(const m of all){ m.gone=true; m.state='landed'; G.count++; z.n++; if(m.size>z.best) z.best=m.size; dq.n++; dq.best=Math.max(dq.best,m.size);
     REC.log.unshift({id:sp.id,size:m.size,k:ki++,w:Math.round(m.w*1000),p:G.point.id,s:G.season,r:G.rigId,at:Date.now(),j:cid,pn:G.point.name,y:Math.round(m.hookY??m.y),...(F.f.hit?{hit:{t:F.f.hit.t,ll:F.f.hit.ll,st:F.f.hit.st}}:{}),...(F.f.nab?{nab:1}:{})}); }
-  REC.log=REC.log.slice(0,100); for(let i=0;i<ki;i++) (G.pend||(G.pend=new Set())).add('j'+cid+'|'+i); if(G.trip) for(const m of all) G.trip.c.push({id:sp.id,size:m.size,y:Math.round(m.hookY??m.y),r:G.rigId});
+  REC.log=REC.log.slice(0,100); for(let i=0;i<ki;i++) (G.pend||(G.pend=new Set())).add('j'+cid+'|'+i); if(G.trip) for(const m of all) G.trip.c.push({id:sp.id,size:m.size,y:Math.round(m.hookY??m.y),r:G.rigId,w:m.w,j:cid,k:all.indexOf(m)});
   const big=all.reduce((a,m)=>m.size>a.size?m:a,all[0]); const isRec=!first&&big.size>prev;
   if(!REC.tutDone){ REC.tutDone=1; coach(''); }
-  const tgt=!!F.f.tgt; buzz('land'); showCatch(big,isRec,all,first,{id:cid,tgt,licT:F.f.licT!==false});
+  const tgt=!!F.f.tgt; buzz('land'); showCatch(big,isRec,all,first,{id:cid,tgt,licT:F.f.licT!==false,prev});
+  { const got=odaiCheck({k:'catch',sp,all,rig:G.rigId,nab:!!F.f.nab,fleet:fleetNear(),T:G.trip}); if(got.length){ $('#catchSize').insertAdjacentHTML('beforeend',odaiHTML(got)); setTimeout(()=>SND.fanfare(),700); } }
   if(tgt&&JUDGE&&JUDGE.aimOK&&REC.target===sp.id&&(REC.tgtSeq||0)===(F.f.tgtSeq||0)){ REC.target=null; placeLabel(); saveRec(); } /* 「◎ 狙い達成！」を出したときだけ狙いを外す */ if(sp.id==='maika') toast('墨をはいた！',1400); }
 function resetRig(){ G.autoResume=false; G.kinWarned=false; G.state='surface'; G.rig.y=.3; G.rig.anchor=.3; G.rig.off=0; G.rig.baitGone=false; G.auto=false; G.bite=null; }
 
@@ -1740,8 +1813,8 @@ function drawScene(){
   // 周辺減光（水中だけ）
   if(top<H){ const vg=c.createRadialGradient(W/2,H*.5,Math.min(W,H)*.3,W/2,H*.5,Math.hypot(W,H)*.6); vg.addColorStop(0,'rgba(0,10,18,0)'); vg.addColorStop(1,'rgba(0,10,18,.34)'); c.fillStyle=vg; c.fillRect(0,top,W,H-top); }
   // 水面とボート
-  if(y0>-5&&y0<H+V.sc*3){ drawBoat(V,y0); drawSurface(V,y0); }
-  drawNabura(V,y0); drawDolphins(V,y0);
+  if(y0>-5&&y0<H+V.sc*3){ drawFleet(V,y0,'boats'); drawBoat(V,y0); drawSurface(V,y0); }
+  drawNabura(V,y0); drawFleet(V,y0,'arrow'); drawDolphins(V,y0);
   if((G.light??1)<1&&y0>0){ c.fillStyle=`rgba(2,6,22,${(1-G.light)*.45})`; c.fillRect(0,0,W,y0+6); }
   drawNightLights(V,y0);
 }
@@ -2226,7 +2299,7 @@ function rodAuto(){ const rb=$('#rodBox'), auto=document.body.classList.contains
   if(auto){ const act=!!G.bite||G.state==='fight'||G.state==='rooted'||G.state==='snag'||G.state==='landing'; if(act) G.rodSeen=G.t; hide=!(act||G.t-(G.rodSeen??-99)<2.5); }
   if(rb.classList.contains('autohide')!==hide){ rb.classList.toggle('autohide',hide); if(!hide){ if(auto) rb.classList.remove('min'); const r=rodc.getBoundingClientRect(); rodc.width=Math.max(10,r.width*DPR|0); rodc.height=Math.max(10,r.height*DPR|0); } } }
 function fightLabel(){ const F=G.fight, st=G.state; let tx='', cl=''; if(st==='snag'){ tx='根掛かり'; } else if(st==='rooted'){ tx='根に潜った！ 指を離して待つ'; cl='run'; } else if(st==='landing'){ tx='タモ入れ！'; cl='rest'; }
-      else if(F){ const safe=rigDef().brk-2.5; if((F.strain||0)>.25){ tx='⚠ 無理巻き！ 指を離して'; cl='warn'; } else if(F.phase==='charge'){ tx='向かってくる！ 巻け'; cl='rest'; }
+      else if(F){ const safe=rigDef().brk-2.5; if(F.jump){ tx='エラ洗い！ 指を離して'; cl='warn'; } else if(F.rush&&F.rush.t>=0){ tx='根に突っ込む！ 巻け！'; cl='rest'; } else if((F.strain||0)>.25){ tx='⚠ 無理巻き！ 指を離して'; cl='warn'; } else if(F.phase==='charge'){ tx='向かってくる！ 巻け'; cl='rest'; }
         else if(F.overS){ tx=F.phase==='run'?'走った！ 指を離して耐える':(G.drag<safe?'まだ重い！ ドラグを＋':'まだ重い！ 指を離して待つ'); cl='run'; }
         else if(F.stam<.25){ tx='弱ってきた！ 巻け'; cl='weak'; } else if(F.phase==='run'){ tx='走っても巻ける！ 巻け'; cl='rest'; } else { tx='止まった、巻け'; cl='rest'; } }
        return [tx,cl]; }
@@ -2239,8 +2312,9 @@ function updateHUD(){ updateCoach(); rodAuto(); $('#bRig').classList.toggle('dis
   const a=activity(), tl=a>.78?['時合！','#ff6b57']:a>.42?['ふつう','#22a6b3']:['渋い','#6b7d8f'];
   const te=$('#tide'); te.textContent=tl[0]; te.style.background=tl[1];
   $('#iCount').textContent=G.count;
+  { const el=$('#iLimit'), T=G.trip, L=T&&T.lim?T.lim-G.t:null, tx=L==null?'':T.over?'・沖上がり':'・のこり'+Math.max(0,Math.ceil(L*TIME_SCALE/60))+'分'; if(el.textContent!==tx) el.textContent=tx; el.classList.toggle('low',L!=null&&L<75); }
   $('#iTime').textContent=G.clock?`${hm(new Date(G.clock))} ${G.band}・${G.tideTxt||''}`:'—';
-  $('#mmDir').textContent=G.point&&G.point.real?(G.lake?'風で ':'ゲーム内の流れ ')+dir8(G.hdg)+'へ '+(G.driftV*1.944).toFixed(1)+'kt'+(!G.lake&&G.slack?'・潮止まり':''):'';
+  $('#mmDir').textContent=G.point&&G.point.real?(G.lake?'風で ':'ゲーム内の流れ ')+dir8(G.hdg)+'へ '+(G.driftV*(G.wind?G.wind.k:1)*1.944).toFixed(1)+'kt'+(G.wind?'・風':'')+(!G.lake&&G.slack?'・潮止まり':''):'';
   $('#ffDepth').textContent=G.point.depthTxt;
   // スマホ縦：竿先を情報の帯のすぐ下へ（帯が2行・3行になっても重ならない）
   const rb=$('#rodBox'), bcl=document.body.classList;
@@ -2264,7 +2338,7 @@ function updateHUD(){ updateCoach(); rodAuto(); $('#bRig').classList.toggle('dis
   if(G.fight||st==='snag'){ const brk=rigDef().brk, ten=G.fight?G.fight.ten:(G.snag&&G.reel?brk*.6:.3);
     $('#gFill').style.width=clamp(ten/brk*100,0,100)+'%'; $('#gFill').style.backgroundSize=($('#gFill').parentElement.clientWidth||1)+'px 100%'; $('#gDrag').style.left=clamp(G.drag/brk*100,0,100)+'%'; $('#gDz').style.width=clamp(2.5/brk*100,0,100)+'%'; $('#gDragV').classList.toggle('hi',G.drag>brk-2.5);
     { const F=G.fight, cap=F?(F.cap||Math.max(G.point.dendou?400:200,F.len+150)):0; $('#gCap').textContent=F?cap.toFixed(0):'-'; $('#gLine').classList.toggle('hi',!!F&&F.len>cap-(cap-F.len0)*.35); }
-    { const gs=$('#gState'), [tx,cl]=fightLabel(); if(gs.textContent!==tx) gs.textContent=tx; gs.className=cl; gg.classList.toggle('warn',cl==='warn'); }
+    { const gs=$('#gState'), [tx,cl]=fightLabel(), hid=!!(G.trip&&G.trip.hard); if(gs.textContent!==tx) gs.textContent=tx; gs.className=cl+(hid?' hid':''); gg.classList.toggle('warn',cl==='warn'&&!hid); }
     $('#gTen').textContent=ten.toFixed(1); $('#gDragV').textContent=G.drag.toFixed(1); $('#gLine').textContent=G.fight?G.fight.len.toFixed(0):'-'; }
 }
 // ============ 料理（持ち帰ったとき）。画像は dish/<id>.webp があれば出す ============
@@ -2460,7 +2534,7 @@ function decideCore(keep,J=JUDGE,locked=false){ if(!J||J.done||J!==JUDGE) return
     $('#bNoSave').onclick=()=>{ NOSTORE=true; G.noStoreMsg=1; SAVE_ERR=0; try{ goSpot(); }catch(_){ } decideCore(keep,J); }; return; }
   $('#catchJudge').style.display='none'; $('#bNext').style.display=''; $('#bNext').focus({preventScroll:true});
   const why=v.why?`<div class="why">${v.why}</div>`:''; const src=v.src?`<div class="src2">根拠：${v.src}</div>`:''; const note=(v.note&&keep&&!part?`<div class="why">${v.note}</div>`:'')+(unk&&keep?'<div class="why">記録には「持ち帰り（要確認・未確定）」として残す。実際は決まりを確かめてから。</div>':'');
-  $('#catchVerdict').innerHTML=`<div class="mk ${cls}">${mark}</div>${why}${note}${src}`;
+  $('#catchVerdict').innerHTML=`<div class="mk ${cls}">${mark}</div>${why}${note}${src}`; onJudged(v,keep,part,aimBan);
   const ds=DISH[sp.id]; if(ds&&NODISH.includes(sp.id)){ $('#catchDish').innerHTML=''; if(keep) $('#catchVerdict').insertAdjacentHTML('beforeend',`<div class="why">注意：${ds}</div>`); } else if(ds&&!unk&&(part||keep&&!bad)){ $('#catchDish').innerHTML=`<div class="dt">料理</div><div class="dd">${ds}</div>${rawNote(sp,ds)}<img id="dishImg" alt="">`; putDish($('#dishImg'),sp.id); }
   else $('#catchDish').innerHTML=''; }
 function v_part(J){ return !!(J&&J.v&&J.v.part); }
@@ -2478,12 +2552,13 @@ function showCatch(f,isRec,all=[f],first=false,O={}){ const sp=f.sp; $('#catch')
   const wt=f.w>=1?(f.w).toFixed(2)+'kg':Math.round(f.w*1000)+'g';
   const multi=all.length>1?`<br><span class="rec">${all.length}匹の多点掛け！</span>　${all.map(m=>m.size.toFixed(0)).join('・')}cm　合計${all.reduce((a,m)=>a+m.w,0).toFixed(2)}kg`:'';
   const lab=sp.sizeLab?sp.sizeLab+' ':'';
-  $('#catchSize').innerHTML=`${all.length>1?'最大 ':''}${lab}${f.size.toFixed(1)}cm ／ ${wt}`+(isRec?'<span class="rec">自己記録更新！</span>':'')+(first?'<span class="rec">図鑑に登録！</span>':'')+''+multi;
+  $('#catchSize').innerHTML=`${all.length>1?'最大 ':''}${lab}${f.size.toFixed(1)}cm ／ ${wt}`+(isRec?`<span class="rec">自己記録更新！${O.prev?` +${(f.size-O.prev).toFixed(1)}cm`:''}</span>`:'')+(first?'<span class="rec">図鑑に登録！</span>':'')+''+multi;
   const HT=(f.hit&&f.hit.t)||G.clock, meta=O.meta||`${G.point.name}・${HT?'ヒット '+ymd(new Date(HT)).slice(5).replace('-','/')+' '+hm(new Date(HT))+(G.clock&&Math.abs(G.clock-HT)>=6e4?'・取り込み '+hm(new Date(G.clock)):''):SEASONS[G.season].name}${f.hit&&f.hit.st?'（'+f.hit.st+'）':''}・${RIGS[G.rigId].name}・ヒットしたタナ 約${(f.hookY??f.y??0).toFixed(0)}m${f.hit&&f.hit.ll?'・ヒット地点 '+llText(f.hit.ll[0],f.hit.ll[1]):''}`;
   const C=O.C||Object.assign(jctx(),f.lic?{lic:f.lic}:{}), hitC=O.restore?(O.hitC||null):f.hit&&f.hit.t&&f.hit.t!==C.d.getTime()?Object.assign({},C,{d:new Date(f.hit.t),ll:f.hit.ll||C.ll}):null; openJudge(sp,all,C,O.id,hitC); JUDGE.tgt=!!O.tgt; JUDGE.licT=O.licT!==false; JUDGE.aimOK=!!O.tgt&&JUDGE.v.lv!=='check'&&!JUDGE.v.chk&&!(JUDGE.v.lv==='rule'&&!/全長|cm以下|尾まで|各期間1尾/.test(JUDGE.v.why||''))&&!aimBadTuna(sp,all,hitC?hitC.d:C.d,true,O.licT!==false); if(JUDGE.aimOK) $('#catchSize').insertAdjacentHTML('beforeend','<span class="rec">◎ 狙い達成！</span>');
   if(!O.restore) (REC.pendings||(REC.pendings={}))[O.id]={id:O.id,sp:sp.id,big:all.indexOf(f),fish:all.map(m=>({size:m.size,w:m.w,nuptial:!!m.nuptial,seed:m.seed,hookY:m.hookY})),C:{d:+C.d,ll:C.ll,lake:C.lake,rig:C.rig,...(C.lic?{lic:C.lic}:{})},hitC:hitC?{d:+hitC.d,ll:hitC.ll}:null,meta,isRec,first,tgt:!!O.tgt,licT:O.licT!==false};
   saveRec();
-  $('#catchDesc').textContent=sp.desc; if(O.restore){ $('#catchPrize').className=''; $('#catchPrize').innerHTML='<small>前回の釣果の続き：持ち帰るか返すかを選んでください</small>'; $('#catchPrize').className='on r1'; } else prize(sp,f,first);
+  if(first&&!O.restore){ const T=titleNow(), I=titleIdx(); if(T.next) $('#catchSize').insertAdjacentHTML('beforeend',`<small class="nx">図鑑 ${I.n}/${SP.length}種・つぎの称号「${T.next}」まで ${T.need}</small>`); }
+  $('#catchDesc').textContent=sp.desc; { const gd=O.restore?'':gedoLine(sp,f); if(gd){ const b=document.createElement('b'); b.className='gedo'; b.textContent='「'+gd+'」'; $('#catchDesc').prepend(b); } } if(O.restore){ $('#catchPrize').className=''; $('#catchPrize').innerHTML='<small>前回の釣果の続き：持ち帰るか返すかを選んでください</small>'; $('#catchPrize').className='on r1'; } else prize(sp,f,first);
   $('#catchMeta').textContent=meta;
 }
 // 判定の途中で閉じた（再読み込みした）釣果カードを開き直す
@@ -2748,15 +2823,161 @@ function drawMini(){ const cv=$('#mm'); if(!cv||!G.point||!G.point.real){ return
   x.save(); x.translate(bx,by); x.rotate(G.hdg*Math.PI/180); x.fillStyle='#ff7b2c'; x.strokeStyle='#fff'; x.lineWidth=1; x.beginPath(); x.moveTo(0,-7); x.lineTo(5,6); x.lineTo(-5,6); x.closePath(); x.fill(); x.stroke(); x.restore(); }
 function calcFFR(){ let mx=10; for(let xx=0;xx<=900;xx+=15) mx=Math.max(mx,bottomAt(xx)); return Math.ceil((mx+8)/10)*10; }
 function redrift(msg){ const sp=G.point&&G.point.spot; if(!sp) return; if(G.nab) endNabura(); if(G.dol){ if(Math.random()<.6){ G.dol=null; DOL.cool=rand(160,320); G.dolCalm=0; msg='イルカの群れから離れた'; } else { G.dol.follow=1; msg='イルカの群れがついてきた…'; } } G.hdg=chooseHeading(sp.lat,sp.lon,G.wantHdg??(G.lake||!G.clock?(G.hdg+rand(-30,30)+360)%360:(G.slack||tideSignAt(G.clock)===0)?G.hdg:tideHdg(sp.lat,sp.lon,G.clock)),G.wantHdg!=null||!(G.lake||!G.clock))??G.hdg; G.wantHdg=null;
-  if(G.trip){ G.trip.dn=(G.trip.dn||0)+1; G.trip.lb={}; } G.mmC=null; G.drift=0; G.camX=0; G.eng=0; G.engV=0; G.engH={}; G.stayX=null; ffBg=null; G.ffR=calcFFR(); resetRig(); populate(); toast(msg||'流し直し',1400,'',`${dir8(G.hdg)}へ流れています`); }
+  if(G.trip){ G.trip.dn=(G.trip.dn||0)+1; G.trip.lb={}; } G.mmC=null; if(G.fleet){ G.fleet=null; EV.fleet=rand(60,140); } G.drift=0; G.camX=0; G.eng=0; G.engV=0; G.engH={}; G.stayX=null; ffBg=null; G.ffR=calcFFR(); resetRig(); populate(); toast(msg||'流し直し',1400,'',`${dir8(G.hdg)}へ流れています`); }
 function saveSpot(s){ REC.spots=[{lat:s.lat,lon:s.lon,type:s.type},...(REC.spots||[]).filter(o=>Math.hypot(o.lat-s.lat,o.lon-s.lon)>.0005)].slice(0,8); saveRec(); }
 
 // ============ メニュー ============
+// ============ 釣行の時間（便）・港の計量・今日の食卓・今日のお題（v1.3） ============
+const COURSE={short:{name:'2時間便',sec:600},half:{name:'半日便',sec:1500}};
+function curCourse(){ return REC.course&&CRS_TXT[REC.course]?REC.course:REC.tutDone?'short':'free'; }
+const CRS_TXT={free:['のんびり','時間を気にせず釣る（点数なし）'],short:['2時間便','ゲーム内2時間（約10分）。沖上がりに港で計量して点数'],half:['半日便','ゲーム内5時間（約25分）。潮とまずめを読んで攻める']};
+function fmtLeft(sec){ const m=Math.max(0,Math.ceil(sec*TIME_SCALE/60)); return m>=60?`${Math.floor(m/60)}時間${m%60?(m%60)+'分':''}`:`${m}分`; }
+function tripBusy(){ return !!(G.bite||G.state==='fight'||G.state==='rooted'||G.state==='landing'||G.state==='card'||G.run||!$('#catch').classList.contains('hide')); }
+function tripTick(){ const T=G.trip; if(!T||!T.lim||T.done) return; const left=T.lim-G.t;
+  if(left>0&&left<=Math.min(300,T.lim*.3)&&!T.w1){ T.w1=1; toast(`沖上がりまであと${fmtLeft(left)}`,1800,'','ゲーム内の時間。最後の流しをどこでやるか考えよう'); }
+  if(left>0&&left<=75&&!T.w2){ T.w2=1; toast('そろそろ沖上がり（あと15分）',1500,'','ゲーム内の時間'); }
+  if(left<=0){ if(!T.over){ T.over=1; G.run=null; if(G.state==='snag'){ G.snag=null; resetRig(); } toast('沖上がりの時間！',2000,'hot',tripBusy()?'いまの魚を取りこんだら港へ':'港へ帰って計量'); }
+    if(!tripBusy()&&!T.done){ T.done=1; G.eng=0; G.engH={}; G.reel=false; setTimeout(()=>{ if(G.trip===T) finishTrip(); },1100); } } }
+function finishTrip(){ if(G.mode!=='play'&&G.mode!=='pause') return; endTrip(); }
+const GEDO_SC=['fugu','hitode'];
+function tripScore(T){ let fishPts=0, w=0; const kinds=new Set(), per={}; let big=null;
+  for(const m of T.c){ const sp=SPI[m.id]; if(!sp) continue; w+=m.w||0; if(!big||(m.w||0)>(big.w||0)) big=m; if(GEDO_SC.includes(m.id)) continue; kinds.add(m.id); const r=clamp((m.size-sp.size[0])/(sp.size[1]-sp.size[0]),0,1.3); (per[m.id]||(per[m.id]=[])).push((10+40*r)*(1+.5*(sp.rare||0))); }
+  for(const k in per) per[k].sort((a,b)=>b-a).slice(0,10).forEach((p,i)=>{ fishPts+=Math.round(p/(1+.5*i)); }); // 同じ魚は大きい順に、2匹目から少なく（1, 2/3, 1/2…）。数えるのは10匹まで
+  const kindPts=kinds.size*20, jPts=(T.jok||0)*5-(T.jng||0)*10, raw=Math.max(0,fishPts+kindPts+jPts), sc=T.hard?Math.round(raw*1.2):raw;
+  return {fishPts,kindPts,jPts,raw,sc,w,kinds:kinds.size,n:T.c.length,big}; }
+const RANKS=[[70,'港の語り草','この日の釣りは、港でずっと語られる'],[50,'大漁旗！','文句なしの大漁。港で自慢できる'],[30,'上々','いい釣りだった'],[14,'まずまず','次は潮とまずめを狙おう'],[.01,'渋かった','反応の深さと仕掛けを見直そう'],[0,'ボウズ','魚探の反応と代表ポイントから出直そう']];
+const RANK_K={short:1,half:.75};
+function rankOf(S,T){ const r=S.sc/(T.lim/60), k=RANK_K[T.course]||1; return RANKS.find(x=>r>=x[0]*k)||RANKS[RANKS.length-1]; }
+function keptOf(T){ const out=[]; for(const m of T.c){ const e=REC.log.find(x=>x.j===m.j&&(x.k||0)===(m.k||0)); if(e&&e.keep===1) out.push(m); } return out; }
+function tripPlace(T){ if(!/^N\d/.test(T.pt||'')) return T.pt; if(!T.ll) return T.lake?'洞爺湖':'室蘭沖'; let best=null, bd=1e9;
+  for(const p of SPOTS){ if((p.k==='kogan'||p.k==='kooki')!==!!T.lake) continue; const d=Math.hypot((p.lat-T.ll[0])*111,(p.lon-T.ll[1])*82); if(d<bd){ bd=d; best=p; } }
+  return best&&bd<4?spotName(best.k)+'の近く':(T.lake?'洞爺湖':'室蘭沖'); }
+function showPort(T){ const el=$('#port'), S=tripScore(T), timed=!!T.lim, full=!!(T.done||T.over), crs=timed?COURSE[T.course].name:'のんびり';
+  const t0=T.c0?new Date(T.c0):null, t1=G.clock?new Date(G.clock):null;
+  $('#portHead').textContent=`${tripPlace(T)}・${crs}${t0&&t1?`・${ymd(t0).slice(5).replace('-','/')} ${hm(t0)}〜${hm(t1)}`:''}${T.hard?'・上級（札なし）':''}`;
+  const rk=timed?rankOf(S,T):null; $('#portRank').innerHTML=rk?`${rk[1]}<small>${rk[2]}</small>`:'';
+  const bigTx=S.big?`${SPI[S.big.id].name} ${S.big.size.toFixed(1)}cm`:'—';
+  $('#portTbl').innerHTML=`<tr><td>釣った魚</td><td class="v">${S.n}匹・${S.kinds}種</td></tr><tr><td>総重量</td><td class="v">${S.w.toFixed(2)}kg</td></tr><tr><td>いちばんの大物</td><td class="v">${bigTx}</td></tr>`
+    +(timed?`<tr><td>魚の点</td><td class="v">${S.fishPts}</td></tr><tr><td>種類の点</td><td class="v">${S.kindPts}</td></tr><tr><td>持ち帰り判定</td><td class="v">${S.jPts>0?'+':''}${S.jPts}</td></tr>`+(T.hard?`<tr><td>上級（札なし）</td><td class="v">×1.2</td></tr>`:'')+`<tr class="sum"><td>合計</td><td class="v">${S.sc}点</td></tr><tr><td colspan="2" class="pn">魚の点＝大きさ・レア（同じ魚は2匹目から少なめ、10匹まで）／種類＝1種20点（フグ・ヒトデは0点）／判定＝正解+5・違反−10</td></tr>`:'');
+  let bt=''; if(timed){ REC.best=REC.best||{}; const pb=REC.best[T.course];
+    if(!full) bt='<span style="color:#ffb547">途中で帰港したので、自己ベストには入らない</span>';
+    else if(S.sc>0&&(!pb||S.sc>pb.sc)){ bt=`自己ベスト更新！${pb?`（これまで ${pb.sc}点）`:''}`; REC.best[T.course]={sc:S.sc,d:Date.now(),pt:T.pt}; saveRec(); }
+    else bt=pb?`<span style="color:var(--sub);font-weight:600">${crs}の自己ベスト ${pb.sc}点</span>`:''; }
+  if(!timed) bt='<span style="color:var(--sub);font-weight:600">「出船！」の横で「2時間便」を選ぶと、点数とランクが付く</span>';
+  $('#portBest').innerHTML=bt; $('#portMsg').textContent='';
+  const O=odaiCur(); $('#portOdai').innerHTML=O?`<b>今日のお題</b>　`+O.list.map((m,i)=>`<span class="${O.done[i]?'ok':''}">${O.done[i]?'✓':'□'} ${odaiText(m)}</span>`).join('　')+(O.done.every(Boolean)?'　<b style="color:#ffd36a">スタンプ獲得！</b>':''):'';
+  el.classList.remove('hide'); drawTable($('#portCv'),T,S,rk); setTimeout(()=>$('#bPortClose').focus({preventScroll:true}),0); }
+// 今日の食卓：持ち帰った魚の料理写真を木のテーブルに並べる
+async function drawTable(cv,T,S,rk){ const x=cv.getContext('2d'), Wd=cv.width, Hd=cv.height, kept=keptOf(T), seen=new Set(), dishes=[];
+  for(const m of kept.slice().sort((a,b)=>b.size-a.size)){ if(seen.has(m.id)||NODISH.includes(m.id)||!DISH[m.id]) continue; seen.add(m.id); dishes.push(m); if(dishes.length>=6) break; }
+  const n=dishes.length, imgs=await Promise.all(dishes.map(m=>{ const d=dishImg(m.id); return d.p.then(ok=>ok?d.img:null); }));
+  // テーブル
+  const g=x.createLinearGradient(0,0,0,Hd); g.addColorStop(0,'#7a4e2c'); g.addColorStop(1,'#4f301a'); x.fillStyle=g; x.fillRect(0,0,Wd,Hd);
+  for(let i=0;i<9;i++){ const y=i*Hd/8; x.fillStyle=`rgba(0,0,0,${.12+.05*(i%2)})`; x.fillRect(0,y-2,Wd,3); x.strokeStyle='rgba(255,220,170,.06)'; x.lineWidth=2; for(let k=0;k<5;k++){ x.beginPath(); x.moveTo(0,y+12+k*14+hash(i*7+k)*6); x.bezierCurveTo(Wd*.3,y+6+k*14,Wd*.6,y+20+k*14,Wd,y+10+k*14); x.stroke(); } }
+  x.fillStyle='rgba(255,255,255,.93)'; x.font='bold 54px sans-serif'; x.textAlign='left'; x.textBaseline='alphabetic'; x.fillText('今日の食卓',44,84);
+  x.font='26px sans-serif'; x.fillStyle='rgba(255,240,220,.9)'; x.fillText(`${tripPlace(T)}　${S.n}匹・${S.kinds}種・${S.w.toFixed(1)}kg`+(rk?`　${rk[1]} ${S.sc}点`:''),46,126);
+  x.textAlign='right'; x.font='22px sans-serif'; x.fillStyle='rgba(255,240,220,.7)'; x.fillText('室蘭沖ボート釣り',Wd-40,64); if(T.c0) x.fillText(ymd(new Date(T.c0)).replace(/-/g,'/'),Wd-40,94);
+  if(!n){ x.textAlign='center'; x.fillStyle='rgba(255,255,255,.9)'; x.font='bold 40px sans-serif'; x.fillText(S.n?'今日はキャッチ＆リリース':'今日は魚なし…',Wd/2,Hd/2);
+    x.font='26px sans-serif'; x.fillStyle='rgba(255,240,220,.85)'; x.fillText(S.n?'持ち帰った魚がいないので、食卓はまた今度':'次の釣行でおかずを釣ろう',Wd/2,Hd/2+50); return; }
+  const cols=n<=3?n:3, rows=n<=3?1:2, cw=(Wd-80)/cols, ch=(Hd-190)/rows, R=Math.min(cw,ch)*.38;
+  dishes.forEach((m,i)=>{ const col=i%cols, row=Math.floor(i/cols), rowN=row===rows-1?n-row*cols:cols, cx=40+cw*(col+.5)+(cols-rowN)*cw/2, cy=160+ch*(row+.45), img=imgs[i], sp=SPI[m.id];
+    x.save(); x.fillStyle='rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(cx+6,cy+10,R*1.12,R*1.12,0,0,Math.PI*2); x.fill();
+    x.fillStyle='#f7f3ec'; x.beginPath(); x.arc(cx,cy,R*1.12,0,Math.PI*2); x.fill(); x.strokeStyle='#d9cfbf'; x.lineWidth=3; x.beginPath(); x.arc(cx,cy,R*.98,0,Math.PI*2); x.stroke();
+    if(img){ x.beginPath(); x.arc(cx,cy,R*.95,0,Math.PI*2); x.clip(); const k=Math.max(2*R*.95/img.naturalWidth,2*R*.95/img.naturalHeight); x.drawImage(img,cx-img.naturalWidth*k/2,cy-img.naturalHeight*k/2,img.naturalWidth*k,img.naturalHeight*k); }
+    x.restore();
+    x.textAlign='center'; x.font='bold 26px sans-serif'; x.lineWidth=5; x.strokeStyle='rgba(40,20,8,.75)'; const t1=sp.name; x.strokeText(t1,cx,cy+R*1.12+32); x.fillStyle='#fff'; x.fillText(t1,cx,cy+R*1.12+32); });
+}
+function portSave(){ const cv=$('#portCv'), msg=$('#portMsg'); const fn=`muroran-tsuri-${ymd(new Date()).replace(/-/g,'')}.png`;
+  try{ cv.toBlob(b=>{ if(!b){ msg.textContent='画像にできませんでした。スクリーンショットで保存してください'; return; }
+      try{ const file=new File([b],fn,{type:'image/png'}); if(document.body.classList.contains('phone')&&navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'今日の食卓'}).catch(()=>{}); return; } }catch(_){ }
+      const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=fn; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); msg.textContent='保存しました（ダウンロードを見てください）'; },'image/png'); }
+  catch(e){ msg.textContent='画像にできませんでした。スクリーンショットで保存してください'; } }
+
+// 今日のお題：日付（日本時間）で決まる3つ。1日のあいだの釣行ぜんぶで数える
+function odaiGen(key){ let h=0; for(const ch of key) h=(h*31+ch.charCodeAt(0))>>>0; const rnd=mulberry(h), pick=a=>a[Math.floor(rnd()*a.length)];
+  const ns=monthSeason(new Date(key+'T12:00:00').getMonth());
+  const cand=SP.filter(s=>(s.water||'sea')!=='lake'&&!s.rare&&!s.crab&&s.season[ns]>=.6&&s.abund>=.4&&!['trash','fugu','sakura','tuna','masu','tako','ugui'].includes(s.rule||''));
+  const sp=cand.length?pick(cand):SPI.kurosoi, list=[];
+  if(rnd()<.5) list.push({t:'sp',id:sp.id}); else list.push({t:'size',id:sp.id,cm:Math.round((sp.size[0]+(sp.size[1]-sp.size[0])*.5)/5)*5});
+  list.push(pick([{t:'kinds',n:4},{t:'kinds',n:5},{t:'count',n:8},{t:'count',n:12},{t:'multi'},{t:'rig',rig:'jig'},{t:'rig',rig:'sabiki'},{t:'rig',rig:'bake'}]));
+  list.push(pick([{t:'judge',n:1},{t:'course'},{t:'big3',cm:30},{t:'fleet'},{t:'rush',n:2},...(ns===1||ns===2?[{t:'nab'}]:[])]));
+  return {d:key,list,done:[0,0,0],p:{}}; }
+function odaiCur(){ const key=ymd(jstNow()), o=REC.odai; const ok=o&&typeof o==='object'&&o.d===key&&Array.isArray(o.list)&&o.list.length===3&&Array.isArray(o.done)&&o.list.every(m=>m&&(!m.id||SPI[m.id]));
+  if(!ok){ REC.odai=odaiGen(key); } if(!REC.odai.p||typeof REC.odai.p!=='object') REC.odai.p={}; return REC.odai; }
+function odaiText(m){ const n=m.id&&SPI[m.id]?SPI[m.id].name:'';
+  return m.t==='sp'?`${n}を釣る`:m.t==='size'?`${n} ${m.cm}cm以上を釣る`:m.t==='kinds'?`1回の釣行で${m.n}種類`:m.t==='count'?`1回の釣行で${m.n}匹`:m.t==='multi'?'多点掛け（一度に2匹以上）':m.t==='rig'?`${RIGS[m.rig]?RIGS[m.rig].name:m.rig}で1匹`:m.t==='judge'?(m.n>1?`返すべき魚を正しく返す（${m.n}回）`:'返すべき魚を正しく返す'):m.t==='course'?'2時間便か半日便を沖上がりまで':m.t==='nab'?'なぶらの魚を釣る（朝〜夕方）':m.t==='big3'?`1回の釣行で${m.cm}cm以上を3匹`:m.t==='fleet'?'船団の近くで1匹':m.t==='rush'?`岩場で根への突っ込みを${m.n}回止める`:''; }
+function odaiCheck(ev){ const O=odaiCur(), got=[]; let ch=false;
+  if(ev.k==='judge') O.p.j=(O.p.j||0)+1; if(ev.k==='rush') O.p.r=(O.p.r||0)+1;
+  O.list.forEach((m,i)=>{ if(O.done[i]) return; let ok=false;
+    if(ev.k==='catch'){ const {sp,all,rig,nab,T}=ev; if((G.lake||G.point&&G.point.lake)&&(m.t==='sp'||m.t==='size')) return;
+      if(m.t==='sp') ok=sp.id===m.id; else if(m.t==='size') ok=sp.id===m.id&&all.some(f=>f.size>=m.cm); else if(m.t==='multi') ok=all.length>=2; else if(m.t==='rig') ok=rig===m.rig; else if(m.t==='nab') ok=!!nab;
+      else if(m.t==='big3') ok=!!T&&T.c.filter(c=>c.size>=m.cm).length>=3; else if(m.t==='fleet') ok=!!ev.fleet; else if(m.t==='kinds') ok=!!T&&new Set(T.c.map(c=>c.id)).size>=m.n; else if(m.t==='count') ok=!!T&&T.c.length>=m.n; }
+    else if(ev.k==='judge'&&m.t==='judge') ok=(O.p.j||0)>=m.n;
+    else if(ev.k==='course'&&m.t==='course') ok=true;
+    else if(ev.k==='rush'&&m.t==='rush') ok=(O.p.r||0)>=m.n;
+    if(ok){ O.done[i]=1; ch=true; got.push(odaiText(m)); } });
+  if(ch){ if(O.done.every(Boolean)&&!O.stamp){ O.stamp=1; REC.stamps=(REC.stamps||0)+1; got.push('3つ全部達成！ スタンプ1個'); } saveRec(); }
+  else if(ev.k==='judge'||ev.k==='rush') saveRec();
+  return got; }
+function odaiHud(){ const el=$('#iOdai'); if(!el) return; const O=odaiCur(), rest=O.list.filter((m,i)=>!O.done[i]).map(odaiText), tx=`${O.done.filter(Boolean).length}/3`+(rest.length?`　のこり：${rest.join('／')}`:'　全部達成！'); if(el.textContent!==tx) el.textContent=tx; }
+function odaiHTML(got){ return got.map(t=>`<span class="rec">お題達成！ ${t}</span>`).join(''); }
+function renderOdai(){ const el=$('#odai'); if(!el) return; const O=odaiCur();
+  el.innerHTML=`<b>今日のお題</b>（${O.d.slice(5).replace('-','/')}・毎日かわる。どの釣行でも数える）<span class="stp">スタンプ ${REC.stamps||0}個</span><br>`+O.list.map((m,i)=>`<span class="${O.done[i]?'ok':''}">${O.done[i]?'✓':'□'} ${odaiText(m)}</span>`).join('<br>'); }
+// 持ち帰り判定のあと（正解・違反を釣行に数え、お題を進める）
+function onJudged(v,keep,part,aimBan){ if(!(v.need==='release'&&v.lv!=='check'&&!v.chk&&!aimBan)) return; const ok=!(keep&&!part), T=G.trip;
+  if(T){ if(ok) T.jok=(T.jok||0)+1; else T.jng=(T.jng||0)+1; }
+  if(ok){ const got=odaiCheck({k:'judge'}); if(got.length){ $('#catchVerdict').insertAdjacentHTML('beforeend',`<div class="why">${odaiHTML(got)}</div>`); setTimeout(()=>SND.fanfare(),300); } } }
+
+// ============ 魚のクセ（エラ洗い・根への突っ込み） ============
+const JUMP={sakuramasu:1,shiira:1.2,sake:.8,buri:.35,hiramasa:.3,masunosuke:.6,niji:1,yamabe:.8,brown:.7,himemasu:.4};
+// 外道や珍客のひとこと
+const GEDO={fugu:'またお前か…エサ泥棒め',hitode:'ヒトデ…。仕掛けに抱きついてきた',hoshizame:'サメ！？ …小さくておとなしいサメだ',kasube:'重たいと思ったらエイだった',ugui:'海でウグイ？ 川が近いのかも'};
+function gedoLine(sp,f){ if(GEDO[sp.id]&&!(sp.id==='ugui'&&G.lake)) return GEDO[sp.id]; if(['donko','gisukajika','toubetsu'].includes(sp.id)&&f.size<30) return '小さいカジカの仲間。雑魚あつかいかな'; return ''; }
+
+// ============ 沖の出来事（船団・無線・風） ============
+const EV={fleet:90,radio:50,wind:240};
+function fleetNear(){ return !!G.fleet&&Math.abs(G.fleet.x-rigX())<18; }
+function startFleet(){ if(G.fleet) return false;
+  for(let k=0;k<16;k++){ const d=rand(55,140)*(Math.random()<.6?1:-1), x=G.drift+d; let ok=true; for(let t=.25;t<=1;t+=.25) if(bottomAt(G.drift+d*t)<8){ ok=false; break; } if(!ok) continue;
+    G.fleet={x,t:0,life:rand(130,210),n:randi(3,5)}; toast(G.band==='夜'?'あっちに船の灯りが集まっている':'あっちに船が集まっている',1900,'hot',`${d>0?'▶':'◀'}の方へ${Math.round(Math.abs(d))}m。釣れているのかも。エンジンで行ってみよう`); return true; }
+  return false; }
+function radioMsg(){ const opts=[], now=[], cur=G.point&&G.point.id;
+  if(G.clock&&!G.lake){ const d=new Date(G.clock), ev=tideEvents(d).find(e=>e.t>d); if(ev){ const m=Math.round((ev.t-d)/6e4), nm=ev.hi?'満潮':'干潮'; if(m<=45) now.push(`「${nm}まであと${m}分。潮が止まる前に勝負だ」`); else if(m<=150) now.push(`「${nm}は${hm(ev.t)}ごろ。それまで潮は動くぞ」`); } }
+  { const fr=ffReact(); if(fr!=null) now.push(`「この辺りは${fr}m前後に反応が出てるぞ。タナを合わせな」`); }
+  for(const k of ['gansho','okine','sunachi','fukaba']){ if(k===cur) continue; const sp0=SPOTS.find(o=>o.k===k), ty=sp0?sp0.type:'rock';
+    const sp=wpick(SP.filter(s=>(s.water||'sea')!=='lake'&&(s.zone.t==='bottom'||s.zone.t==='flat')&&(s.rare||0)<2&&!['trash','fugu','ugui'].includes(s.rule||'')&&!s.crab&&s.season[G.season]>.4),s=>(s.pt&&s.pt[k]!=null?s.pt[k]:1)*s.abund*s.season[G.season]*(s.habitat[ty]||0));
+    if(sp) opts.push(`「${spotName(k)}で${sp.name}が上がってるってよ」（次の釣行の参考に）`); }
+  if(G.fleet) now.push(`「${G.fleet.x>rigX()?'▶':'◀'}の方の船団、さっきから竿が曲がってるぞ」`);
+  if(G.slack) now.push('「潮が止まってるな。動き出したら食うぞ」'); else if(activity()>.78) now.push('「いま時合だ！ 手を止めるな」');
+  if((G.band==='朝まずめ'||G.band==='夕まずめ')&&(G.season===1||G.season===2)) now.push('「まずめだ。青物が回るかもしれん」');
+  const nw=now.filter(m=>m!==G.radioLast), op=opts.filter(m=>m!==G.radioLast), pool=nw.length&&(Math.random()<.7||!op.length)?nw:op; return pool.length?pool[Math.floor(Math.random()*pool.length)]:''; }
+function startWind(){ G.windF=0; G.wind={t:0,life:rand(60,120),k:rand(1.6,2.1)}; toast('風が出てきた！',1900,'hot','船が速く流される。底が変わりやすいので、こまめに底を取り直そう'); }
+function evTick(){ if(G.lake||!G.point||!G.point.real||G.mode!=='play'||(G.trip&&G.trip.over)) return; const calm=!G.fight&&!G.bite&&G.state!=='card';
+  if(G.fleet){ G.fleet.t++; if(G.fleet.t>G.fleet.life){ G.fleet=null; EV.fleet=rand(160,280); toast('船団が散っていった',1300); } }
+  else if(calm&&--EV.fleet<=0&&Math.random()<.05) startFleet();
+  if(G.wind){ G.wind.t++; if(G.wind.t>G.wind.life){ G.wind=null; EV.wind=rand(500,1300); toast('風がおさまった',1300); } }
+  else { EV.wind--; if(EV.wind<=25&&!G.windF&&calm&&G.t-(G.radioT??-99)>40){ G.windF=1; G.radioT=G.t; toast('無線が入った',2600,'','「このあと風が上がるぞ。流されるから気をつけな」'); EV.radio=Math.max(EV.radio,40); } else if(EV.wind<=0&&G.windF) startWind(); else if(EV.wind<=0) EV.wind=30; }
+  if(--EV.radio<=0&&calm&&G.t-(G.radioT??-99)>40){ EV.radio=rand(170,300); const m=radioMsg(); if(m){ G.radioT=G.t; G.radioLast=m; toast('無線が入った',2600,'',m); } } }
+function drawFleet(V,y0,part){ const F=G.fleet; if(!F) return; const c=ctx, s=V.sc, X=sx(V,F.x), fade=clamp(Math.min(F.t/3,(F.life-F.t)/5),0,1);
+  if(part==='boats'&&X>-s*30&&X<W+s*30&&y0>-s*4&&y0<H+s*2){ c.save(); c.globalAlpha=fade*(.55+.45*(G.light??1));
+    for(let i=0;i<F.n;i++){ const bx=X+(i-(F.n-1)/2)*s*6.5+(hash(i+3)-.5)*s*2, by=y0+Math.sin(G.t*1.3+i*1.7)*s*.08, L=s*(4.2+hash(i)*1.6), dir=hash(i+9)>.5?1:-1;
+      c.fillStyle='#eef2f5'; c.beginPath(); c.moveTo(bx-L/2*dir,by-s*.55); c.lineTo(bx+L/2*dir,by-s*.75); c.lineTo(bx+L*.38*dir,by+s*.1); c.lineTo(bx-L*.45*dir,by+s*.1); c.closePath(); c.fill();
+      c.fillStyle='#c9d3da'; c.fillRect(bx-L*.15-s*.6,by-s*1.45,s*1.5,s*.9); c.fillStyle='#2b4a63'; c.fillRect(bx-L*.15-s*.45,by-s*1.3,s*1.2,s*.3);
+      if((G.light??1)<.7){ const gl=c.createRadialGradient(bx-L*.15,by-s*1.6,0,bx-L*.15,by-s*1.6,s*2.6); gl.addColorStop(0,'rgba(255,240,180,.95)'); gl.addColorStop(1,'rgba(255,240,180,0)'); c.fillStyle=gl; c.beginPath(); c.arc(bx-L*.15,by-s*1.6,s*2.6,0,Math.PI*2); c.fill(); }
+      c.strokeStyle='#e9e2c9'; c.lineWidth=Math.max(1,s*.05); c.beginPath(); c.moveTo(bx+L*.25*dir,by-s*.7); c.quadraticCurveTo(bx+L*.45*dir,by-s*2.4,bx+L*.62*dir,by-s*1.6+Math.sin(G.t*3+i)*s*.2); c.stroke(); }
+    c.restore(); }
+  if(part==='arrow'&&(X<20||X>W-20)){ const right=X>W/2, fb=right?$('#ffBox').getBoundingClientRect():null, ay=Math.max(clamp(y0>0?y0+96:140,110,H*.65),fb&&fb.left<W-60?fb.bottom+74:0), ax=right?W-28:28, m=Math.abs(F.x-rigX()), k=right?1:-1;
+    c.save(); c.globalAlpha=.6+.4*Math.abs(Math.sin(G.t*3)); c.fillStyle='#9fd8ff'; c.beginPath(); c.moveTo(ax+k*16,ay); c.lineTo(ax-k*6,ay-13); c.lineTo(ax-k*6,ay+13); c.closePath(); c.fill();
+    c.font='bold 14px sans-serif'; c.textAlign=right?'right':'left'; c.lineWidth=3; c.strokeStyle='rgba(0,0,0,.6)'; const tx=`船団 ${m.toFixed(0)}m`; c.strokeText(tx,ax-k*12,ay+30); c.fillStyle='#9fd8ff'; c.fillText(tx,ax-k*12,ay+30); c.restore(); } }
 function buildMenu(){
   const mk=(box,items,isSel,onSel,lab)=>{ const el=$(box); el.innerHTML=''; for(const it of items){ const b=document.createElement('button'); b.className='ch'+(isSel(it)?' sel':''); b.dataset.k=it; b.innerHTML=lab(it); b.onclick=()=>{ onSel(it); buildMenu(); const f=$(box).querySelector(`[data-k="${it}"]`); f&&f.focus({preventScroll:true}); }; el.appendChild(b);} };
   setTimeout(goSpot,0); mk('#chRig',Object.keys(RIGS),k=>k===G.rigId,k=>G.rigId=k,k=>`<b>${RIGS[k].name}</b><span>${RIGS[k].desc}</span>`);
   REC.lic=REC.lic||{}; const LIC={sakura:['さくらます船釣りライセンス船','胆振の沖の制限海域（地図の水色）で 12/15〜3/15 にサクラマスを狙える'],tuna:['クロマグロ大型魚の遊漁届出（釣り人）','水産庁へ釣り人として届出済み。30kg以上の大型魚を釣ろうとする前に要る（年1回）'],tunaBoat:['クロマグロの遊漁届出（運航者＝自分の船）','自分のプレジャーボートで大型魚を狙うときは、船を出す人も前もって届出が要る（年1回）'],toyaMasu:['洞爺湖の遊漁券（マス類）','ヒメマス・ヤマベ・ニジマス用。船釣り1日1,500円'],toyaWaka:['洞爺湖の遊漁券（ワカサギ）','ワカサギ用。1日500円。マス類は釣れない']};
   mk('#chLic',Object.keys(LIC),k=>!!REC.lic[k],k=>{ REC.lic[k]=!REC.lic[k]; saveRec(); },k=>`<b>${REC.lic[k]?'☑':'☐'} ${LIC[k][0]}</b><span>${LIC[k][1]}</span>`);
+  { const b=$('#bCourse'); if(b){ b.innerHTML=`${CRS_TXT[curCourse()][0]} ▾<small>釣行の時間</small>`; b.onclick=()=>{ const ks=Object.keys(CRS_TXT); REC.course=ks[(ks.indexOf(curCourse())+1)%ks.length]; saveRec(); buildMenu(); $('#bCourse').focus({preventScroll:true}); }; } }
+  mk('#chCourse',Object.keys(CRS_TXT),k=>curCourse()===k,k=>{ REC.course=k; saveRec(); },k=>`<b>${CRS_TXT[k][0]}</b><span>${CRS_TXT[k][1]}${REC.best&&REC.best[k]?`<br>自己ベスト ${REC.best[k].sc}点`:''}</span>`);
+  mk('#chHard',['hard'],()=>!!REC.hard,()=>{ REC.hard=!REC.hard; saveRec(); },()=>`<b>${REC.hard?'☑':'☐'} 上級：やりとりの札をかくす</b><span>竿先・糸の出方・音で判断する。2時間便・半日便の点数は1.2倍</span>`);
+  renderOdai();
 }
 function placeLabel(){ if(G.point) $('#iPlace').textContent=`${G.point.name}・${SEASONS[G.season].name}・${RIGS[G.rigId].name}`+(REC.target&&SPI[REC.target]?`・狙い ${REC.zukan[REC.target]?SPI[REC.target].name:'？？？'}`:''); }
 function startGame(){ if(G.useReal&&G.spot&&G.spot.lake&&$('#inDate').value){ readClock(); const hh=new Date(G.startClock).getHours(); if((hh<4||hh>=19)&&!G.outOK){ goSpot(); const b=$('#bFixTime'); b&&b.focus(); return; } } G.outOK=false;
@@ -2767,7 +2988,9 @@ function startGame(){ if(G.useReal&&G.spot&&G.spot.lake&&$('#inDate').value){ re
   G.nab=null; G.run=null; NAB.cool=rand(25,60); G.dol=null; G.dolCalm=0; DOL.cool=rand(60,150); G.tideSign=null; updateSea(); $('#menu').classList.add('hide'); G.mode='play'; G.drift=G.point.start; G.camX=G.drift; G.eng=0; G.engV=0; G.engH={}; G.stayX=null; G.mmC=null; G.t=0; G.count=0; G.fight=null; G.bite=null; G.snag=null; G.camY=2; resetRig(); populate(); initParts(); ffBg=null; resize();
   G.drag={bait:3,jig:3.5,sabiki:2,bake:4}[G.rigId]; if(G.point.real){ G.ffR=calcFFR(); setTimeout(()=>toast(`${dir8(G.hdg)}へ流れています`,1600),1900); }
   if(!REC.engTold){ REC.engTold=1; saveRec(); setTimeout(()=>{ if(G.mode==='play') toast('エンジン◀▶で前後に走れる',2000,'','押している間だけ走る。反応を探したり、根の上へ戻ったり'); },3800); }
-  G.nbT=0; placeLabel(); G.trip={c:[],pt:G.point.name,rig:G.rigId,bites:{},fr:[],dn:0,lb:{}}; $('#tripSum').classList.remove('on'); if(REC.tutDone) toast('<kbd>落とす</kbd>で仕掛けを投入',1800); }
+  G.nbT=0; placeLabel(); { const ck=curCourse(); G.trip={ll:G.point.spot?[G.point.spot.lat,G.point.spot.lon]:null,lake:!!G.lake,c:[],pt:G.point.name,rig:G.rigId,bites:{},fr:[],dn:0,lb:{},course:ck,lim:ck!=='free'?COURSE[ck].sec:0,hard:!!REC.hard,jok:0,jng:0,c0:G.clock};
+    G.fleet=null; G.wind=null; G.windF=0; G.radioT=-99; EV.fleet=rand(60,140); EV.radio=rand(35,70); EV.wind=rand(250,1100);
+    if(ck!=='free') setTimeout(()=>{ if(G.mode==='play'&&G.trip) toast(`${COURSE[ck].name} 出船！`,2000,'hot',G.clock?`沖上がりは ${hm(new Date(G.clock+(G.trip.lim-G.t)*1000*TIME_SCALE))}。時間内に釣って港で計量`:'時間内に釣って港で計量'); },2300); } $('#tripSum').classList.remove('on'); if(REC.tutDone) toast('<kbd>落とす</kbd>で仕掛けを投入',1800); }
 
 // ============ 入力 ============
 function holdBtn(el,on,off){ let tid=null, upT=0, tm=null; const MIN=220;
@@ -2806,25 +3029,27 @@ function tripSummary(){ const T=G.trip; G.trip=null; const el=$('#tripSum'); if(
       return (why[0]>0?`${bt.length?'アタリは'+bt.map(([k,v])=>(RIGS[k]?rigShort(k):k)+'で'+v+'回').join('・')+'、':'アタリはなく、'}${why[1]}が${why[0]}回。次は${why[2]}。`:bt.length?`アタリは${bt.map(([k,v])=>(RIGS[k]?rigShort(k):k)+'で'+v+'回').join('・')}あった。合わせは竿先がグッと入ってから。`:fr.length?`${(T.dn||0)>0&&!lastOn?'最後の流しは反応なし。それより前の流しでは':''}魚探の反応は${q(.25)}〜${q(.75)}m。次はハリをその深さに合わせよう。`:'魚探に反応がほとんどなかった。次は◆代表ポイントか、図鑑の「狙い方」の場所を選ぼう。')+last; })())+(T.dol?`<br>イルカの群れに${T.dol}回出会った（そのあいだ魚は散った${T.dolT?`・魚を${T.dolT}回横取りされた`:''}）`:'')+(prev?`<br><span class="muted">前回：${prev.pt}・${RIGS[prev.rig]?rigShort(prev.rig):String(prev.rig||'')}　${prev.n}匹・${prev.kinds}種${+prev.big?'・最大 '+(+prev.big).toFixed(1)+'cm':''}</span>`:''); el.classList.add('on'); }
 $('#bMenu').onclick=()=>{ const busy=G.bite||G.state==='fight'||G.state==='rooted'||G.state==='landing'||G.state==='snag';
   if(busy){ $('#endMsg').innerHTML=G.state==='snag'?'根掛かりしています。<br>釣行を終えると仕掛けは切って帰ります。':G.bite?'アタリが来ています。<br>釣行を終えると、この魚はあきらめます。':'魚が掛かっています。<br>釣行を終えると魚は逃げます。'; G.mode='pause'; G.reel=false; $('#endDlg').classList.remove('hide'); setTimeout(()=>$('#bEndBack').focus(),0); return; } endTrip(); };
+$('#bPortClose').onclick=()=>{ $('#port').classList.add('hide'); renderOdai(); buildMenu(); setTimeout(()=>$('#bStart').focus({preventScroll:true}),0); };
+$('#bPortSave').onclick=portSave;
 $('#bEndBack').onclick=()=>{ CAND=null; $('#endDlg').classList.add('hide'); if(G.mode==='pause') G.mode='play'; };
 $('#bEndGo').onclick=()=>{ $('#endDlg').classList.add('hide'); endTrip(); applyCand(); };
-function endTrip(){
-  tripSummary(); G.mode='menu'; G.fight=null; G.bite=null; G.rooted=null; G.landing=null; G.snag=null; coach(''); G.nab=null; G.run=null; G.dol=null; G.dolCalm=0; buildMenu(); $('#menu').classList.remove('hide'); G.reel=false; renderMap(); drawTide(); }
+function endTrip(){ const T0=G.trip; G.fleet=null; G.wind=null; if(T0&&T0.lim&&(T0.done||T0.over)){ T0.done=1; odaiCheck({k:'course'}); } $('#zukan').classList.add('hide'); closeRigPop();
+  tripSummary(); G.mode='menu'; G.fight=null; G.bite=null; G.rooted=null; G.landing=null; G.snag=null; coach(''); G.nab=null; G.run=null; G.dol=null; G.dolCalm=0; buildMenu(); $('#menu').classList.remove('hide'); G.reel=false; renderMap(); drawTide(); if(T0&&(T0.lim||T0.c.length)) showPort(T0); }
 let ZOPENER=null;
 $('#bZukan').onclick=$('#bZukan2').onclick=e=>{ ZOPENER=e.currentTarget; if(G.mode==='play') G.mode='pause'; openZukan(); setTimeout(()=>$('#bZClose').focus({preventScroll:true}),0); };
 $('#bZClose').onclick=()=>{ zukanBack(); $('#zukan').classList.add('hide'); if(G.mode==='pause') G.mode='play'; if(ZOPENER) setTimeout(()=>ZOPENER.focus({preventScroll:true}),0); };
 const BACK=[...document.body.children].filter(el=>el.tagName!=='SCRIPT');
-function updInert(){ const top=!$('#endDlg').classList.contains('hide')?$('#endDlg'):!$('#catch').classList.contains('hide')?$('#catch'):!$('#zukan').classList.contains('hide')?$('#zukan'):!$('#menu').classList.contains('hide')?$('#menu'):null; for(const el of BACK) el.inert=!!top&&el!==top; }
-for(const id of ['#catch','#zukan','#menu','#endDlg']) new MutationObserver(updInert).observe($(id),{attributes:true,attributeFilter:['class']}); updInert();
+function updInert(){ const top=!$('#endDlg').classList.contains('hide')?$('#endDlg'):!$('#catch').classList.contains('hide')?$('#catch'):!$('#port').classList.contains('hide')?$('#port'):!$('#zukan').classList.contains('hide')?$('#zukan'):!$('#menu').classList.contains('hide')?$('#menu'):null; for(const el of BACK) el.inert=!!top&&el!==top; }
+for(const id of ['#catch','#zukan','#menu','#endDlg','#port']) new MutationObserver(updInert).observe($(id),{attributes:true,attributeFilter:['class']}); updInert();
 $('#bNext').onclick=()=>{ document.querySelectorAll('.confetti').forEach(c=>c.remove()); if(JUDGE&&!JUDGE.done) return; $('#catch').classList.add('hide'); resetRig(); if(G.mode==='menu'&&firstPending()) setTimeout(restoreCatch,0); }; // 判定待ちが残っていれば次も開く
 $('#bKeep').onclick=()=>decide(true); $('#bRel').onclick=()=>decide(false); $('#bPart').onclick=()=>decide('part');
 let RESET_T=0;
 $('#bReset').onclick=()=>{ const now=Date.now(), m=$('#resetMsg');
   if(now-RESET_T>4000){ RESET_T=now; $('#bReset').textContent='本当に消す？（もう一度押す）'; $('#bReset').style.color='#ff9a9a'; m.textContent='図鑑・釣果・判定の成績が消えます';
     setTimeout(()=>{ if(Date.now()-RESET_T>=4000){ $('#bReset').textContent='記録をリセット'; $('#bReset').style.color=''; m.textContent=''; } },4100); return; }
-  RESET_T=0; const doReset=()=>{ const R2=JSON.parse(JSON.stringify(REC)); R2.resetAt=Date.now(); delete R2.doneIds; R2.zukan={}; R2.log=[]; for(const k of ['judge','tunaBag','sakuraDay','pending','pendings','tutDone','lastTrip']) delete R2[k]; R2.titleK=0;
+  RESET_T=0; const doReset=()=>{ const R2=JSON.parse(JSON.stringify(REC)); R2.resetAt=Date.now(); delete R2.doneIds; R2.zukan={}; R2.log=[]; for(const k of ['judge','tunaBag','sakuraDay','pending','pendings','tutDone','lastTrip','best','odai','stamps']) delete R2[k]; R2.titleK=0;
     let ok=true; if(!NOSTORE) try{ localStorage.setItem(STORE,JSON.stringify(R2)); }catch(_){ ok=false; }
-    if(ok){ for(const k of Object.keys(REC)) delete REC[k]; Object.assign(REC,R2); G.count=0; G.dz={}; G.dj={ok:0,ng:0}; G.dsd={}; G.pend=new Set(); G.saveQ=0; SAVE_ERR=0; }
+    if(ok){ for(const k of Object.keys(REC)) delete REC[k]; Object.assign(REC,R2); G.count=0; G.dz={}; G.dj={ok:0,ng:0}; G.dsd={}; G.pend=new Set(); G.saveQ=0; SAVE_ERR=0; setTimeout(buildMenu,0); }
     $('#bReset').textContent='記録をリセット'; $('#bReset').style.color=''; m.textContent=!ok?'リセットを保存できませんでした。もう一度「記録をリセット」を2回押してください（ブラウザの保存領域がいっぱいか、保存できない設定です）':'まっさらにしました（音・振動・許可の設定は残しています。初回の案内はまた出ます）'; };
   withLock(doReset); };
 const rigShort=k=>RIGS[k].name.replace(/（.*）/,'');
@@ -2866,7 +3091,7 @@ for(const id of ['ffBox','rodBox','mmBox']){ const el=$('#'+id); if(REC.ui[id]) 
   const tt=el.querySelector('.t'); tt.tabIndex=0; tt.setAttribute('role','button'); tt.setAttribute('aria-expanded',String(!el.classList.contains('min')));
   tt.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); tt.click(); } });
   tt.addEventListener('click',()=>{ const on=!el.classList.contains('min'); el.classList.toggle('min',on); el.classList.remove('flash'); tt.setAttribute('aria-expanded',String(!on)); REC.ui[id]=on; saveRec(); resize(); }); }
-addEventListener('keydown',e=>{ if(!$('#endDlg').classList.contains('hide')){ if(e.code==='Escape') $('#bEndBack').click(); return; }
+addEventListener('keydown',e=>{ if(!$('#port').classList.contains('hide')){ if(e.code==='Escape') $('#bPortClose').click(); return; } if(!$('#endDlg').classList.contains('hide')){ if(e.code==='Escape') $('#bEndBack').click(); return; }
   if(G.rigPop&&e.code==='Escape'){ closeRigPop(); $('#bRig').focus(); return; }
   if(!$('#zukan').classList.contains('hide')&&$('#catch').classList.contains('hide')){ if(e.code==='Escape') $('#bZClose').click(); return; }
   if(G.mode!=='play'&&$('#catch').classList.contains('hide')) return; // 出船は「出船！」ボタンで（地図や項目の上のEnterで勝手に出船しない）
@@ -2881,9 +3106,9 @@ addEventListener('keyup',e=>{ if(e.code===G.reelKey||e.code==='ArrowUp'||e.code=
 addEventListener('blur',()=>{ G.reel=false; G.dropHold=false; G.eng=0; G.engH={}; });
 
 // ============ メインループ ============
-function step(dt){ G.t+=dt; G.drift+=G.driftV*dt; if(G.clock) G.clock+=dt*1000*TIME_SCALE;
+function step(dt){ G.t+=dt; G.drift+=G.driftV*(G.wind?G.wind.k:1)*dt; if(G.clock) G.clock+=dt*1000*TIME_SCALE;
   if(G.nab){ G.nab.t+=dt; G.nab.x+=G.nab.v*dt; if(bottomAt(G.nab.x)<8) G.nab.v*=-1; } if(G.run) updateRun(dt); else engStep(dt); if(G.dol) dolStep(dt);
-  G.seaAcc=(G.seaAcc||0)+dt; if(G.seaAcc>1){ G.seaAcc=0; updateSea(); drawMini(); nabTick(); dolTick(); teethTick(); { const bd=bottomAt(rigX()); if(G.ffR&&bd>G.ffR-6){ G.ffR=Math.ceil((bd+12)/10)*10; ffBg=null; toast(`魚探の深さの目盛りを${G.ffR}mに広げた`,1200); } }
+  G.seaAcc=(G.seaAcc||0)+dt; if(G.seaAcc>1){ G.seaAcc=0; updateSea(); drawMini(); nabTick(); dolTick(); teethTick(); evTick(); tripTick(); odaiHud(); { const bd=bottomAt(rigX()); if(G.ffR&&bd>G.ffR-6){ G.ffR=Math.ceil((bd+12)/10)*10; ffBg=null; toast(`魚探の深さの目盛りを${G.ffR}mに広げた`,1200); } }
     if(G.trip){ const fr=ffReact(); if(fr!=null){ G.trip.fr.push([G.trip.dn||0,fr]); if(G.trip.fr.length>1200) G.trip.fr.shift(); } }
     if(G.point.real&&!G.bite&&(G.state==='surface'||G.state==='idle'||G.state==='falling')){ const [la,lo]=offsetLL(G.point.spot.lat,G.point.spot.lon,G.hdg,G.drift), d=depthLL(la,lo);
       if(G.lake&&inKinryo(la,lo)) redrift('禁漁区に入るので流し直した');
@@ -2911,7 +3136,7 @@ function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; if(innerW
 resize(); buildMenu(); initMapUI(); renderMap(); drawTide(); populate(); initParts(); requestAnimationFrame(frame);
 addEventListener('resize',()=>{ if(G.mode==='menu'){ renderMap(); drawTide(); } });
 // テスト用
-window.G=G; window.SPI=SPI; window.__pts=POINTS; window.__dbg={fightLabel,engPress,engRelease,engStep,engOK,engChase,attraction,bayK,areaW,teethTick,checkVer,showNewVer,verNewer,startDolphins,endDolphins,dolTick,dolNear,judge,decide:k=>decideCore(k,JUDGE,true),sakuraZone,tunaPeriod,startNabura,chaseNabura,endNabura,nabStock,setSpot,redrift,updateSea,step,populate,resetRig,sasou,bottomAt,startBite,hookFish,landFish,awase,clutch,startGame,drawFish,showCatch,makeFish};
+window.G=G; window.SPI=SPI; window.__pts=POINTS; window.__dbg={tripPlace,curCourse,odaiHud,tripTick,finishTrip,tripScore,showPort,odaiCur,odaiCheck,odaiGen,startFleet,startWind,radioMsg,evTick,rankOf,keptOf,fightLabel,engPress,engRelease,engStep,engOK,engChase,attraction,bayK,areaW,teethTick,checkVer,showNewVer,verNewer,startDolphins,endDolphins,dolTick,dolNear,judge,decide:k=>decideCore(k,JUDGE,true),sakuraZone,tunaPeriod,startNabura,chaseNabura,endNabura,nabStock,setSpot,redrift,updateSea,step,populate,resetRig,sasou,bottomAt,startBite,hookFish,landFish,awase,clutch,startGame,drawFish,showCatch,makeFish};
 </script>
 </body>
 </html>
