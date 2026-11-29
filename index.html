@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>室蘭沖ボート釣り</title>
+<meta name="description" content="室蘭沖の本物の海底地形と潮で遊ぶ船釣りゲーム。魚探でタナを探し、竿先で合わせ、ドラグでやりとり。58種の魚と図鑑。">
+<meta property="og:title" content="室蘭沖ボート釣り">
+<meta property="og:description" content="魚探でタナを探し、竿先で合わせる。室蘭沖の船釣りゲーム（正式版）">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://choppermoon1623-tech.github.io/muroran-tsuri-game/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5a9a">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 <style>
 :root{--ink:#eaf4f8;--sub:#9fc0cc;--panel:rgba(6,22,34,.74);--line:rgba(160,210,230,.25);--acc:#ffb547;--acc2:#4fd1c5;--bad:#ff6b6b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -399,6 +408,7 @@ kbd{background:#fff;color:var(--navy);border-radius:6px;box-shadow:0 2px 0 var(-
 .menu-scroll{scrollbar-color:#9cd3ff #1162ad}
 .menu-hero{border-bottom:4px solid #fff;background-image:linear-gradient(90deg,#0b5a9ad0 0%,#0b5a9a80 40%,#0b5a9a00 70%),url("img/muroran-dawn.webp")}
 .menu-hero h1{color:var(--acc);text-shadow:var(--outline),0 6px 14px rgba(0,20,50,.4);letter-spacing:.04em}
+.menu-hero h1 .rel{font-size:.36em;vertical-align:.55em;margin-left:.3em;padding:.18em .7em .2em;border-radius:999px;background:var(--coral,#ff6b57);color:#fff;letter-spacing:.08em;text-shadow:none;box-shadow:0 3px 0 rgba(0,0,0,.18);border:2px solid #fff}
 .menu-hero .lead{color:#fff;text-shadow:0 2px 0 var(--navy-d);font-weight:700}
 .menu-credit{color:#fff}
 #verNote{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);border-radius:14px;color:var(--sub)}
@@ -511,14 +521,14 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
     <div class="menu-scroll">
       <header class="menu-hero">
         <div>
-          <h1><span>室蘭沖</span> <span>ボート釣り</span></h1>
+          <h1><span>室蘭沖</span> <span>ボート釣り</span> <span class="rel">正式版</span></h1>
           <div class="menu-hero-caption">
             <p class="lead">魚探でタナを探し、竿先で合わせる。</p>
             <p class="menu-credit"><span>制作</span><img src="img/hm-works-logo.webp" alt="H.M Works" width="480" height="109"></p>
           </div>
         </div>
       </header>
-      <div id="verNote" role="status"><b>試作 v0.40</b>　いつも最新版で遊べるよう、ときどきページを再読み込み（更新）してください。新しい版が出たら、ここでお知らせします。</div>
+      <div id="verNote" role="status"><b>正式版 v1.0</b>　ときどきページを再読み込み（更新）すると、いつも最新版で遊べます。新しい版が出たら、ここでお知らせします。</div>
       <div id="tripSum"></div>
       <div class="menu-main">
         <section class="menu-block">
@@ -560,7 +570,7 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
           <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりはゲージの上の札の色を見る。緑は<kbd>巻く</kbd>、橙は指を離して耐える（糸が出ている間に巻き続けると切れる）。重い魚はドラグを締める（赤い帯まで締めると切れやすい）。ゆるめすぎるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。</p>
           <p>ボートは潮で流され、実際の海底地形（GEBCO）に沿って深さが変わります。浅くなりすぎたら<kbd>流し直し</kbd>。潮がよく動く時間と朝夕のまずめ時は魚の食いが立ちます。ゲームの中では5分で1時間が進みます。岩場で底を引きずると<b>根掛かり</b>。浅くなったら巻き上げ、深くなったら落とし直して「底を取り直す」のが船釣りのコツです。</p>
         </details>
-        <div class="src">試作 v0.40 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
+        <div class="src">正式版 v1.0 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
       </div>
     </div>
     <div id="goBar"><div id="goSpot"></div><button class="go" id="bStart">出船！</button></div>
@@ -1034,7 +1044,7 @@ function drawFlat(c,L,fish,lk,o){
 // ============ 記録（ブラウザ内） ============
 const STORE='muroran-tsuri-game.v1';
 // ============ 版の確認（公開先の version.json と比べる） ============
-const APP_VER='0.40';
+const APP_VER='1.0';
 function verNewer(a,b){ const p=s=>String(s).split('.').map(n=>parseInt(n,10)||0), x=p(a), y=p(b); for(let i=0;i<Math.max(x.length,y.length);i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; }
 function checkVer(force){ if(location.protocol==='file:'&&!window.__verTest) return; const now=Date.now(); if(!force&&now-(checkVer.t||0)<6e5) return; checkVer.t=now;
   fetch('version.json?t='+now,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.v&&verNewer(j.v,APP_VER)) showNewVer(String(j.v)); }).catch(()=>{ }); }
@@ -1628,7 +1638,9 @@ function resize(){ const bc=document.body.classList; bc.toggle('phone',Math.min(
   for(const c of [ffc,rodc]){ const r=c.getBoundingClientRect(); c.width=Math.max(10,r.width*DPR|0); c.height=Math.max(10,r.height*DPR|0); } ffBg=null; if(typeof redrawCard==='function') redrawCard(); }
 addEventListener('resize',resize);
 let ffBg=null; const FISHX=3.4; // 魚は見やすいよう実寸の3.4倍で描く
-function view(){ const sc=Math.min(H/(H<560?11:13),W/12)*(G.zoom||1), vh=H/sc; let top=G.camY-vh*.45; top=Math.max(top,-vh*.33); const maxB=bottomAt(rigX())+3; top=Math.min(top,Math.max(-vh*.33,maxB-vh)); return {vh,sc,top,cx:W*.42}; }
+function view(){ const sc=Math.min(H/(H<560?11:13),W/12)*(G.zoom||1), vh=H/sc;
+  if(G.fight){ const fr=clamp(((G.freeB||H)/H)-.27,.2,.4); let top=G.camY-vh*fr; top=Math.max(top,-vh*.33); return {vh,sc,top,cx:W*.5}; }
+  let top=G.camY-vh*.45; top=Math.max(top,-vh*.33); const maxB=bottomAt(rigX())+3; top=Math.min(top,Math.max(-vh*.33,maxB-vh)); return {vh,sc,top,cx:W*.42}; }
 const sx=(V,x)=>V.cx+(x-G.camX)*V.sc, sy=(V,y)=>(y-V.top)*V.sc;
 function waterCol(d,a=1){ const k=1-Math.exp(-Math.max(0,d)/22); return `rgba(${lerp(40,3,k)|0},${lerp(122,16,k)|0},${lerp(150,30,k)|0},${a})`; }
 // 浮遊物（マリンスノー）：奥・中・手前の3層。手前ほど大きく速く動く
@@ -1673,21 +1685,21 @@ function drawScene(){
     const a=p.a*(.35+.65*LT); if(p.z>1.5){ c.fillStyle=`rgba(225,240,235,${a*.35})`; c.beginPath(); c.arc(X,Y,p.r*1.6,0,Math.PI*2); c.fill(); } else { c.fillStyle=`rgba(225,240,235,${a})`; c.fillRect(X,Y,p.r,p.r); } }
   drawFloor(V);
   // 暗さ（深いほど暗く）。魚と仕掛けは水中ライトで見ている想定で、暗さの上に描く
-  if(dBot>8){ const dg=c.createLinearGradient(0,top,0,yB); dg.addColorStop(0,`rgba(0,6,14,${clamp((dTop-5)/90,0,.55)})`); dg.addColorStop(1,`rgba(0,6,14,${clamp((dBot-5)/90,0,.55)})`); c.fillStyle=dg; c.fillRect(0,top,W,yB-top); }
+  if(dBot>8){ const dg=c.createLinearGradient(0,top,0,yB); dg.addColorStop(0,`rgba(0,8,20,${clamp((dTop-5)/110,0,.42)})`); dg.addColorStop(1,`rgba(0,8,20,${clamp((dBot-5)/110,0,.42)})`); c.fillStyle=dg; c.fillRect(0,top,W,yB-top); }
   if((G.light??1)<1){ c.fillStyle=`rgba(1,4,14,${(1-G.light)*.82})`; c.fillRect(0,top,W,H-top); }
   // 魚
   const FX=FISHX;
-  for(const f of G.fishes){ if(f.gone) continue; const X=sx(V,f.x), Y=sy(V,f.y), L=f.size*(f.sp.imgK||1)/100*V.sc*FX; if(X<-L||X>W+L||Y<-L||Y>H+L) continue;
+  for(const f of G.fishes){ if(f.gone||(G.fight&&f.state==='hooked')) continue; const X=sx(V,f.x), Y=sy(V,f.y), L=f.size*(f.sp.imgK||1)/100*V.sc*FX; if(X<-L||X>W+L||Y<-L||Y>H+L) continue;
     c.save(); c.translate(X,Y); const flat=zoneFor(f.sp).t==='flat'; const hooked=f.state==='hooked';
     if(!flat){ const tilt=hooked?-.35*Math.sign(f.face):clamp(f.vy*.6,-.4,.4)*f.face; c.rotate(tilt); }
     drawFish(c,L,f,{flip:f.face<0,swim:f.swim,hooked,squash:flat&&!hooked?.3:hooked&&flat?.55:undefined});
     c.restore(); }
   drawRigAndLine(V); drawBubbles(V);
   // 深さで赤が抜けて青緑になる（魚・仕掛けもなじませる）
-  { const tc=d=>{ const k=clamp(d/40,0,1); return `rgba(${lerp(205,70,k)|0},${lerp(238,160,k)|0},${lerp(242,195,k)|0},${lerp(.14,.45,k)})`; };
+  { const tc=d=>{ const k=clamp(d/40,0,1); return `rgba(${lerp(205,95,k)|0},${lerp(238,180,k)|0},${lerp(242,210,k)|0},${lerp(.12,.34,k)})`; };
     const tg=c.createLinearGradient(0,top,0,H); tg.addColorStop(0,tc(Math.max(0,dTop))); tg.addColorStop(1,tc(dBot)); c.save(); c.globalCompositeOperation='multiply'; c.fillStyle=tg; c.fillRect(0,top,W,H-top); c.restore(); }
   // 周辺減光（水中だけ）
-  if(top<H){ const vg=c.createRadialGradient(W/2,H*.5,Math.min(W,H)*.3,W/2,H*.5,Math.hypot(W,H)*.6); vg.addColorStop(0,'rgba(0,10,18,0)'); vg.addColorStop(1,'rgba(0,10,18,.42)'); c.fillStyle=vg; c.fillRect(0,top,W,H-top); }
+  if(top<H){ const vg=c.createRadialGradient(W/2,H*.5,Math.min(W,H)*.3,W/2,H*.5,Math.hypot(W,H)*.6); vg.addColorStop(0,'rgba(0,10,18,0)'); vg.addColorStop(1,'rgba(0,10,18,.34)'); c.fillStyle=vg; c.fillRect(0,top,W,H-top); }
   // 水面とボート
   if(y0>-5&&y0<H+V.sc*3){ drawBoat(V,y0); drawSurface(V,y0); }
   drawNabura(V,y0); drawDolphins(V,y0);
@@ -1951,9 +1963,50 @@ function drawPart(c,sprite,x,y,scale,angle=0,flip=false){
   c.scale(flip?-scale:scale,scale);
   c.drawImage(sprite.img,-sprite.ax,-sprite.ay); c.restore();
 }
+// ============ 掛かった魚・糸・仕掛け（やりとり中） ============
+// 口の位置：x＝絵の中心から頭の端への距離（全長比）、y＝中心からの高さ（絵の高さ比）。_work/v100/mouth.py で魚の絵から求めた
+const MOUTH={"kurosoi":[0.488,0.147],"shimazoi":[0.488,0.05],"mazoi":[0.488,0.157],"gaya":[0.488,0.15],"ainame":[0.488,-0.076],"hokke":[0.488,0.012],"magarei":[0.486,0.013],"hirame":[0.488,0.179],"buri":[0.488,0.084],"saba":[0.488,0.04],"sakuramasu":[0.488,0.074],"madara":[0.488,-0.015],"souhachi":[0.486,0.086],"sukesou":[0.488,-0.009],"toubetsu":[0.486,0.246],"kurogashira":[0.46,-0.12],"anago":[0.488,-0.032],"yanaginomai":[0.488,0.09],"kasube":[0.487,0.121],"sake":[0.488,-0.041],"maika":[0.486,-0.043],"mizudako":[0.487,0.08],"hoshizame":[0.488,0.01],"asaba":[0.486,0.048],"akagarei":[0.486,-0.011],"namata":[0.488,0.068],"ishigarei":[0.486,0.035],"hitode":[0.486,0.015],"hakkaku":[0.488,0.032],"matsukawa":[0.486,0.059],"sunagarei":[0.486,0.027],"gisukajika":[0.488,0.11],"donko":[0.488,0.119],"maiwashi":[0.488,0.036],"katakuchi":[0.488,0.013],"hatahata":[0.488,-0.158],"shiira":[0.488,0.025],"kegani":[0.483,0.122],"oozuwai":[0.487,-0.216],"watari":[0.487,0.294],"kuromaguro":[0.488,0.132],"fugu":[0.488,0.01],"himemasu":[0.488,0.047],"yamabe":[0.488,0.142],"niji":[0.487,0.152],"brown":[0.486,0.029],"wakasagi":[0.488,0.051],"ugui":[0.488,0.08],"warazuka":[0.488,0.004],"hoteiuo":[0.488,0.078],"samegarei":[0.486,0.018],"aburagarei":[0.486,0.034],"kinki":[0.488,0.063],"menuke":[0.488,0.071],"ohyou":[0.487,0.098],"tachiuo":[0.488,0.225],"masunosuke":[0.488,0.05],"hiramasa":[0.488,0.042]};
+const HANG=new Set(['kegani','oozuwai','watari','mizudako','hitode','kasube']); // 口でなく体ごとハリにぶら下がる
+function drawHookedFish(V,f,mx,my,px,py,k){ const c=ctx, sp=f.sp, L=f.size*(sp.imgK||1)/100*V.sc*FISHX, ph=photoOf(sp);
+  const Hh=ph?L*ph.img.naturalHeight/ph.img.naturalWidth:L*.35, flat=zoneFor(sp).t==='flat', sq=flat?.55:1, seed=f.seed||1;
+  c.save(); c.translate(mx,my);
+  if(HANG.has(sp.id)){ c.rotate(Math.sin(G.t*2.2+seed)*.12); c.translate(0,Hh*.32*sq); drawFish(c,L,f,{flip:(f.hface||f.face||1)<0,swim:f.swim,hooked:true,squash:flat?sq:undefined}); c.restore(); return; }
+  const dx=px-mx, dy=py-my; if(Math.abs(dx)>6) f.hface=dx>0?1:-1; const face=f.hface||f.face||1;
+  let a=Math.atan2(dy,Math.max(1,Math.abs(dx))); a=clamp(lerp(-.1,a,k*.85),-.85,.3);
+  { const by=sy(V,bottomAt(G.camX+(mx-V.cx)/V.sc))-my, room=clamp(by/(L*.85),0,1); a=Math.max(a,-Math.asin(room)); } // 海底にめり込まない
+  const run=G.fight&&G.fight.phase==='run'; a+=Math.sin(G.t*(run?13:7)+seed)*(run?.11:.05);
+  c.scale(face,1); c.rotate(a);
+  const m=MOUTH[sp.id]||[.48,0]; c.translate(-m[0]*L,-m[1]*Hh*sq);
+  drawFish(c,L,f,{flip:false,swim:f.swim,hooked:true,squash:flat?sq:undefined});
+  c.restore(); }
+function drawFightRig(V,tip,y0){ const c=ctx, r=G.rig, id=G.rigId, s=V.sc, k=s*FISHX*.0115, F=G.fight, f=F.f, all=[f,...(F.extra||[])];
+  const M={x:sx(V,f.x),y:sy(V,f.y)}, ent=tip.x+s*.08, kT=clamp(.35+.65*F.ten/(f.w*.8+.6),.35,1);
+  const line=(ex,ey)=>{ c.strokeStyle='rgba(255,240,140,.85)'; c.lineWidth=1.1; c.beginPath(); c.moveTo(tip.x,tip.y); c.quadraticCurveTo(tip.x+s*.05,(tip.y+y0)/2,ent,y0); c.stroke();
+    const sag=(1-kT)*Math.min(70,Math.abs(ey-y0)*.18); c.strokeStyle='rgba(255,240,140,.72)'; c.lineWidth=1.1; c.beginPath(); c.moveTo(ent,y0); c.quadraticCurveTo((ent+ex)/2+sag*.4,(y0+ey)/2+sag,ex,ey); c.stroke(); };
+  const hooks=rigDef().hooks, bait=id==='bait', armSet=n=>RIG_BRANCHES[n]?.map(rs);
+  const armsFree=armSet(bait&&r.baitGone?'bare':id), armsHit=armSet(bait?'bare':id), swivel=rs('swivel'), sinker=rs('sinker');
+  if((bait||id==='sabiki')&&swivel&&sinker&&armsFree&&armsHit&&[...armsFree,...armsHit].every(Boolean)){
+    const arm=i=>{ const dir=i%2?1:-1, sw=Math.sin(G.t*1.8+i); return {dx:dir*k*(bait?9.4:5.2)*(1+sw*.07),dy:k*(1.35+sw*.52),sw:dir*sw*.19,dir}; };
+    const sizeHit=bait?4.8:3.8, sizeFree=bait?(r.baitGone?4.8:7.4):3.8, bend=k*sizeHit*.8; // 結び目からハリの曲がりまで
+    const a0=arm(0), X=M.x-a0.dx, ry=M.y-a0.dy-bend+hooks[0]*s, topY=ry-(hooks[hooks.length-1]+.35)*s, sinkerY=ry-k*8.8, ey=topY-k*4;
+    c.strokeStyle='rgba(194,225,238,.67)'; c.lineWidth=Math.max(.85,k*.24); c.beginPath(); c.moveTo(X,topY); c.lineTo(X,sinkerY); c.stroke();
+    drawPart(c,swivel,X,ey,k*4/swivel.length); drawPart(c,sinker,X,sinkerY,k*8.8/sinker.length);
+    const pend=[];
+    hooks.forEach((h,i)=>{ const A=arm(i), hy=ry-h*s, hx=X+A.dx, hyy=hy+A.dy, fish=all[i];
+      c.strokeStyle='rgba(194,225,238,.67)'; c.lineWidth=Math.max(.85,k*.24); c.beginPath(); c.moveTo(X,hy); c.quadraticCurveTo(X+A.dx*.58,hy-k*.3+(fish?k*.6:0),hx,hyy); c.stroke();
+      const hk=(fish?armsHit:armsFree)[i%3]; drawPart(c,hk,hx,hyy,k*(fish?sizeHit:sizeFree)/hk.length,fish?A.dir*.25:A.sw,A.dir>0);
+      if(fish) pend.push([fish,hx,hyy+bend,X,hy-s*1.1,i?.55:kT]); });
+    for(const p of pend.reverse()) drawHookedFish(V,...p);
+    line(X,ey); return; }
+  if(id==='jig'){ const jig=rs('jig'); if(jig){ drawPart(c,jig,M.x,M.y,k*15/jig.length,Math.sin(G.t*2.3)*.14+(f.hface||1)*.12); } }
+  else if(id==='bake'){ const bk=rs('bake_off'); if(bk){ const fc=f.hface||1; c.save(); c.translate(M.x,M.y); c.scale(fc,1); drawPart(c,bk,0,0,k*19/bk.length,1.25+Math.sin(G.t*2)*.08); c.restore(); } }
+  else drawSinker(c,M.x,M.y+s*.4,k);
+  drawHookedFish(V,f,M.x,M.y,ent,y0,kT);
+  line(M.x,M.y); }
 function drawRigAndLine(V){
   const c=ctx, r=G.rig, id=G.rigId, s=V.sc, k=s*FISHX*.0115;
   const y0=sy(V,0), tip=G.tip&&y0>-5?G.tip:{x:sx(V,G.drift+2.3),y:y0-s*2.4};
+  if(G.fight){ drawFightRig(V,tip,y0); return; }
   const ry=sy(V,r.y), X=sx(V,rigX());
   const hooks=rigDef().hooks, topY=sy(V,r.y-hooks[hooks.length-1]-.35);
   const jig=id==='jig'&&rs('jig'), bake=id==='bake'&&rs(r.baitGone?'bake_off':'bake_on');
@@ -2791,12 +2844,12 @@ function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; if(innerW
   const ty=(G.state==='fight'||G.state==='landing'||G.state==='rooted')&&G.fight?G.fight.f.y:G.state==='surface'?2:G.rig.y;
   G.camY=lerp(G.camY,ty,1-Math.exp(-dt*3));
   G.zoom=lerp(G.zoom||1,(G.state!=='surface'&&G.state!=='landing'&&G.rig.y>5)?1.45:1,1-Math.exp(-dt*1.5)); // 深い所では寄って見る
-  const tx=(G.fight&&G.fight.f)?G.drift+clamp(G.fight.f.x-G.drift,-12,12)*.85:G.drift; G.camX=lerp(G.camX,tx,1-Math.exp(-dt*2.5));
+  const tx=(G.fight&&G.fight.f)?G.fight.f.x-(G.fight.f.hface||G.fight.f.face||1)*G.fight.f.size*(G.fight.f.sp.imgK||1)/100*FISHX*.45:G.drift; G.camX=lerp(G.camX,tx,1-Math.exp(-dt*2.5));
   if(ui.toastT>0){ ui.toastT-=dt; if(ui.toastT<=0) $('#toast').style.opacity=0; }
   if(G.edge>.02){ G.edge*=Math.exp(-dt*3.2); $('#edge').style.opacity=G.edge.toFixed(3); } else if(G.edge){ G.edge=0; $('#edge').style.opacity=0; }
   if(REC.calm){ G.shake=0; if(cv.style.transform) cv.style.transform=''; } if(G.shake>.25){ G.shake*=Math.exp(-dt*9); cv.style.transform=`translate(${((Math.random()*2-1)*G.shake).toFixed(1)}px,${((Math.random()*2-1)*G.shake).toFixed(1)}px)`; } else if(G.shake){ G.shake=0; cv.style.transform=''; }
   drawScene(); drawRod(); drawFF();
-  G.hudAcc+=dt; if(G.hudAcc>.08){ G.hudAcc=0; updateHUD(); }
+  G.hudAcc+=dt; if(G.hudAcc>.08){ G.hudAcc=0; updateHUD(); let t=H; for(const id of ['#ctrls','#gauge']){ const e=$(id); if(e&&e.style.display!=='none'){ const r=e.getBoundingClientRect(); if(r.height) t=Math.min(t,r.top); } } G.freeB=t; }
   requestAnimationFrame(frame); }
 resize(); buildMenu(); initMapUI(); renderMap(); drawTide(); populate(); initParts(); requestAnimationFrame(frame);
 addEventListener('resize',()=>{ if(G.mode==='menu'){ renderMap(); drawTide(); } });
