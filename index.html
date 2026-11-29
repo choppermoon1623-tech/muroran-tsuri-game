@@ -46,6 +46,15 @@ html,body{margin:0;height:100%;background:#061420;color:var(--ink);font-family:"
 #gauge .drag{position:absolute;top:-3px;bottom:-3px;width:3px;background:#fff;box-shadow:0 0 4px #000}
 #gauge .lab{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-top:4px;gap:6px}
 #gauge .lab b{font-variant-numeric:tabular-nums}
+#gState{display:table;min-width:210px;text-align:center;margin:0 auto 5px;padding:2px 14px;border-radius:999px;font-weight:800;font-size:15px;line-height:1.25;color:#fff;background:#2a5d9f;border:2px solid #fff}
+#gState:empty{display:none} #gState.run{background:#f08a00} #gState.rest,#gState.weak{background:#2f9e3a} #gState.warn{background:#e2382d;animation:gsBlink .4s steps(2) infinite}
+@keyframes gsBlink{50%{opacity:.55}}
+#gauge.warn .bar{box-shadow:0 0 0 3px #ff6b57}
+#gauge .dz{position:absolute;top:0;bottom:0;right:0;width:0;background:repeating-linear-gradient(135deg,rgba(226,56,45,.55) 0 5px,rgba(226,56,45,.2) 5px 10px)}
+#gauge .lab{display:grid;grid-template-columns:1fr auto 1fr}
+#gauge .lab>span:last-child{text-align:right}
+#gauge .lab .sbtn{min-width:44px;height:36px;padding:0;font-size:20px;line-height:1;vertical-align:middle}
+#gauge .lab b.hi{color:#ff6b57}
 #bNab{left:50%;transform:translateX(-50%);bottom:96px;font:inherit;font-size:17px;font-weight:800;color:#2a1a00;background:#ffd36a;border:0;border-radius:14px;padding:8px 22px;cursor:pointer;box-shadow:0 0 0 0 rgba(255,211,106,.7);animation:nabp 1.2s infinite;display:flex;flex-direction:column;align-items:center;line-height:1.1}
 #bNab small{font-size:10px;font-weight:400;opacity:.7}
 #bNab.hide{display:none}
@@ -479,12 +488,13 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
 <div id="rodBox" class="hud panel"><div class="t"><span>竿先</span></div><canvas id="rod"></canvas></div>
 
 <div id="gauge" class="hud panel">
-  <div class="bar"><div class="fill" id="gFill"></div><div class="drag" id="gDrag"></div></div>
-  <div class="lab"><span>張り <b id="gTen">0.0</b>kg</span><span><button class="sbtn" id="dMinus">－</button> ドラグ <b id="gDragV">3.0</b>kg <button class="sbtn" id="dPlus">＋</button></span><span>のこり <b id="gLine">0</b>m</span></div>
+  <div id="gState"></div>
+  <div class="bar"><div class="dz" id="gDz"></div><div class="fill" id="gFill"></div><div class="drag" id="gDrag"></div></div>
+  <div class="lab"><span>張り <b id="gTen">0.0</b>kg</span><span><button class="sbtn" id="dMinus">－</button> ドラグ <b id="gDragV">3.0</b>kg <button class="sbtn" id="dPlus">＋</button></span><span class="gl">糸 <b id="gLine">0</b>/<span id="gCap">200</span>m</span></div>
 </div>
 
 <div id="ctrls" class="hud">
-  <button class="cb" id="bDrop">落とす<small>S / ↓</small></button>
+  <button class="cb" id="bDrop">落とす<small>押し続けで速く S / ↓</small></button>
   <button class="cb" id="bReel">巻く<small>押し続け W / ↑</small><small class="hold">押し続け</small></button>
   <button class="cb" id="bSasou">誘う<small>Z</small></button>
   <button class="cb" id="bAwase">合わせ<small>スペース</small></button>
@@ -508,7 +518,7 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
           </div>
         </div>
       </header>
-      <div id="verNote" role="status"><b>試作 v0.38</b>　いつも最新版で遊べるよう、ときどきページを再読み込み（更新）してください。新しい版が出たら、ここでお知らせします。</div>
+      <div id="verNote" role="status"><b>試作 v0.40</b>　いつも最新版で遊べるよう、ときどきページを再読み込み（更新）してください。新しい版が出たら、ここでお知らせします。</div>
       <div id="tripSum"></div>
       <div class="menu-main">
         <section class="menu-block">
@@ -547,10 +557,10 @@ body.phone.land #bNext{box-shadow:0 -6px 12px #0f5aa0,0 5px 0 var(--coral-d)}
         </div>
         <details class="howto">
           <summary><b>あそび方</b></summary>
-          <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりは<kbd>巻く</kbd>を押し続ける。張りがドラグを超えると糸が出る。張りすぎると切れる、ゆるめるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。</p>
+          <p>①<kbd>落とす</kbd>で仕掛けを沈める（底に着くと「着底」）　②<kbd>巻く</kbd>でタナ（深さ）を調整。魚探の魚の反応に合わせよう　③<kbd>誘う</kbd>で仕掛けを動かす（ジグは落とすときや巻くときにも食うが、しゃくった直後がいちばん反応が出やすい）　④竿先がグッと入ったら<kbd>合わせ</kbd>　⑤やりとりはゲージの上の札の色を見る。緑は<kbd>巻く</kbd>、橙は指を離して耐える（糸が出ている間に巻き続けると切れる）。重い魚はドラグを締める（赤い帯まで締めると切れやすい）。ゆるめすぎるとバレる　⑥大物は水面で<kbd>合わせ</kbd>＝タモ入れ。</p>
           <p>ボートは潮で流され、実際の海底地形（GEBCO）に沿って深さが変わります。浅くなりすぎたら<kbd>流し直し</kbd>。潮がよく動く時間と朝夕のまずめ時は魚の食いが立ちます。ゲームの中では5分で1時間が進みます。岩場で底を引きずると<b>根掛かり</b>。浅くなったら巻き上げ、深くなったら落とし直して「底を取り直す」のが船釣りのコツです。</p>
         </details>
-        <div class="src">試作 v0.38 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
+        <div class="src">試作 v0.40 ／ 海底地形：GEBCO Compilation Group (2025) GEBCO_2025 Grid・(2020) GEBCO_2020 Grid（約400m格子のため根や瀬は表現できず、底質に合わせた起伏を足しています。洞爺湖の水深は湖の形から推定した作り物）／潮位：気象庁 潮位表「室蘭」／洞爺湖の決まり：洞爺湖漁業協同組合「遊漁について」（2026年）</div>
       </div>
     </div>
     <div id="goBar"><div id="goSpot"></div><button class="go" id="bStart">出船！</button></div>
@@ -1024,7 +1034,7 @@ function drawFlat(c,L,fish,lk,o){
 // ============ 記録（ブラウザ内） ============
 const STORE='muroran-tsuri-game.v1';
 // ============ 版の確認（公開先の version.json と比べる） ============
-const APP_VER='0.38';
+const APP_VER='0.40';
 function verNewer(a,b){ const p=s=>String(s).split('.').map(n=>parseInt(n,10)||0), x=p(a), y=p(b); for(let i=0;i<Math.max(x.length,y.length);i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; }
 function checkVer(force){ if(location.protocol==='file:'&&!window.__verTest) return; const now=Date.now(); if(!force&&now-(checkVer.t||0)<6e5) return; checkVer.t=now;
   fetch('version.json?t='+now,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.v&&verNewer(j.v,APP_VER)) showNewVer(String(j.v)); }).catch(()=>{ }); }
@@ -1500,12 +1510,12 @@ function clutch(){ SND.init(); if(G.mode!=='play') return; if(G.run){ toast('走
   else if(G.state==='falling'){ G.state='idle'; G.rig.anchor=G.rig.y; toast('ストップ',500); } }
 function sasou(){ SND.init(); if(G.state!=='idle') return; G.hint=null; const r=G.rig; r.lastAct=G.t; G.bub=G.bub||[]; for(let i=0;i<4;i++) G.bub.push({x:rigX()+rand(-.1,.1),y:r.y-rand(0,.4),r:rand(.6,1.4),v:rand(.35,.6)}); r.off=-rigDef().sasou*(r.onBottom||G.rigId==='jig'?1:.6); SND.click(); }
 function kaishu(){ SND.init(); if(G.bite){ toast('アタリ中！ 先に合わせよう',900); return; } if(G.state==='idle'||G.state==='falling'){ G.state='idle'; G.rig.anchor=G.rig.y; G.auto=!G.auto; if(G.auto) toast('回収中…',700); } }
-function setDrag(d){ G.drag=clamp(Math.round(d*2)/2,.5,10); }
+function setDrag(d){ const was=G.drag, safe=rigDef().brk-2.5; G.drag=clamp(Math.round(d*2)/2,.5,10); if(G.fight&&was<=safe&&G.drag>safe) toast('締めすぎ注意',1300,'','赤い帯の中は、巻くと切れやすい'); }
 
 // ============ やりとり ============
 function hookFish(q){ const f=G.bite.fish; G.bite=null; f.state='hooked'; { const ll=boatLL(), st=G.clock&&!G.lake?tideStage(new Date(G.clock)):null; f.hit={t:G.clock||null,ll,st:st?st.label:''}; f.tgt=REC.target===f.sp.id; f.tgtSeq=REC.tgtSeq||0; f.licT=!!(REC.lic&&REC.lic.tuna&&REC.lic.tunaBoat); f.lic=Object.assign({},REC.lic||{}); } G.state='fight'; G.auto=false;
   const L=Math.max(1.5,G.rig.y);
-  const F=G.fight={f,q,len:L,stam:1,phase:'run',pt:rand(1.2,2.4),mul:f.sp.fight==='dive'?1.7:1.4,dir:Math.random()<.5?1:-1,pull:0,ten:0,slack:0,t:0,ang:0,ft:0,extra:[]};
+  const F=G.fight={f,q,len:L,len0:L,stam:1,phase:'run',pt:rand(1.2,2.4),mul:f.sp.fight==='dive'?1.7:1.4,dir:Math.random()<.5?1:-1,pull:0,ten:0,slack:0,t:0,ang:0,ft:0,extra:[]};
   const hk=rigDef().hooks.length, sp=f.sp;
   if(sp.multi&&hk>1){ const pr=(sp.id==='souhachi'&&G.season===0)?.7:.45;
     for(const m of G.fishes){ if(F.extra.length>=hk-1) break; if(m===f||m.sp!==sp||m.gone||m.state==='hooked') continue;
@@ -1521,16 +1531,24 @@ function updateFight(dt){
   const F=G.fight, f=F.f, sp=f.sp, w=f.w+F.extra.reduce((a,m)=>a+m.w,0)*.85, brk=rigDef().brk;
   F.t+=dt; F.pt-=dt; if(F.pt<=0) nextPhase(F);
   const big=w>10, we=big?10+(w-10)*.35:w; // 引く力に効く重さ（10kgから上はゆるやかに増える）
-  const target=F.phase==='charge'?0:(we*sp.power*F.mul*((big?.1:.3)+(big?.9:.7)*F.stam)+.12*we+.1);
+  const target=F.phase==='charge'?0:(we*sp.power*F.mul*((big?.05:.14)+(big?.95:.86)*F.stam)+.12*we*(.35+.65*F.stam)+.1);
   F.pull=lerp(F.pull,target,1-Math.exp(-dt*6));
-  const hs=(sp.fight==='shake'||sp.fight==='dive')?.18*w*Math.sin(F.t*13)*Math.sin(F.t*2.3):0;
+  const hs=(sp.fight==='shake'||sp.fight==='dive')?.18*we*Math.sin(F.t*13)*Math.sin(F.t*2.3):0;
   const pe=Math.max(0,F.pull+hs), reel=G.reel;
-  let t=reel?pe*1.2+.35:pe*.85, out=0;
+  let t=reel?pe*1.2+.35:pe*.85, out=0, ex=0; F.over=pe*1.2+.35>G.drag;
+  { const raw=F.phase!=='charge'&&Math.max(F.pull,target)*1.2+.35>G.drag; if(raw!==!!F.overS){ F.ovT=(F.ovT||0)+dt; if(F.ovT>(raw?0:.45)){ F.overS=raw; F.ovT=0; } } else F.ovT=0; }
   if(F.phase==='charge'){ F.len-=1.6*dt; t=reel?.5:.03; }
-  if(t>G.drag){ out=Math.min(4,(t-G.drag)*1.1+.3); { const ex=t-G.drag; t=G.drag+ex*.2/(1+ex/5); } F.dragSnd=(F.dragSnd||0)+dt*out*6; if(F.dragSnd>1){F.dragSnd=0;SND.drag();buzz('drag');} }
+  if(t>G.drag){ out=Math.min(4,(t-G.drag)*1.1+.3); ex=t-G.drag; t=G.drag+ex*(reel?.5:.2)/(1+ex/5); F.dragSnd=(F.dragSnd||0)+dt*out*6; if(F.dragSnd>1){F.dragSnd=0;SND.drag();buzz('drag');} }
   F.ten=lerp(F.ten,t,1-Math.exp(-dt*10));
   F.vt=(F.vt||0)+dt; if(F.vt>.34&&out===0&&(F.phase==='run'||Math.abs(hs)>.08*w)&&F.ten>G.drag*.5){ F.vt=0; buzz('guigui'); } // 魚が走る・首を振るとグイグイ
   F.len+=out*dt;
+  // 無理巻き：糸が出ているのに巻き続けると、たまって切れる（走ったら止める・止まったら巻く）
+  if(reel&&out>0&&F.phase!=='charge'){ F.strain=(F.strain||0)+dt*(.12+.05*Math.min(ex,6)); if(F.strain>.25&&!F.strW){ F.strW=1; buzz('pull'); toast('無理巻き！ 指を離して',1300,'hot','糸が出ている間に巻くと切れる'); } }
+  else { F.strain=Math.max(0,(F.strain||0)-dt*.6); if(F.strain<.05) F.strW=0; }
+  if(F.strain>=1){ lineBreak('無理に巻いて糸が切れた…','魚が走ったら指を離し、止まったら巻く','force'); return; }
+  // 糸の残り：出しきられたら切れる。大物はドラグを締める案内
+  { if(!F.cap) F.cap=Math.max(G.point.dendou?400:200,F.len+150); const cap=F.cap; if(F.len>F.cap-(F.cap-F.len0)*.35&&!F.capW){ F.capW=1; toast('糸が残り少ない！',1500,'hot','ドラグを＋で締めて止めよう'); } if(F.len>=cap){ lineBreak('糸を全部出されて切れた…','大物はドラグを締めて止める','cap'); return; } }
+  F.lenT=(F.lenT||0)+dt; if(F.lenT>15){ F.lenT=0; if(F.len>=(F.lenP??F.len0)-1){ F.dragW=(F.dragW||0)+1; if(G.drag<rigDef().brk-2.5) toast('寄ってこない…',1500,'','ドラグを＋で締めよう'+(document.body.classList.contains('phone')?'':'（キーE／→）')); else toast('寄ってこない…',1500,'','ドラグはもう限界。止まったときに少しずつ巻こう'); } F.lenP=F.len; }
   if(reel&&out===0){ const k=G.point.dendou?2.6*Math.sqrt(G.point.deepK||1):1; F.len-=1.5*k*(1-.55*clamp(pe/G.drag,0,1))*dt; F.clk=(F.clk||0)+dt; if(F.clk>.07){F.clk=0;SND.click();} }
   F.len=Math.max(.5,F.len);
   // スタミナ
@@ -1589,7 +1607,8 @@ function updateSnag(dt){ const S=G.snag; if(G.reel){ S.hold+=dt; G.rodHold=.7+S.
 // ============ 仕掛けの動き ============
 function updateRig(dt){ const r=G.rig, rd=rigDef(), bot=bottomAt(rigX());
   if(G.state==='lost'){ G.lostT-=dt; if(G.lostT<=0){ resetRig(); toast('仕掛けを付け直した',900); } return; }
-  if(G.state==='falling'){ r.y+=rd.fall*(G.point.dendou?1.4*(G.point.deepK||1):1)*dt; r.anchor=r.y; r.off=0; r.lastAct=G.t;
+  if(G.state==='falling'){ if(!G.dropHold){ G.fallT=(G.fallT||0)+dt; if(G.fallT>3&&!G.ffHinted){ G.ffHinted=1; toast('「落とす」を押し続けると速く沈む',1600); } }
+    r.y+=rd.fall*(G.point.dendou?1.4*(G.point.deepK||1):1)*(G.dropHold?3:1)*dt; r.anchor=r.y; r.off=0; r.lastAct=G.t;
     if(r.y>=bot){ r.y=bot; r.anchor=bot; G.state='idle'; r.onBottom=true; SND.tick(); buzz('bottom'); toast(`着底　水深${bot.toFixed(1)}m`,900);
       if(G.point.type==='rock'&&Math.random()<(G.rigId==='jig'?.06:.03)) startSnag(); } return; }
   if(G.state!=='idle') return;
@@ -2081,7 +2100,7 @@ function updateCoach(){ const hintOn=G.mode==='play'&&G.state==='idle'&&!G.bite&
   else if(G.state==='falling') s='<b>② 止めどころ</b>　'+(fr?`魚探の反応は <b>${fr}m付近</b>。仕掛け（緑の線）がそこまで来たら「<b>止める</b>」を押す。`:'底まで落ちると「着底」。途中で止めたいときは「<b>止める</b>」。');
   else if(G.bite) s='<b>③ アタリ！</b>　竿先がグッと大きく入ったら「合わせ」。コツコツ小さいうちはまだ待つ。';
   else if(G.state==='rooted') s='<b>根に潜られた！</b>　「巻く」から<b>指を離して待つ</b>。巻き続けると根ズレで切れる。魚が出てきたら一気に巻く。';
-  else if(G.state==='fight') s='<b>④ やりとり</b>　「巻く」を<b>押し続けて</b>寄せる。糸が出るときは無理に巻かない。ドラグ（－＋）で調整。';
+  else if(G.state==='fight') s='<b>④ やりとり</b>　ゲージの上の札が<b>緑</b>なら「巻く」、<b>橙</b>なら指を離す（糸が出ているのに巻くと切れる）。「まだ重い」はドラグを＋で締める。';
   else if(G.state==='landing') s='<b>⑤ タモ入れ</b>　水面まで来た！「<b>タモ入れ</b>」（合わせのボタン）を押してすくう。';
   else if(G.state==='snag') s='根掛かり。「巻く」を押して外そう。底を引きずらないよう、着底したら少し巻き上げる。';
   else if(G.state==='idle'){ const y=r.y; s='<b>② タナを合わせる</b>　'+(fr==null?'いまは真下に反応がない。「誘う」で動かして待つか、少し巻いて探ろう。':y>fr+2.5?`反応は <b>${fr}m付近</b>、仕掛けは${y.toFixed(0)}m。「巻く」を<b>押し続けて</b>上げよう。`:y<fr-2.5?`反応は <b>${fr}m付近</b>、仕掛けは${y.toFixed(0)}m。「落とす」で下げて、「止める」で止めよう。`:`いいタナ（${y.toFixed(0)}m）！「誘う」で動かしてアタリを待とう。`); }
@@ -2109,6 +2128,11 @@ function noBiteHintOld(dt){ if((G.state==='idle'||G.state==='falling')&&!G.bite)
 function rodAuto(){ const rb=$('#rodBox'), auto=document.body.classList.contains('phone')&&(REC.ui||{}).rodMode!=='on'&&G.mode==='play'; let hide=false;
   if(auto){ const act=!!G.bite||G.state==='fight'||G.state==='rooted'||G.state==='snag'||G.state==='landing'; if(act) G.rodSeen=G.t; hide=!(act||G.t-(G.rodSeen??-99)<2.5); }
   if(rb.classList.contains('autohide')!==hide){ rb.classList.toggle('autohide',hide); if(!hide){ if(auto) rb.classList.remove('min'); const r=rodc.getBoundingClientRect(); rodc.width=Math.max(10,r.width*DPR|0); rodc.height=Math.max(10,r.height*DPR|0); } } }
+function fightLabel(){ const F=G.fight, st=G.state; let tx='', cl=''; if(st==='snag'){ tx='根掛かり'; } else if(st==='rooted'){ tx='根に潜った！ 指を離して待つ'; cl='run'; } else if(st==='landing'){ tx='タモ入れ！'; cl='rest'; }
+      else if(F){ const safe=rigDef().brk-2.5; if((F.strain||0)>.25){ tx='⚠ 無理巻き！ 指を離して'; cl='warn'; } else if(F.phase==='charge'){ tx='向かってくる！ 巻け'; cl='rest'; }
+        else if(F.overS){ tx=F.phase==='run'?'走った！ 指を離して耐える':(G.drag<safe?'まだ重い！ ドラグを＋':'まだ重い！ 指を離して待つ'); cl='run'; }
+        else if(F.stam<.25){ tx='弱ってきた！ 巻け'; cl='weak'; } else if(F.phase==='run'){ tx='走っても巻ける！ 巻け'; cl='rest'; } else { tx='止まった、巻け'; cl='rest'; } }
+       return [tx,cl]; }
 function updateHUD(){ updateCoach(); rodAuto(); $('#bRig').classList.toggle('dis',G.mode==='play'&&!canChangeRig());
   const bot=bottomAt(rigX()), r=G.rig;
   $('#iDepth').textContent=bot.toFixed(1);
@@ -2127,7 +2151,7 @@ function updateHUD(){ updateCoach(); rodAuto(); $('#bRig').classList.toggle('dis
   else if(rb._t){ rb._t=null; rb.style.top=''; }
   // ボタン
   const st=G.state, fighting=st==='fight'||st==='rooted'||st==='landing';
-  const bd=$('#bDrop'); bd.firstChild.textContent=st==='falling'?'止める':'落とす'; bd.disabled=!(st==='surface'||st==='idle'||st==='falling');
+  const bd=$('#bDrop'); bd.firstChild.textContent=st==='falling'?(G.dropHold?'早送り中':'止める'):'落とす'; { const sm=bd.querySelector('small'), tx=st==='falling'?(G.dropHold?'指を離すと普通の速さ':'S / ↓'):'押し続けで速く S / ↓'; if(sm.textContent!==tx) sm.textContent=tx; } bd.disabled=!(st==='surface'||st==='idle'||st==='falling');
   $('#bSasou').disabled=st!=='idle'; $('#bKaishu').disabled=!(st==='idle'||st==='falling'); $('#bKaishu').classList.toggle('on',G.auto);
   const aw=$('#bAwase'); aw.firstChild.textContent=st==='landing'?'タモ入れ':'合わせ'; aw.classList.toggle('hot',st==='landing'); aw.classList.toggle('win',!!(G.bite&&G.bite.win&&G.bite.t<=G.bite.win.e)); // 合わせどき
   $('#bReel').classList.toggle('on',G.reel);
@@ -2135,7 +2159,9 @@ function updateHUD(){ updateCoach(); rodAuto(); $('#bRig').classList.toggle('dis
   if(showN) nb.firstChild.textContent=`なぶらへ ${nd>0?'→':'←'} ${Math.abs(nd).toFixed(0)}m`;
   const gg=$('#gauge'); gg.style.display=fighting||st==='snag'?'block':'none';
   if(G.fight||st==='snag'){ const brk=rigDef().brk, ten=G.fight?G.fight.ten:(G.snag&&G.reel?brk*.6:.3);
-    $('#gFill').style.width=clamp(ten/brk*100,0,100)+'%'; $('#gFill').style.backgroundSize=($('#gFill').parentElement.clientWidth||1)+'px 100%'; $('#gDrag').style.left=clamp(G.drag/brk*100,0,100)+'%';
+    $('#gFill').style.width=clamp(ten/brk*100,0,100)+'%'; $('#gFill').style.backgroundSize=($('#gFill').parentElement.clientWidth||1)+'px 100%'; $('#gDrag').style.left=clamp(G.drag/brk*100,0,100)+'%'; $('#gDz').style.width=clamp(2.5/brk*100,0,100)+'%'; $('#gDragV').classList.toggle('hi',G.drag>brk-2.5);
+    { const F=G.fight, cap=F?(F.cap||Math.max(G.point.dendou?400:200,F.len+150)):0; $('#gCap').textContent=F?cap.toFixed(0):'-'; $('#gLine').classList.toggle('hi',!!F&&F.len>cap-(cap-F.len0)*.35); }
+    { const gs=$('#gState'), [tx,cl]=fightLabel(); if(gs.textContent!==tx) gs.textContent=tx; gs.className=cl; gg.classList.toggle('warn',cl==='warn'); }
     $('#gTen').textContent=ten.toFixed(1); $('#gDragV').textContent=G.drag.toFixed(1); $('#gLine').textContent=G.fight?G.fight.len.toFixed(0):'-'; }
 }
 // ============ 料理（持ち帰ったとき）。画像は dish/<id>.webp があれば出す ============
@@ -2648,7 +2674,9 @@ function holdBtn(el,on,off){ let tid=null, upT=0, tm=null; const MIN=220;
   el.addEventListener('pointerdown',e=>{ if(e.pointerType==='touch') return; e.preventDefault(); try{ el.setPointerCapture(e.pointerId); }catch(_){ } start(); });
   for(const ev of ['pointerup','pointercancel']) el.addEventListener(ev,e=>{ if(e.pointerType==='touch') return; stop(); }); }
 holdBtn($('#bReel'),()=>{SND.init(); G.reel=true; G.auto=false; G.autoResume=false;},()=>{G.reel=false;});
-$('#bDrop').addEventListener('pointerdown',e=>{e.preventDefault();clutch();});
+$('#bDrop').addEventListener('pointerdown',e=>{e.preventDefault();clutch(); G.dropHold=G.state==='falling'; G.fallT=0;});
+for(const ev of ['pointerup','pointercancel','pointerleave']) $('#bDrop').addEventListener(ev,()=>{ G.dropHold=false; });
+$('#bDrop').addEventListener('touchend',()=>{ G.dropHold=false; }); $('#bDrop').addEventListener('touchcancel',()=>{ G.dropHold=false; });
 $('#bSasou').addEventListener('pointerdown',e=>{e.preventDefault();sasou();});
 $('#bAwase').addEventListener('pointerdown',e=>{e.preventDefault();awase();});
 $('#bKaishu').addEventListener('pointerdown',e=>{e.preventDefault();kaishu();});
@@ -2664,7 +2692,7 @@ function tripSummary(){ const T=G.trip; G.trip=null; const el=$('#tripSum'); if(
   const prev=REC.lastTrip; REC.lastTrip={n,kinds,big:big?big.size:0,pt:T.pt,rig:rigTxt}; saveRec();
   el.innerHTML=`<b>今回の釣行</b>　${T.pt}・${rigTxt}　${n}匹・${kinds}種`+(big?`・最大 ${SPI[big.id].name} ${big.size.toFixed(1)}cm・釣れたタナ ${tana}`:'（ボウズ）<br>次の一手：'+(()=>{ const bt=Object.entries(T.bites||{}), F0=(T.fr||[]).map(a=>Array.isArray(a)?a:[0,a]), FL=F0.filter(a=>a[0]===(T.dn||0)), lastOn=(T.dn||0)>0&&FL.length>0, fr=(lastOn?FL:F0).map(a=>a[1]).sort((a,b)=>a-b), q=p=>fr.length>=5?fr[Math.floor((fr.length-1)*p)]:p<.5?fr[0]:fr[fr.length-1],
         lb=Object.entries(T.lb||{}), fl=FL.map(a=>a[1]).sort((a,b)=>a-b), ql=p=>fl[Math.floor((fl.length-1)*p)], last=(T.dn||0)>0?`<br>最後の流しでは、魚探の反応${fl.length>=5?` ${ql(.25)}〜${ql(.75)}m`:fl.length?` ${fl.length}回（${fl[0]===fl[fl.length-1]?fl[0]:fl[0]+'〜'+fl[fl.length-1]}m）`:'はほとんどなし'}・アタリ${lb.length?' '+lb.map(([k,v])=>(RIGS[k]?rigShort(k):k)+'で'+v+'回').join('・'):'なし'}。`:'';
-      const why=[['missE','早合わせ','待つ（竿先がグッと入るまで。ヒラメはさらに待つ）'],['missL','合わせ遅れ','早めに合わせる（グッと入ったらすぐ）'],['brk_ten','張りすぎの糸切れ','ドラグをゆるめる（張りがドラグを超えたら糸を出させる）'],['brk_root','根ズレ','根に入ったら巻かずに待つ'],['brk_snag','根掛かりで仕掛けロスト','底を引きずらない（着底したら少し巻き上げる）'],['lost','バレ','糸をたるませない・タモ入れは水面に来てから']].map(([k,a,b])=>[T[k]||0,a,b]).sort((a,b)=>b[0]-a[0])[0];
+      const why=[['missE','早合わせ','待つ（竿先がグッと入るまで。ヒラメはさらに待つ）'],['missL','合わせ遅れ','早めに合わせる（グッと入ったらすぐ）'],['brk_ten','張りすぎの糸切れ','ドラグをゆるめる（張りがドラグを超えたら糸を出させる）'],['brk_root','根ズレ','根に入ったら巻かずに待つ'],['brk_force','走っている魚を無理に巻いた','走ったら指を離し、止まったら巻く'],['brk_cap','糸を出しきられた','大物はドラグを締めて止める'],['brk_snag','根掛かりで仕掛けロスト','底を引きずらない（着底したら少し巻き上げる）'],['lost','バレ','糸をたるませない・タモ入れは水面に来てから']].map(([k,a,b])=>[T[k]||0,a,b]).sort((a,b)=>b[0]-a[0])[0];
       return (why[0]>0?`${bt.length?'アタリは'+bt.map(([k,v])=>(RIGS[k]?rigShort(k):k)+'で'+v+'回').join('・')+'、':'アタリはなく、'}${why[1]}が${why[0]}回。次は${why[2]}。`:bt.length?`アタリは${bt.map(([k,v])=>(RIGS[k]?rigShort(k):k)+'で'+v+'回').join('・')}あった。合わせは竿先がグッと入ってから。`:fr.length?`${(T.dn||0)>0&&!lastOn?'最後の流しは反応なし。それより前の流しでは':''}魚探の反応は${q(.25)}〜${q(.75)}m。次はハリをその深さに合わせよう。`:'魚探に反応がほとんどなかった。次は◆代表ポイントか、図鑑の「狙い方」の場所を選ぼう。')+last; })())+(T.dol?`<br>イルカの群れに${T.dol}回出会った（そのあいだ魚は散った${T.dolT?`・魚を${T.dolT}回横取りされた`:''}）`:'')+(prev?`<br><span class="muted">前回：${prev.pt}・${RIGS[prev.rig]?rigShort(prev.rig):String(prev.rig||'')}　${prev.n}匹・${prev.kinds}種${+prev.big?'・最大 '+(+prev.big).toFixed(1)+'cm':''}</span>`:''); el.classList.add('on'); }
 $('#bMenu').onclick=()=>{ const busy=G.bite||G.state==='fight'||G.state==='rooted'||G.state==='landing'||G.state==='snag';
   if(busy){ $('#endMsg').innerHTML=G.state==='snag'?'根掛かりしています。<br>釣行を終えると仕掛けは切って帰ります。':G.bite?'アタリが来ています。<br>釣行を終えると、この魚はあきらめます。':'魚が掛かっています。<br>釣行を終えると魚は逃げます。'; G.mode='pause'; G.reel=false; $('#endDlg').classList.remove('hide'); setTimeout(()=>$('#bEndBack').focus(),0); return; } endTrip(); };
@@ -2737,10 +2765,10 @@ addEventListener('keydown',e=>{ if(!$('#endDlg').classList.contains('hide')){ if
   if(!$('#catch').classList.contains('hide')){ if(e.code==='Digit1'||e.code==='Numpad1') decide(true); else if(e.code==='Digit2'||e.code==='Numpad2') decide(false); else if((e.code==='Digit3'||e.code==='Numpad3')&&v_part(JUDGE)) decide('part'); else if((e.code==='Space'||e.code==='Enter')&&(!JUDGE||JUDGE.done)){ e.preventDefault(); $('#bNext').click(); } return; }
   if(e.repeat&&e.code!=='ArrowUp'&&e.code!=='KeyW') return;
   switch(e.code){ case 'Space': e.preventDefault(); awase(); break; case 'ArrowUp': case 'KeyW': e.preventDefault(); SND.init(); G.reel=true; G.auto=false; G.autoResume=false; G.reelKey=e.code; break;
-    case 'ArrowDown': case 'KeyS': e.preventDefault(); clutch(); break; case 'KeyZ': sasou(); break; case 'KeyN': if(G.nab) chaseNabura(); break; case 'KeyR': kaishu(); break; case 'KeyC': { const ks=Object.keys(RIGS); setRig(ks[(ks.indexOf(G.rigId)+1)%ks.length]); break; }
+    case 'ArrowDown': case 'KeyS': e.preventDefault(); clutch(); G.dropHold=G.state==='falling'; G.fallT=0; G.dropKey=e.code; break; case 'KeyZ': sasou(); break; case 'KeyN': if(G.nab) chaseNabura(); break; case 'KeyR': kaishu(); break; case 'KeyC': { const ks=Object.keys(RIGS); setRig(ks[(ks.indexOf(G.rigId)+1)%ks.length]); break; }
     case 'KeyQ': case 'ArrowLeft': setDrag(G.drag-.5); break; case 'KeyE': case 'ArrowRight': setDrag(G.drag+.5); break; } });
-addEventListener('keyup',e=>{ if(e.code===G.reelKey||e.code==='ArrowUp'||e.code==='KeyW'){ G.reel=false; G.reelKey=null; } });
-addEventListener('blur',()=>{ G.reel=false; });
+addEventListener('keyup',e=>{ if(e.code===G.reelKey||e.code==='ArrowUp'||e.code==='KeyW'){ G.reel=false; G.reelKey=null; } if(e.code===G.dropKey){ G.dropHold=false; G.dropKey=null; } });
+addEventListener('blur',()=>{ G.reel=false; G.dropHold=false; });
 
 // ============ メインループ ============
 function step(dt){ G.t+=dt; G.drift+=G.driftV*dt; if(G.clock) G.clock+=dt*1000*TIME_SCALE;
@@ -2773,7 +2801,7 @@ function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; if(innerW
 resize(); buildMenu(); initMapUI(); renderMap(); drawTide(); populate(); initParts(); requestAnimationFrame(frame);
 addEventListener('resize',()=>{ if(G.mode==='menu'){ renderMap(); drawTide(); } });
 // テスト用
-window.G=G; window.SPI=SPI; window.__pts=POINTS; window.__dbg={bayK,areaW,teethTick,checkVer,showNewVer,verNewer,startDolphins,endDolphins,dolTick,dolNear,judge,decide:k=>decideCore(k,JUDGE,true),sakuraZone,tunaPeriod,startNabura,chaseNabura,endNabura,nabStock,setSpot,redrift,updateSea,step,populate,resetRig,sasou,bottomAt,startBite,hookFish,landFish,awase,clutch,startGame,drawFish,showCatch,makeFish};
+window.G=G; window.SPI=SPI; window.__pts=POINTS; window.__dbg={fightLabel,bayK,areaW,teethTick,checkVer,showNewVer,verNewer,startDolphins,endDolphins,dolTick,dolNear,judge,decide:k=>decideCore(k,JUDGE,true),sakuraZone,tunaPeriod,startNabura,chaseNabura,endNabura,nabStock,setSpot,redrift,updateSea,step,populate,resetRig,sasou,bottomAt,startBite,hookFish,landFish,awase,clutch,startGame,drawFish,showCatch,makeFish};
 </script>
 </body>
 </html>
